@@ -620,19 +620,6 @@
   body[data-theme="newyear"] .card-wrap:nth-child(5n) .card::before{ animation-delay:-1s; animation-duration:6.4s; }
   @keyframes nyBreathe{ 0%{ opacity:.5; } 100%{ opacity:1; } }
 
-  /* Новий рік: «Готово», «Відкрито» і кнопки тестів — червоним велюром */
-  body[data-theme="newyear"] .block{ --correct-bg:#D8202C; --correct-ink:#FFFFFF; --c3-b:#FFFFFF; --c3-sh:rgba(190,15,28,.55); }
-  /* червоний велюр: приглушений бордо з дрібним ворсом і м'якими плямами світла */
-  body[data-theme="newyear"] .season-badge, body[data-theme="newyear"] .status.ready, body[data-theme="newyear"] .open-badge.open, body[data-theme="newyear"] .test-pill.ready, body[data-theme="newyear"] .block-test-pill.ready, body[data-theme="newyear"] .subgroup-test-pill.ready{
-    background:
-      radial-gradient(ellipse 60% 120% at 18% 15%,rgba(205,60,80,.6) 0%,rgba(205,60,80,0) 70%),
-      radial-gradient(ellipse 50% 100% at 85% 90%,rgba(60,0,12,.35) 0%,rgba(60,0,12,0) 70%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .75  0 0 0 0 .25  0 0 0 0 .3  0 0 0 .9 -.28'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E"),
-      linear-gradient(160deg,#A31E34 0%,#8A1429 60%,#741022 100%);
-    color:#FBE9E4; text-shadow:0 1px 2px rgba(25,0,4,.7);
-    box-shadow:inset 0 0 14px rgba(40,0,8,.4), inset 0 1px 1px rgba(255,170,180,.25), 0 6px 14px -8px rgba(60,0,10,.7);
-  }
-  body[data-theme="newyear"] h1 .hl{ color:#A31E34; text-shadow:0 1px 8px rgba(255,235,210,.7); }
   body[data-theme="newyear"] .test-pill, body[data-theme="newyear"] .block-test-pill,
   body[data-theme="newyear"] .subgroup-test-pill{ box-shadow:0 0 14px 1px rgba(255,200,110,.5); }
   body[data-theme="newyear"] .teacher-banner{ position:relative; box-shadow:0 0 22px 2px rgba(220,40,55,.5); }
@@ -1024,9 +1011,8 @@ function matchTestPillHtml(test){
 }
 
 function renderBlocks_(){
-  const BLK_KEY = {"Фонетика":"phon","Орфографія":"orf","Лексикологія":"lex","Морфологія":"morf","Синтаксис і пунктуація":"syn","Тексти":"txt"};
   blocksEl.innerHTML = BLOCKS.map(block => `
-    <div class="block" data-blk="${BLK_KEY[block.name]||''}">
+    <div class="block">
       <div class="block-header">
         <h2 class="block-title">${block.name}</h2>
         ${generalTestPillHtml(block.generalTest)}
