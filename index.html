@@ -620,8 +620,14 @@
   body[data-theme="newyear"] .card-wrap:nth-child(5n) .card::before{ animation-delay:-1s; animation-duration:6.4s; }
   @keyframes nyBreathe{ 0%{ opacity:.5; } 100%{ opacity:1; } }
 
-  /* Новий рік: «Готово», «Відкрито» і кнопки тестів — одним насиченим кольором */
-  body[data-theme="newyear"] .block{ --correct-bg:#0E8A4F; --correct-ink:#FFFFFF; --c3-b:#FFFFFF; --c3-sh:rgba(14,138,79,.5); }
+  /* Новий рік: «Готово», «Відкрито» і кнопки тестів — глянцевим червоним */
+  body[data-theme="newyear"] .block{ --correct-bg:#D8202C; --correct-ink:#FFFFFF; --c3-b:#FFFFFF; --c3-sh:rgba(190,15,28,.55); }
+  /* глянцеві червоні «Готово / Відкрито / Тест» */
+  body[data-theme="newyear"] .status.ready, body[data-theme="newyear"] .open-badge.open, body[data-theme="newyear"] .test-pill.ready, body[data-theme="newyear"] .block-test-pill.ready, body[data-theme="newyear"] .subgroup-test-pill.ready{
+    background:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.12) 46%,rgba(255,255,255,0) 50%),linear-gradient(180deg,#FF5B4F 0%,#E0222E 48%,#B5121D 100%);
+    color:#FFFFFF; text-shadow:0 1px 1px rgba(110,0,10,.55);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7), inset 0 -2px 3px rgba(110,0,10,.35), 0 6px 14px -6px rgba(190,15,28,.7);
+  }
   body[data-theme="newyear"] .test-pill, body[data-theme="newyear"] .block-test-pill,
   body[data-theme="newyear"] .subgroup-test-pill{ box-shadow:0 0 14px 1px rgba(255,200,110,.5); }
   body[data-theme="newyear"] .teacher-banner{ position:relative; box-shadow:0 0 22px 2px rgba(220,40,55,.5); }
