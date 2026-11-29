@@ -620,6 +620,13 @@
   body[data-theme="newyear"] .card-wrap:nth-child(5n) .card::before{ animation-delay:-1s; animation-duration:6.4s; }
   @keyframes nyBreathe{ 0%{ opacity:.5; } 100%{ opacity:1; } }
 
+  /* Новий рік: «Готово», «Відкрито» і кнопки тестів — у кольорі свого блоку */
+  body[data-theme="newyear"] .block[data-blk="phon"]{ --correct-bg:#F2E1E0; --correct-ink:#8F0500; --c3-b:#8F0500; --c3-sh:rgba(143,5,0,.4); }
+  body[data-theme="newyear"] .block[data-blk="orf"]{ --correct-bg:#E1E9E5; --correct-ink:#044529; --c3-b:#044529; --c3-sh:rgba(4,69,41,.4); }
+  body[data-theme="newyear"] .block[data-blk="lex"]{ --correct-bg:#EBE5E0; --correct-ink:#562400; --c3-b:#562400; --c3-sh:rgba(86,36,0,.4); }
+  body[data-theme="newyear"] .block[data-blk="morf"]{ --correct-bg:#EAE4E5; --correct-ink:#521A27; --c3-b:#521A27; --c3-sh:rgba(82,26,39,.4); }
+  body[data-theme="newyear"] .block[data-blk="syn"]{ --correct-bg:#E4E9E3; --correct-ink:#1A4515; --c3-b:#1A4515; --c3-sh:rgba(26,69,21,.4); }
+  body[data-theme="newyear"] .block[data-blk="txt"]{ --correct-bg:#F1EBE7; --correct-ink:#8D5A33; --c3-b:#8D5A33; --c3-sh:rgba(141,90,51,.4); }
   body[data-theme="newyear"] .test-pill, body[data-theme="newyear"] .block-test-pill,
   body[data-theme="newyear"] .subgroup-test-pill{ box-shadow:0 0 14px 1px rgba(255,200,110,.5); }
   body[data-theme="newyear"] .teacher-banner{ position:relative; box-shadow:0 0 22px 2px rgba(220,40,55,.5); }
@@ -1011,8 +1018,9 @@ function matchTestPillHtml(test){
 }
 
 function renderBlocks_(){
+  const BLK_KEY = {"Фонетика":"phon","Орфографія":"orf","Лексикологія":"lex","Морфологія":"morf","Синтаксис і пунктуація":"syn","Тексти":"txt"};
   blocksEl.innerHTML = BLOCKS.map(block => `
-    <div class="block">
+    <div class="block" data-blk="${BLK_KEY[block.name]||''}">
       <div class="block-header">
         <h2 class="block-title">${block.name}</h2>
         ${generalTestPillHtml(block.generalTest)}
