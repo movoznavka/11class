@@ -52,10 +52,10 @@
   }
   if(B && B.light && B.light[blk]){ // світлий акцент: темний текст на кольорових елементах
     var D=B.ink||'#562400';
-    extra+='html[data-theme] .tab.active,html[data-theme] .topictoggle button.active,html[data-theme] .flip-back,html[data-theme] .btn.primary,html[data-theme] .done-screen .big,html[data-theme] .tool-btn.selected,html[data-theme] #drawToggleBtn,html[data-theme] #drawToolbarMini,html[data-theme] .chip.open,html[data-theme] .chip.open .w{color:'+D+';}'
+    extra+='html[data-theme] .tab.active,html[data-theme] .topictoggle button.active,html[data-theme] .flip-back,html[data-theme] .btn.primary,html[data-theme] .done-screen .big,html[data-theme] .pn-tb.selected,html[data-theme] #pnBtn,html[data-theme] #pnMini,html[data-theme] .chip.open,html[data-theme] .chip.open .w{color:'+D+';}'
      +'html[data-theme] .tab.active .dot,html[data-theme] .tabbar.nested .tab.active .dot{background:rgba(86,36,0,.14);color:'+D+';}'
      +'html[data-theme] h1 .hl,html[data-theme] .tab .dot,html[data-theme] .group-title,html[data-theme] .tile{color:#8A5A38;}'
-     +'html[data-theme] #drawToggleBtn svg path,html[data-theme] #drawToolbarMini svg path{stroke:'+D+';}'
+     +'html[data-theme] #pnBtn svg path,html[data-theme] #pnMini svg path{stroke:'+D+';}'
      +'html[data-theme] .flip-back,html[data-theme] .tab.active,html[data-theme] .topictoggle button.active{box-shadow:0 8px 18px -10px rgba(86,36,0,.35),inset 0 0 0 1px rgba(86,36,0,.12);}';
   }
   if(B && B.velvet && B.velvet[blk]){ // ефект велюру: дрібний ворс + м'який відблиск + темніші краї

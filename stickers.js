@@ -32,7 +32,12 @@
   var uid=0;
 
   function storeKey(){ return 'pgStk:'+location.pathname; }
-  function curKey(){ try{ return (typeof window.sectionKey==='function')?window.sectionKey():'_'; }catch(e){ return '_'; } }
+  function curKey(){
+    try{ if(typeof sectionKey==='function') return sectionKey(); }catch(e){}
+    try{ if(typeof activeTopic!=='undefined') return activeTopic+'_'+activeSub+(typeof activeSubsub!=='undefined'?'_'+activeSubsub:''); }catch(e){}
+    try{ if(typeof topic!=='undefined'&&typeof sub!=='undefined') return topic+'_'+sub; }catch(e){}
+    return '_';
+  }
   var mem={};              // key -> [snap]
   try{ mem=JSON.parse(localStorage.getItem(storeKey())||'{}')||{}; }catch(e){ mem={}; }
   var loadedKey=null;
@@ -51,10 +56,10 @@
   var pt=0; function persistSoon(){ clearTimeout(pt); pt=setTimeout(persist,250); }
 
   function toolState(){
-    var sw=document.querySelector('#drawToolbar .swatch.selected');
+    var sw=document.querySelector('#pnBar .pn-sw.selected');
     var color=sw?sw.dataset.color:'#111111', w=1.6;
-    if(document.querySelector('#thickBtn.selected')) w=7; else if(document.querySelector('#thinBtn.selected')) w=3;
-    var er=!!document.querySelector('#eraserBtn.selected');
+    if(document.querySelector('#pnThick.selected')) w=7; else if(document.querySelector('#pnThin.selected')) w=3;
+    var er=!!document.querySelector('#pnEraser.selected');
     return {color:color,w:w,er:er};
   }
 
@@ -186,12 +191,12 @@
   clr.addEventListener('click',function(){ if(items.length&&confirm('Прибрати всі стікери з цього розділу?')){ clearDom(); persist(); } menu.classList.remove('show'); });
   menu.appendChild(clr); document.body.appendChild(menu);
 
-  var tb=document.getElementById('drawToolbar');
-  var btn=document.createElement('button'); btn.className='tool-btn'; btn.id='stkBtn'; btn.title='Стікер';
+  var tb=document.getElementById('pnBar');
+  var btn=document.createElement('button'); btn.className='pn-tb'; btn.id='stkBtn'; btn.title='Стікер';
   btn.innerHTML='<svg viewBox="0 0 24 24" fill="none"><path d="M5 4.5h14a1 1 0 0 1 1 1V14l-6 6H5a1 1 0 0 1-1-1V5.5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M20 14h-5a1 1 0 0 0-1 1v5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
   if(tb){
-    var seps=tb.querySelectorAll('.tool-sep'), last=seps[seps.length-1];
-    var sep=document.createElement('div'); sep.className='tool-sep';
+    var last=document.getElementById('pnLastSep');
+    var sep=document.createElement('div'); sep.className='pn-sep';
     if(last){ tb.insertBefore(btn,last); tb.insertBefore(sep,btn); } else tb.appendChild(btn);
   }
   btn.addEventListener('click',function(e){
@@ -205,4 +210,6 @@
 
   window.Stickers={add:add,load:load,save:save};
   setTimeout(function(){ load(curKey()); },0);
+  // якщо сторінка не викликає Stickers.save/load, самі помічаємо зміну розділу
+  setInterval(function(){ var k=curKey(); if(loadedKey!==null&&k!==loadedKey){ save(loadedKey); load(k); } },350);
 })();
