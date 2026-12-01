@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Прості та складні речення · Урок</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4DEAF;
+    --bg-soft:#FBEFD3;
+    --card:#FFFAEF;
+    --ink:#3F1D12;
+    --ink-soft:#7A5A4A;
+    --line: rgba(63,29,18,0.08);
+
+    /* палітра: бордо · зелений · крем */
+    --c1-a:#6B3A28; --c1-b:#3F1D12; --c1-sh: rgba(63,29,18,0.45);
+    --c3-a:#E8C98A; --c3-b:#A0714A; --c3-sh: rgba(160,113,74,0.4);
+    --c2-b:#B5483A;
+    --c4-a:#A0714A; --c4-b:#3F1D12;
+
+    --correct-bg:#F3E6C4;
+    --correct-ink:#3F1D12;
+    --wrong-bg:#FDECEC;
+    --wrong-ink:#D8393E;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;
+    min-height:100vh;padding:28px 16px 64px;position:relative;
+  }
+  .wrap{max-width:760px;margin:0 auto;}
+
+  .topbar{
+    display:flex;justify-content:space-between;align-items:center;
+    padding-bottom:16px;margin-bottom:22px;border-bottom:1.5px solid rgba(63,29,18,0.14);
+  }
+  .kicker{font-family:'Manrope',sans-serif;font-weight:800;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);opacity:.55;}
+  .kicker.tag{opacity:.4;}
+
+  h1{
+    font-family:'Manrope',sans-serif;font-weight:800;
+    font-size:clamp(22px,5.2vw,34px);line-height:1.1;letter-spacing:-0.01em;
+    margin:0 0 22px;text-transform:uppercase;
+  }
+  h1 .hl{color:var(--c1-b);}
+
+  .topictoggle{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+  .topictoggle button{
+    flex:1 1 calc(50% - 5px);min-width:140px;padding:15px;border-radius:20px;border:none;background:var(--card);
+    font-family:'Manrope',sans-serif;font-weight:800;font-size:13.5px;color:var(--ink-soft);
+    cursor:pointer;box-shadow:0 8px 18px -14px rgba(63,29,18,.3);
+    display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .topictoggle button.active{background:linear-gradient(155deg,var(--c1-a),var(--c1-b));color:#fff;box-shadow:0 10px 20px -10px var(--c1-sh);}
+
+  .tabbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+  .tabbar.nested{margin-bottom:20px;}
+  .tab{
+    padding:10px 15px 10px 10px;border-radius:999px;border:none;background:var(--card);
+    color:var(--ink-soft);font-family:'Manrope',sans-serif;font-weight:800;font-size:12.5px;
+    cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 8px 18px -14px rgba(63,29,18,0.3);
+  }
+  .tabbar.nested .tab{background:var(--bg-soft);box-shadow:none;}
+  .tab .dot{width:22px;height:22px;border-radius:8px;background:rgba(63,29,18,.13);color:var(--c1-b);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;}
+  .tab.active{background:linear-gradient(155deg,var(--c1-a),var(--c1-b));color:#fff;box-shadow:0 10px 20px -10px var(--c1-sh);}
+  .tab.active .dot{background:rgba(255,255,255,.25);color:#fff;}
+  .tabbar.nested .tab.active{background:#fff;color:var(--c1-b);box-shadow:0 6px 16px -10px rgba(63,29,18,.3);}
+  .tabbar.nested .tab.active .dot{background:var(--c1-b);color:#fff;}
+
+  .card{background:var(--card);border-radius:28px;padding:28px 24px;box-shadow:0 20px 44px -28px rgba(63,29,18,0.35);}
+
+  .section-title{font-family:'Manrope',sans-serif;font-weight:800;font-size:20px;letter-spacing:-0.005em;margin:0 0 8px;}
+  .section-intro{color:var(--ink-soft);font-size:14.5px;line-height:1.6;margin:0 0 18px;}
+  .section-intro b{color:var(--ink);}
+
+  .mnemo{margin-top:16px;font-size:13px;line-height:1.55;color:var(--ink-soft);}
+  .mnemo b{color:var(--ink);}
+
+  /* flip cards */
+  .cardgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:560px){.cardgrid{grid-template-columns:1fr;}}
+  .flip{perspective:1200px;height:190px;cursor:pointer;}
+  .flip-inner{position:relative;width:100%;height:100%;transition:transform .5s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;}
+  .flip.open .flip-inner{transform:rotateY(180deg);}
+  .flip-face{position:absolute;inset:0;border-radius:20px;padding:16px 18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;overflow:hidden;}
+  .flip-front{background:var(--bg-soft);}
+  .flip-back{background:linear-gradient(155deg,var(--c1-a),var(--c1-b));color:#fff;transform:rotateY(180deg);align-items:center;text-align:center;}
+  .flip-inner{-webkit-transform-style:preserve-3d;}
+  .flip-face{-webkit-backface-visibility:hidden;}
+  .flip-front{visibility:visible;transition:visibility 0s linear .25s;}
+  .flip-back{visibility:hidden;transition:visibility 0s linear .25s;}
+  .flip.open .flip-front{visibility:hidden;}
+  .flip.open .flip-back{visibility:visible;}
+  .flip-tag{font-family:'Manrope',sans-serif;font-weight:800;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;opacity:.55;margin-bottom:7px;}
+  .flip-rule{font-family:'Manrope',sans-serif;font-weight:800;font-size:15px;line-height:1.32;}
+  .flip-desc{font-size:12.5px;margin-top:7px;opacity:.8;line-height:1.4;}
+  .flip-example{font-size:13.5px;font-weight:700;margin-bottom:5px;line-height:1.35;}
+  .flip-example:last-child{margin-bottom:0;}
+  .flip-note{font-size:11px;opacity:.7;font-weight:500;}
+  .flip-back .common{background:#fff;color:var(--c1-b);border-radius:8px;padding:1px 7px;box-shadow:0 4px 10px -5px rgba(0,0,0,.35);}
+  .flip-note{font-size:12px !important;opacity:.95 !important;font-weight:700 !important;margin-top:6px;}
+  .tree{display:flex;flex-direction:column;align-items:center;width:100%;gap:2px;}
+  .tree .common{font-size:15px;font-weight:800;}
+  .tree .parts{display:flex;gap:8px;width:100%;max-width:260px;}
+  .tree .parts span{flex:1;background:rgba(255,255,255,.22);border-radius:10px;padding:6px 8px;font-size:12.5px;line-height:1.3;font-weight:700;}
+  .arrsent{position:relative;width:100%;padding-top:26px;text-align:left;}
+  .arrsent svg.arc{position:absolute;top:0;left:0;overflow:visible;pointer-events:none;}
+  .arrsent .l1{margin-bottom:26px;font-size:14px;font-weight:700;line-height:1.3;}
+  .arrsent .l2{font-size:14px;font-weight:700;line-height:1.3;}
+  .arrsent .common{display:inline-block;position:relative;}
+  .arrsent .common::after{content:'';position:absolute;left:50%;top:100%;width:2px;height:17px;margin-left:-1px;background:#fff;border-radius:1px;}
+  .arrsent .common::before{content:'';position:absolute;left:50%;top:calc(100% + 11px);margin-left:-4px;width:7px;height:7px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg);}
+  .hl-w{background:var(--c1-b);color:#fff;border-radius:7px;padding:1px 7px;font-weight:800;}
+  .hl-o{background:rgba(63,29,18,.16);border-radius:7px;padding:1px 6px;font-weight:800;}
+  .flip-hint{position:absolute;bottom:9px;right:14px;font-size:10px;font-weight:700;opacity:.4;}
+
+  /* chips */
+  .chiprow{display:flex;flex-wrap:wrap;gap:10px;}
+  .chip{background:var(--bg-soft);border-radius:16px;padding:13px 18px;cursor:pointer;min-width:126px;transition:background .2s;}
+  .chip .w{font-family:'Manrope',sans-serif;font-weight:800;font-size:14.5px;}
+  .chip .ipa{font-size:12.5px;color:#fff;font-weight:700;margin-top:5px;display:none;}
+  .chip.open{background:linear-gradient(155deg,var(--c4-a),var(--c4-b));}
+  .chip.open .w{color:#fff;}
+  .chip.open .ipa{display:block;}
+
+
+  /* demo: речення з підписаною особою */
+  .who-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px;}
+  .who-strip .lbl{font-family:'Manrope',sans-serif;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-right:4px;}
+  .who-strip .pill{font-family:'Manrope',sans-serif;font-weight:800;font-size:14px;padding:8px 16px;border-radius:999px;background:linear-gradient(155deg,var(--c1-a),var(--c1-b));color:#fff;box-shadow:0 8px 16px -8px var(--c1-sh);}
+  .who-strip .pill.no{background:var(--wrong-bg);color:var(--wrong-ink);box-shadow:none;}
+  .sent-list{display:flex;flex-direction:column;gap:8px;}
+  .sent{background:var(--bg-soft);border-radius:16px;padding:14px 18px;font-family:'Manrope',sans-serif;font-weight:700;font-size:clamp(14px,3.6vw,16.5px);line-height:1.5;}
+  .ann{display:inline-block;position:relative;vertical-align:baseline;margin:0 1px;}
+  .ann .who{font-size:12px;font-weight:800;line-height:1;color:#fff;background:linear-gradient(155deg,var(--c1-a),var(--c1-b));padding:5px 11px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 12px -6px var(--c1-sh);position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:8px;}
+  .ann .who::after{content:'';position:absolute;left:50%;bottom:-5px;width:9px;height:9px;background:var(--c1-b);transform:translateX(-50%) rotate(45deg);border-radius:2px;}
+  .ann .w{display:inline;padding:0 2px;}
+  .ann.no .who{background:var(--wrong-bg);color:var(--wrong-ink);box-shadow:none;}
+  .ann.no .who::after{background:var(--wrong-bg);}
+  
+  .demo-note{margin-top:16px;font-size:13px;line-height:1.55;color:var(--ink-soft);}
+  .demo-note b{color:var(--ink);}
+
+  footer{text-align:center;margin-top:22px;font-size:12.5px;color:var(--ink-soft);font-weight:500;}
+
+  /* ===================== DRAWING / TEACHER MODE ===================== */
+  /* Canvas is positioned over the whole DOCUMENT (not just the viewport),
+     so ink scrolls together with the page content instead of staying
+     glued to the screen. Its size is recalculated after every content
+     change (see resizeCanvas() below). */
+  #drawCanvas{
+    position:absolute;
+    top:0;
+    left:0;
+    z-index:9998;
+    pointer-events:none; /* drawing is handled via window-level listeners so
+                             taps/clicks on real UI underneath always pass through */
+  }
+
+  #drawDebug{
+    position:fixed;
+    top:8px;
+    left:8px;
+    z-index:10000;
+    background:rgba(63,29,18,0.82);
+    color:#fff;
+    font-family:'Manrope',monospace;
+    font-size:12px;
+    font-weight:700;
+    padding:5px 10px;
+    border-radius:10px;
+    pointer-events:none;
+    display:none;
+  }
+  #drawDebug.show{display:block;}
+
+  #drawToggleBtn{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    width:58px;height:58px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,0.5);
+    background:
+      linear-gradient(150deg, rgba(255,255,255,0.35), rgba(255,255,255,0) 60%),
+      linear-gradient(155deg,var(--c1-a),var(--c1-b));
+    backdrop-filter: blur(10px) saturate(160%);
+    -webkit-backdrop-filter: blur(10px) saturate(160%);
+    box-shadow:
+      0 14px 28px -10px var(--c1-sh),
+      inset 0 1px 1px rgba(255,255,255,0.6),
+      inset 0 -6px 10px -4px rgba(0,0,0,0.15);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    z-index:9999;
+    transition:transform .18s cubic-bezier(.34,1.56,.64,1), background .2s ease, box-shadow .2s ease;
+  }
+  #drawToggleBtn svg{
+    width:24px;height:24px;
+    display:block;
+    transition:transform .25s ease, opacity .15s ease;
+  }
+  #drawToggleBtn:active{transform:scale(0.90);}
+  #drawToggleBtn.on{
+    background:
+      linear-gradient(150deg, rgba(255,255,255,0.35), rgba(255,255,255,0) 60%),
+      linear-gradient(155deg,#FF8A65,var(--c2-b));
+    box-shadow:
+      0 14px 28px -10px rgba(229,72,77,0.55),
+      inset 0 1px 1px rgba(255,255,255,0.6),
+      inset 0 -6px 10px -4px rgba(0,0,0,0.15);
+  }
+  #drawToggleBtn.on svg{ transform:rotate(90deg); }
+
+  #drawToolbar{
+    position:fixed;
+    left:50%;
+    bottom:22px;
+    transform:translateX(-50%) translateY(130%) scale(0.94);
+    opacity:0;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:
+      linear-gradient(150deg, rgba(255,255,255,0.6), rgba(255,255,255,0.15));
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border:1px solid rgba(255,255,255,0.7);
+    padding:9px 16px;
+    border-radius:999px;
+    box-shadow:
+      0 24px 48px -20px rgba(63,29,18,0.45),
+      inset 0 1px 1px rgba(255,255,255,0.9);
+    z-index:9999;
+    transition:transform .25s cubic-bezier(.34,1.56,.64,1), opacity .2s ease;
+    pointer-events:none;
+  }
+  #drawToolbar.show{
+    transform:translateX(-50%) translateY(0) scale(1);
+    opacity:1;
+    pointer-events:auto;
+  }
+  /* панель згорнута, але малювання лишається увімкненим */
+  #drawToolbar.mini{
+    transform:translateX(-50%) translateY(130%) scale(0.94);
+    opacity:0;
+    pointer-events:none;
+  }
+  #drawToolbarMini{
+    position:fixed;
+    left:50%;
+    bottom:20px;
+    transform:translateX(-50%) translateY(130%) scale(0.9);
+    opacity:0;
+    width:40px;height:26px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,0.5);
+    background:linear-gradient(155deg,var(--c1-a),var(--c1-b));
+    box-shadow:0 10px 20px -10px var(--c1-sh);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    z-index:9999;
+    transition:transform .25s cubic-bezier(.34,1.56,.64,1), opacity .2s ease;
+    pointer-events:none;
+  }
+  #drawToolbarMini svg{width:18px;height:18px;}
+  #drawToolbarMini.show{
+    transform:translateX(-50%) translateY(0) scale(1);
+    opacity:1;
+    pointer-events:auto;
+  }
+  .swatch{
+    position:relative;
+    width:25px;height:25px;
+    border-radius:50%;
+    border:none;
+    box-shadow:
+      0 3px 8px -2px rgba(63,29,18,0.35),
+      inset 0 1px 1px rgba(255,255,255,0.5);
+    cursor:pointer;
+    padding:0;
+    transition:transform .15s cubic-bezier(.34,1.56,.64,1);
+  }
+  .swatch::after{
+    content:'';
+    position:absolute;
+    inset:-4px;
+    border-radius:50%;
+    border:2px solid var(--ink);
+    opacity:0;
+    transform:scale(0.7);
+    transition:opacity .15s ease, transform .15s cubic-bezier(.34,1.56,.64,1);
+  }
+  .swatch.selected{ transform:scale(1.08); }
+  .swatch.selected::after{ opacity:1; transform:scale(1); }
+  .tool-btn{
+    width:34px;height:34px;
+    border-radius:50%;
+    border:none;
+    background:rgba(255,255,255,0.5);
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:background .15s ease, color .15s ease, transform .15s cubic-bezier(.34,1.56,.64,1);
+  }
+  .tool-btn svg{ width:16px; height:16px; }
+  .tool-btn .dot{
+    border-radius:50%;
+    background:currentColor;
+  }
+  #xthinBtn .dot{ width:3.5px; height:3.5px; }
+  #thinBtn .dot{ width:7px; height:7px; }
+  #thickBtn .dot{ width:12.5px; height:12.5px; }
+  .tool-btn.selected{
+    background:var(--c1-b);
+    color:#fff;
+    transform:scale(1.06);
+  }
+  .tool-sep{
+    width:1px;
+    height:22px;
+    background:rgba(63,29,18,0.14);
+  }
+
+  @media (max-width:480px){
+    #drawToolbar{
+      max-width:94vw;
+      overflow-x:auto;
+      padding:8px 13px;
+      gap:9px;
+    }
+    .swatch{width:21px;height:21px;}
+    .tool-btn{width:30px;height:30px;}
+    .tool-btn svg{width:14px;height:14px;}
+  }
+  .flip{position:relative;}
+  .wt{display:flex;flex-direction:column;gap:14px;}
+  .wt-row{display:grid;grid-template-columns:96px 1fr;gap:14px;background:var(--bg-soft);border-radius:20px;padding:14px;align-items:stretch;}
+  @media(max-width:560px){.wt-row{grid-template-columns:1fr;}}
+  .wt-word{display:flex;align-items:center;justify-content:center;border-radius:14px;background:linear-gradient(155deg,var(--c1-a),var(--c1-b));color:#fff;font-family:'Manrope',sans-serif;font-weight:800;font-size:22px;font-style:italic;padding:10px;box-shadow:0 8px 16px -8px var(--c1-sh);}
+  .wt-items{display:flex;flex-direction:column;}
+  .wt-item{display:grid;grid-template-columns:104px 1fr;gap:6px 12px;padding:10px 4px;border-top:1.5px solid var(--line);}
+  .wt-item:first-child{border-top:none;}
+  @media(max-width:560px){.wt-item{grid-template-columns:1fr;}}
+  .wt-pos{font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;color:var(--c1-b);}
+  .wt-desc{font-size:13px;line-height:1.45;color:var(--ink-soft);}
+  .wt-desc b{color:var(--ink);}
+  .wt-ex{grid-column:2;font-size:14.5px;line-height:1.5;font-style:italic;color:var(--ink);}
+  .wt-ex b{font-style:normal;color:var(--c1-b);}
+  @media(max-width:560px){.wt-ex{grid-column:1;}}
+.wt-word{font-size:14.5px !important;line-height:1.15;padding:6px 4px;overflow-wrap:anywhere;hyphens:auto;}
+</style>
+<script src="page-theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Синтаксис · Урок</div>
+    <div class="kicker tag" id="totalTag"></div>
+  </div>
+
+  <h1>Прості <span class="hl">&</span> складні речення</h1>
+
+  <div class="topictoggle" id="topictoggle"></div>
+  <div class="tabbar" id="subtabbar"></div>
+  <div class="tabbar nested" id="subsubtabbar"></div>
+
+  <div class="card" id="lessonArea"></div>
+
+  <footer>@movoznavka</footer>
+</div>
+
+<script>
+/* ============================================================
+   ЯК ДОДАТИ ЧИ ЗМІНИТИ МАТЕРІАЛ
+   Весь контент живе в об'єкті TOPICS нижче.
+   Щоб додати картку/слово — скопіюй існуючий блок { ... }
+   всередині cards / words і зміни текст між лапками.
+   Щоб додати новий підрозділ (вкладку) — скопіюй один об'єкт
+   зі списку subs цілком і зміни tab / title / вміст.
+   ============================================================ */
+
+const TOPICS = {
+  synon: {
+    label: "Прості & складні",
+    subs: [
+      {
+        id: "y-idea", tab: "Що це таке", dot: "1", type: "cards",
+        title: "Синтаксична синонімія: просте ⇄ складне",
+        intro: "Одну й ту саму думку можна висловити <b>простим</b> реченням (з виділеним членом) або <b>складним</b> (з підрядною частиною). У завданні треба поєднати їх за <b>значенням</b>, а не за словами. Тисни на картку.",
+        cards: [
+          {rule: "Ідея", desc: "виділений член ≈ підрядна частина", examples: [{word: "Підрядна частина відповідає на те саме питання, що й виділений член простого речення.", note: "У завданні НМТ чотири прості речення (1–4) і п’ять складних (А–Д): одне складне — зайве."}]},
+          {rule: "Зразок: мета", desc: "навіщо? з якою метою?", examples: [{word: "Туристи сіли перепочити. ⇄ Треба добре робити, щоб добре жити.", note: "обставина мети ⇄ підрядна мети"}]},
+          {rule: "Зразок: спосіб дії", desc: "як? у який спосіб?", examples: [{word: "Я пишу швидко. ⇄ Іван грає так, як його навчили.", note: "обставина способу дії ⇄ підрядна способу дії"}]},
+          {rule: "Алгоритм", desc: "4 кроки", examples: [{word: "1) знайди виділений фрагмент; 2) постав до нього питання; 3) визнач, яким членом речення він є; 4) знайди підрядну частину, що відповідає на те саме питання.", note: "Слова в реченнях можуть зовсім не збігатися. Збігатися має питання."}]},
+          {rule: "Зайве речення", desc: "одне з А–Д пари не має", examples: [{word: "Спершу поєднай очевидні пари, а зайве визнач методом виключення.", note: "Не поспішай: схожі сполучники (коли, щоб, як) можуть мати різні значення."}]}
+        ],
+        mnemo: "Питання до виділеного фрагмента = питання до підрядної частини."
+      },
+      {
+        id: "y-table", tab: "Таблиця відповідників", dot: "2", type: "wtable",
+        title: "Що чому відповідає",
+        intro: "Член простого речення → вид підрядної частини, питання й типові засоби зв’язку.",
+        rows: [
+          {word: "Означення", items: [{pos: "→ означальна", desc: "який? котрий? чий? · який, що, котрий, де, коли", ex: "Книжка з малюнками ⇄ книжка, у якій є малюнки"}]},
+          {word: "Додаток", items: [{pos: "→ з’ясувальна", desc: "кого? що? про що? · що, щоб, ніби, чи, як, коли", ex: "Бабуся нагадала про зустріч ⇄ Бабуся нагадала, що буде зустріч"}]},
+          {word: "Обст. способу дії", items: [{pos: "→ способу дії", desc: "як? у який спосіб? · як, мов, ніби, наче, так…як", ex: "Я пишу швидко ⇄ Іван грає так, як його навчили"}]},
+          {word: "Обст. часу", items: [{pos: "→ часу", desc: "коли? відколи? доки? · коли, поки, доки, відколи, після того як", ex: "Після лекції студенти сперечалися ⇄ Коли лекція скінчилася, студенти сперечалися"}]},
+          {word: "Обст. місця", items: [{pos: "→ місця", desc: "де? куди? звідки? · де, куди, звідки", ex: "Біля озера стоїть дуб ⇄ Там, де озеро, стоїть дуб"}]},
+          {word: "Обст. причини", items: [{pos: "→ причини", desc: "чому? через що? · бо, тому що, оскільки, через те що", ex: "Через спеку урок скасували ⇄ Урок скасували, бо була спека"}]},
+          {word: "Обст. мети", items: [{pos: "→ мети", desc: "навіщо? з якою метою? · щоб, для того щоб, аби", ex: "Прийшла осінь позолотити ліс ⇄ Щоб добре жити, треба добре робити"}]},
+          {word: "Обст. умови", items: [{pos: "→ умови", desc: "за якої умови? · якщо, коли…тоді, якби", ex: "Не знаючи броду, не лізь у воду ⇄ Коли за все берешся, тоді нічого не зробиш"}]},
+          {word: "Обст. допусту", items: [{pos: "→ допустова", desc: "незважаючи на що? · хоч, хай, дарма що, незважаючи на те що", ex: "Ідемо вперед попри перешкоди ⇄ Красен труд, хоч рясен піт"}]},
+          {word: "Обст. міри й ступеня", items: [{pos: "→ міри і ступеня", desc: "наскільки? якою мірою? · що…то, чим…тим, так…що", ex: "Натрудилась душа до сьомого поту ⇄ Чим темніша ніч, тим ясніші зорі"}]}
+        ]
+      },
+      {
+        id: "y-demo", tab: "Розбираємо пари", dot: "3", type: "demo",
+        title: "Бачимо питання",
+        intro: "Біля кожного фрагмента — питання, на яке він відповідає. Пари мають однакове питання.",
+        lbl: "Питання",
+        who: ["навіщо?", "як?", "коли?", "який?", "що?"],
+        sentences: [
+          "Прийшла осінь [позолотити|навіщо?] ліс.",
+          "[Щоб добре жити|навіщо?], треба добре робити.",
+          "Одірветься листочок і попливе, [як човник|як?].",
+          "Душа мліє, [ніби щось до тебе промовляє|як?].",
+          "Люблю, [коли хвилі юрбою шумлять|що?].",
+          "Пругкий вітер жене на південь [отару хмар|що?].",
+          "Чужа душа — [темний|який?] ліс.",
+          "І мовчала дорога, [що, здавалося, в небо вела|яка?]."
+        ],
+        note: "Зверни увагу: «коли» тут не про час, а відповідає на питання «що люблю?». Це з’ясувальна частина."
+      },
+      {
+        id: "y-trap", tab: "Пастки", dot: "4", type: "cards",
+        title: "Одне слово, різні значення",
+        intro: "Сполучник сам не вирішує. Дивись на питання й на зміст. Тисни на картку.",
+        cards: [
+          {rule: "КОЛИ", desc: "час? умова? з’ясувальна?", examples: [{word: "Коли стемніло, ми вийшли. (час)", note: "Коли за все берешся, тоді нічого не зробиш. (умова: можна замінити на «якщо»)"}, {word: "Люблю, коли хвилі шумлять. (з’ясувальна: люблю — що?)"}]},
+          {rule: "ЩОБ", desc: "мета? з’ясувальна? означальна?", examples: [{word: "Щоб добре жити, треба добре робити. (мета: навіщо?)", note: "Радив, щоб ми прийшли раніше. (з’ясувальна: радив — що?)"}, {word: "Я не такий, щоб зрадити людину. (означальна: який?)"}]},
+          {rule: "ЯК", desc: "спосіб дії? з’ясувальна?", examples: [{word: "Іван грає так, як його навчили. (спосіб дії: як?)", note: "Видно було, як красувалися жита. (з’ясувальна: видно було — що?)"}]},
+          {rule: "ЩО", desc: "означальна? з’ясувальна?", examples: [{word: "Дорога, що в небо вела. (означальна: яка?)", note: "Знаю, що настала весна. (з’ясувальна: знаю — що?)"}]},
+          {rule: "ЧИМ…ТИМ", desc: "міра і ступінь", examples: [{word: "Чим темніша ніч, тим ясніші зорі.", note: "відповідає обставині міри й ступеня: наскільки? якою мірою?"}]}
+        ]
+      }
+    ]
+  }
+};
+
+const TOPIC_ORDER = ["synon"];
+
+let activeTopic = "synon";
+let activeSub = 0;
+let activeSubsub = 0;
+
+const topictoggle = document.getElementById('topictoggle');
+const subtabbar = document.getElementById('subtabbar');
+const subsubtabbar = document.getElementById('subsubtabbar');
+const lessonArea = document.getElementById('lessonArea');
+
+function resetNav(){ activeSub = 0; activeSubsub = 0; }
+function currentSub(){ return TOPICS[activeTopic].subs[activeSub]; }
+function currentSection(){
+  const sub = currentSub();
+  if(sub.type === "nested") return sub.subsubs[activeSubsub];
+  return sub;
+}
+
+// чорнило кожної вкладки зберігається окремо
+const drawStore = {};
+function sectionKey(){ return activeTopic + '__' + activeSub + '__' + activeSubsub; }
+function saveCurrentDrawing(){
+  if(window.getDrawingSnapshot) drawStore[sectionKey()] = window.getDrawingSnapshot();
+  if(window.Stickers) window.Stickers.save(sectionKey());
+}
+function restoreCurrentDrawing(){
+  if(window.setDrawingSnapshot) window.setDrawingSnapshot(drawStore[sectionKey()] || null);
+  if(window.Stickers) window.Stickers.load(sectionKey());
+}
+
+function renderTopics(){
+  if(TOPIC_ORDER.length <= 1){ topictoggle.innerHTML = ""; topictoggle.style.display = "none"; return; }
+  topictoggle.style.display = "flex";
+  topictoggle.innerHTML = TOPIC_ORDER.map(key => `
+    <button class="${key===activeTopic?'active':''}" data-key="${key}">${TOPICS[key].label}</button>
+  `).join('');
+  topictoggle.querySelectorAll('button').forEach(btn=>{
+    attachTapToggle(btn, ()=>{
+      saveCurrentDrawing();
+      activeTopic = btn.dataset.key;
+      resetNav();
+      renderAll();
+    });
+  });
+}
+
+function renderSubs(){
+  const subs = TOPICS[activeTopic].subs;
+  if(subs.length <= 1){ subtabbar.innerHTML = ""; subtabbar.style.display = "none"; return; }
+  subtabbar.style.display = "flex";
+  subtabbar.innerHTML = subs.map((s,i)=>`
+    <button class="tab ${i===activeSub?'active':''}" data-i="${i}">
+      <span class="dot">${s.dot}</span>${s.tab}
+    </button>`).join('');
+  subtabbar.querySelectorAll('.tab').forEach(btn=>{
+    attachTapToggle(btn, ()=>{
+      saveCurrentDrawing();
+      activeSub = +btn.dataset.i;
+      activeSubsub = 0;
+      renderAll();
+    });
+  });
+}
+
+function renderSubSubs(){
+  const sub = currentSub();
+  if(sub.type !== "nested"){ subsubtabbar.innerHTML = ""; subsubtabbar.style.display = "none"; return; }
+  subsubtabbar.style.display = "flex";
+  subsubtabbar.innerHTML = sub.subsubs.map((s,i)=>`
+    <button class="tab ${i===activeSubsub?'active':''}" data-i="${i}">
+      <span class="dot">${s.dot}</span>${s.tab}
+    </button>`).join('');
+  subsubtabbar.querySelectorAll('.tab').forEach(btn=>{
+    attachTapToggle(btn, ()=>{
+      saveCurrentDrawing();
+      activeSubsub = +btn.dataset.i;
+      renderSubSubs();
+      renderContent();
+    });
+  });
+}
+
+function renderContent(){
+  const s = currentSection();
+  let html = `<p class="section-title">${s.title}</p>${s.intro ? `<p class="section-intro">${s.intro}</p>` : ''}`;
+  if(s.type === "cards"){
+    html += `<div class="cardgrid">${s.cards.map((c)=>`
+      <div class="flip" data-kind="card">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <div class="flip-rule">${c.rule}</div>
+            <div class="flip-desc">${c.desc||''}</div>
+            <div class="flip-hint">натисни →</div>
+          </div>
+          <div class="flip-face flip-back">
+            ${c.examples.map(e=>`<div class="flip-example">${e.word}${e.ipa?' '+e.ipa:''}</div>${e.note?`<div class="flip-note">${e.note}</div>`:''}`).join('')}
+          </div>
+        </div>
+      </div>`).join('')}</div>`;
+    if(s.mnemo) html += `<div class="mnemo">${s.mnemo}</div>`;
+  }
+  if(s.type === "exceptions"){
+    html += `<div class="chiprow">${s.words.map((w)=>`
+      <div class="chip" data-kind="chip">
+        <div class="w">${w.word}</div>
+        <div class="ipa">${w.ipa}</div>
+      </div>`).join('')}</div>`;
+  }
+  if(s.type === "demo"){
+    const fmt = t => t.replace(/\[([^|\]]+)\|([^\]]+)\]/g, (m,w,who)=>{
+      const no = who.startsWith('!');
+      return `<span class="ann${no?' no':''}"><span class="who">${no?who.slice(1):who}</span><span class="w">${w}</span></span>`;
+    });
+    html += `<div class="who-strip"><span class="lbl">${s.lbl||'Підставляємо'}</span>${s.who.map(w=>`<span class="pill${s.noWho?' no':''}">${w}</span>`).join('')}</div>`;
+    html += `<div class="sent-list">${s.sentences.map(t=>`<div class="sent">${fmt(t)}</div>`).join('')}</div>`;
+    if(s.note) html += `<div class="demo-note">${s.note}</div>`;
+  }
+
+  if(s.type === "wtable"){
+    html += `<div class="wt">${s.rows.map(r=>`
+      <div class="wt-row">
+        <div class="wt-word">${r.word}</div>
+        <div class="wt-items">${r.items.map(i=>`
+          <div class="wt-item">
+            <div class="wt-pos">${i.pos}</div>
+            <div class="wt-desc">${i.desc}</div>
+            <div class="wt-ex">${i.ex}</div>
+          </div>`).join('')}</div>
+      </div>`).join('')}</div>`;
+  }
+
+  lessonArea.innerHTML = html;
+  lessonArea.querySelectorAll('[data-kind="card"], [data-kind="chip"]').forEach(el=>{
+    attachTapToggle(el, ()=>{ el.classList.toggle('open'); });
+  });
+  syncCanvasAfterRender();
+}
+
+
+function drawArcs(){
+  document.querySelectorAll('.arrsent').forEach(b=>{
+    const c=b.querySelector('.common'), t=b.querySelector('.t1'), svg=b.querySelector('svg.arc');
+    if(!c||!t||!svg) return;
+    const x1=c.offsetLeft+c.offsetWidth/2, x2=t.offsetLeft+t.offsetWidth/2;
+    svg.setAttribute('width', b.offsetWidth);
+    svg.setAttribute('height', 26);
+    svg.innerHTML = `<path d="M${x1},21 C${x1},1 ${x2},1 ${x2},20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M${x2-4},14 L${x2},20 L${x2+4},14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  });
+}
+window.addEventListener('resize', drawArcs);
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(drawArcs);
+
+function syncCanvasAfterRender(){
+  requestAnimationFrame(drawArcs);
+  if(window.resizeDrawCanvas){
+    requestAnimationFrame(()=> requestAnimationFrame(()=>{
+      window.resizeDrawCanvas();
+      restoreCurrentDrawing();
+    }));
+  }
+}
+
+// надійне розпізнавання "тапу" (не залежить від click; перо в режимі малювання не перемикає картки)
+function attachTapToggle(el, handler){
+  let sx = 0, sy = 0, penTap = false, tracking = false;
+  el.addEventListener('pointerdown', (e)=>{
+    tracking = true;
+    sx = e.clientX; sy = e.clientY;
+    penTap = e.pointerType === 'pen';
+  }, {passive:true});
+  el.addEventListener('pointerup', (e)=>{
+    if(!tracking) return;
+    tracking = false;
+    if(penTap && window.isDrawingActive && window.isDrawingActive()) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if(Math.hypot(dx,dy) > 10) return;
+    handler(e);
+  });
+}
+window.attachTapToggle = attachTapToggle;
+
+
+function renderAll(){
+  renderTopics();
+  renderSubs();
+  renderSubSubs();
+  renderContent();
+}
+
+renderAll();
+
+</script>
+<script src="pen.js"></script>
+<script src="stickers.js"></script>
+</body>
+</html>
