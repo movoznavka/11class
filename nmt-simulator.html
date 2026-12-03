@@ -326,6 +326,23 @@ async function sendReport(sc,annul){
   }
 }
 
+// -------- надсилання недороблених спроб --------
+let lastPartial='';
+function sendPartial(){
+  if(!S||!S.start||S.finished||S.annulled||TEACHER) return;
+  const sig=JSON.stringify(S.saved); if(sig===lastPartial) return;
+  const sc=scoreOf(); let done=0,mx=0;
+  sc.rows.forEach(function(r){ if(r.v!==undefined){ done++; mx+=r.m; } });
+  const wrong=[]; sc.rows.forEach(function(r){ if(r.v!==undefined&&r.p<r.m) wrong.push(r.n+(D.tasks[r.n-1].type==='match'?' ('+r.p+'/'+r.m+')':'')); });
+  lastPartial=sig;
+  const body=JSON.stringify({type:'quiz_result',student:student,testName:'НМТ · Українська мова · '+D.title+' (НЕ завершено)',
+    correct:sc.pts,answered:mx,total:sc.max,wrongList:wrong,flaggedList:[],reviewLink:'',
+    note:'⏸ Учень вийшов, не завершивши тест: виконано '+done+' із '+D.tasks.length+' завдань, залишилось часу '+fmt(remain())+', попереджень: '+S.warns,finished:false});
+  try{ fetch(LOG_WEBAPP_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:body}); }catch(e){}
+}
+window.addEventListener('pagehide',sendPartial);
+document.addEventListener('visibilitychange',function(){ if(document.hidden) sendPartial(); });
+
 // -------- захист від списування --------
 let guardOn=false,lastWarn=0;
 function armGuard(){ if(TEACHER||guardOn) return; guardOn=true; document.addEventListener('visibilitychange',onVis); window.addEventListener('blur',onBlur); document.addEventListener('contextmenu',noCtx); document.addEventListener('copy',noCtx); }

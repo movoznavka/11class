@@ -992,6 +992,15 @@ const BLOCKS = [
           test: {status: "ready", href: "teksty.html"}}
       ]}
     ]
+  },
+  {
+    name: "НМТ",
+    subgroups: [
+      { title: null, items: [
+        {icon: "Н", status: "ready", title: "Симулятор НМТ · Українська мова", href: "nmt-simulator.html",
+          desc: "Пробне тестування: 30 завдань, 2 години"}
+      ]}
+    ]
   }
 ];
 
@@ -1026,7 +1035,7 @@ function matchTestPillHtml(test){
 }
 
 function renderBlocks_(){
-  const BLK_KEY = {"Фонетика":"phon","Орфографія":"orf","Лексикологія":"lex","Морфологія":"morf","Синтаксис і пунктуація":"syn","Тексти":"txt"};
+  const BLK_KEY = {"Фонетика":"phon","Орфографія":"orf","Лексикологія":"lex","Морфологія":"morf","Синтаксис і пунктуація":"syn","Тексти":"txt","НМТ":"nmt"};
   blocksEl.innerHTML = BLOCKS.map(block => `
     <div class="block" data-blk="${BLK_KEY[block.name]||''}">
       <div class="block-header">
