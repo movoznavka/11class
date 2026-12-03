@@ -120,6 +120,20 @@ body.exam .passage{background:none;border:0;border-radius:0;padding:0;margin:8px
 body.exam .ref{background:none;border:0;padding:0;margin:0 0 22px;font-size:17px}
 .xt{scroll-margin-top:20px}
 .xside{align-self:stretch}
+.mwrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin:6px 0 4px}
+@media(max-width:760px){.mwrap{grid-template-columns:1fr}}
+.mL{background:linear-gradient(180deg,#e8f1fb,#dbe9f6);border-radius:10px;padding:14px 14px 8px}
+.mR{background:#eef3ee;border-radius:10px;padding:14px;min-height:120px}
+.mhd{font-size:12px;font-weight:800;color:#6a7a90;text-transform:uppercase;letter-spacing:.05em;margin:0 0 10px}
+.mrow2{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.mbc{flex:1.05;background:#cfe3f4;border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.45;color:#2d3d52;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.marr{color:#6b7a8c;font-size:18px}
+.slot2{flex:1;min-height:96px;border:2px dashed #b7c6d6;border-radius:8px;background:rgba(255,255,255,.6);display:flex;align-items:stretch}
+.slot2.over{border-color:#c8102e;background:#fff}
+.mgc{position:relative;background:#a9e29b;border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.45;color:#25361f;box-shadow:0 1px 3px rgba(0,0,0,.12);cursor:grab;margin-bottom:12px;flex:1;display:flex;justify-content:space-between;gap:8px}
+.mgc.sel{outline:3px solid #c8102e}
+.slot2 .mgc{margin:0}
+.mx{flex:0 0 26px;height:26px;align-self:flex-end;background:#fff;border-radius:4px;text-align:center;line-height:24px;font-weight:700;color:#444;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.2)}
 /* exam */
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .top .ttl{font-weight:800;font-size:17px}
@@ -356,14 +370,14 @@ function taskHtml(i){
     }).join('')+'</div>';
   } else {
     const val=Array.isArray(v)?v:[null,null,null,null];
-    b+='<div class="mh">'+t.lh+'</div>';
-    b+=t.left.map(function(l,r){
-      return '<div class="mrow"><div class="mtxt"><span class="mn">'+(r+1)+'</span><span>'+l+'</span></div><div class="slot'+(val[r]!=null?' f':'')+'" data-r="'+r+'">'+(val[r]!=null?LET[val[r]]:'')+'</div></div>';
-    }).join('');
-    b+='<div class="mh">'+t.rh+'</div><div class="mopts">'+t.opts.map(function(o,k){
-      const used=val.indexOf(k)>=0;
-      return '<div class="mo'+(used?' used':'')+((selOpt&&selOpt.i===i&&selOpt.k===k)?' sel':'')+'" draggable="true" data-k="'+k+'"><span class="lt">'+LET[k]+'</span><span>'+o+'</span></div>';
-    }).join('')+'</div><div class="hint">Перетягніть букву на клітинку або торкніться букви, а потім клітинки. Торкніться заповненої клітинки, щоб очистити її.</div>';
+    b+='<div class="mwrap"><div class="mL"><div class="mhd">'+t.lh+'</div>'+t.left.map(function(l,r){
+      const k=val[r];
+      const slot=(k!=null)?'<div class="mgc" draggable="true" data-k="'+k+'"><span class="mgt"><b>'+LET[k]+'.</b> '+t.opts[k]+'</span><span class="mx" data-x="'+r+'">×</span></div>':'';
+      return '<div class="mrow2"><div class="mbc"><b>'+(r+1)+'.</b> '+l+'</div><span class="marr">→</span><div class="slot2'+(k!=null?' f':'')+'" data-r="'+r+'">'+slot+'</div></div>';
+    }).join('')+'</div><div class="mR"><div class="mhd">'+t.rh+'</div>'+t.opts.map(function(o,k){
+      if(val.indexOf(k)>=0) return '';
+      return '<div class="mgc'+((selOpt&&selOpt.i===i&&selOpt.k===k)?' sel':'')+'" draggable="true" data-k="'+k+'"><span class="mgt"><b>'+LET[k]+'.</b> '+o+'</span></div>';
+    }).join('')+'</div></div><div class="hint">Перетягніть відповідь з правої колонки в клітинку або торкніться відповіді, а потім клітинки. «×» повертає відповідь назад.</div>';
   }
   const isSaved=S.saved[i]!==undefined && sameVal(S.saved[i],v);
   b+='<div class="xact"><button class="xsave" data-s="1"'+(hasVal(v)?'':' disabled')+'>Зберегти відповідь</button>'+(isSaved?'<span class="saved-lbl">Збережено ✓</span>':'')+'</div>';
@@ -423,20 +437,18 @@ function bindTask(i){
   } else {
     const getVal=function(){ const v=curValOf(i); return Array.isArray(v)?v.slice():[null,null,null,null]; };
     const assign=function(r,k){ const val=getVal(); const o=val.indexOf(k); if(o>=0) val[o]=null; val[r]=k; draft[i]=val; selOpt=null; refreshTask(i); };
-    el.querySelectorAll('.mo').forEach(function(m){
+    el.querySelectorAll('.mgc').forEach(function(m){
       const k=+m.dataset.k;
-      m.onclick=function(){ selOpt=(selOpt&&selOpt.i===i&&selOpt.k===k)?null:{i:i,k:k}; refreshTask(i); };
+      m.onclick=function(e){ if(e.target.classList.contains('mx')) return; if(m.closest('.mR')){ selOpt=(selOpt&&selOpt.i===i&&selOpt.k===k)?null:{i:i,k:k}; refreshTask(i); } };
       m.ondragstart=function(e){ e.dataTransfer.setData('text/plain',String(k)); selOpt=null; };
     });
-    el.querySelectorAll('.slot').forEach(function(sl){
+    el.querySelectorAll('.mx').forEach(function(x){ x.onclick=function(e){ e.stopPropagation(); const val=getVal(); val[+x.dataset.x]=null; draft[i]=val; refreshTask(i); }; });
+    el.querySelectorAll('.slot2').forEach(function(sl){
       const r=+sl.dataset.r;
-      sl.onclick=function(){
-        if(selOpt&&selOpt.i===i){ assign(r,selOpt.k); return; }
-        const val=getVal(); if(val[r]!=null){ val[r]=null; draft[i]=val; refreshTask(i); }
-      };
+      sl.onclick=function(e){ if(e.target.classList.contains('mx')) return; if(selOpt&&selOpt.i===i){ assign(r,selOpt.k); } };
       sl.ondragover=function(e){ e.preventDefault(); sl.classList.add('over'); };
       sl.ondragleave=function(){ sl.classList.remove('over'); };
-      sl.ondrop=function(e){ e.preventDefault(); const k=parseInt(e.dataTransfer.getData('text/plain'),10); if(!isNaN(k)) assign(r,k); };
+      sl.ondrop=function(e){ e.preventDefault(); sl.classList.remove('over'); const k=parseInt(e.dataTransfer.getData('text/plain'),10); if(!isNaN(k)) assign(r,k); };
     });
   }
 }
