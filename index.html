@@ -2954,6 +2954,7 @@ function showNamePicker_(studentCode, allowed, members){
     if (scene) { scene.remove(); scene=null; }
     document.body.removeAttribute('data-theme');
     current=null; cur=null;
+    try { localStorage.setItem('portalTheme', JSON.stringify({n:'off', t:Date.now()})); } catch(e){}
   }
 
   function badgeText_(){
