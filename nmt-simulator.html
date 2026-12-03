@@ -26,6 +26,22 @@ button{font:inherit;cursor:pointer}
 .vlist{display:grid;gap:10px;margin:16px 0}
 .vlist a{display:block;padding:14px;border:2px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);font-weight:700}
 .vlist a:hover{border-color:var(--pri);background:var(--sel)}
+html:has(body.plain),body.plain{background:#fff}
+.nm-page{text-align:center;max-width:980px;margin:0 auto;padding-top:24vh}
+.nm-page h1{font-size:26px;font-weight:800;letter-spacing:.01em;margin:0 0 34px;color:#222}
+.nm-page p{color:#444;font-size:17px;margin:0 0 18px}
+.nm-inp{width:100%;max-width:560px;padding:20px 16px;border:1px solid #d9d9d9;border-radius:6px;text-align:center;font:inherit;font-size:19px;color:#333;background:#fafafa;-webkit-user-select:text;user-select:text}
+.nm-inp:focus{outline:none;border-color:#c97b84}
+.nm-btn{display:block;margin:36px auto 0;background:#d9525f;color:#fff;border:0;border-radius:4px;padding:16px 38px;font-weight:700;font-size:18px}
+.nm-btn:disabled{background:#e8a0a7;cursor:default}
+@media(max-width:600px){.nm-page h1{font-size:22px}.nm-page{padding-top:14vh}}
+.rl-page{max-width:1100px;margin:0 auto;padding:30px 28px 40px;font-size:15.5px;line-height:1.55;color:#333;position:relative}
+.rl-page p{margin:0 0 14px}.rl-page .c{text-align:center}
+.rl-page h3{text-align:center;font-size:20px;margin:30px 0 16px;color:#222}
+.rl-who{position:absolute;right:28px;top:6px;font-size:13px;color:#777}
+.rl-btnrow{text-align:right;margin-top:30px}
+.rl-btn{background:#d32f2f;color:#fff;border:0;border-radius:4px;padding:15px 30px;font-weight:700;font-size:16px}
+.rl-btn:hover{background:#b71c1c}
 /* exam */
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .top .ttl{font-weight:800;font-size:17px}
@@ -103,7 +119,8 @@ const LET = ["А","Б","В","Г","Д"];
 const DURATION = 120*60*1000;
 const MAX_WARN = 3;
 const app = document.getElementById('app');
-const VID = parseInt(URLP.get('v')||'0',10);
+let VID = parseInt(URLP.get('v')||'0',10);
+const AUTO = !VID;
 let D = null, S = null, student = "", cur = 0, tick = null, draft = {}, selOpt = null, sending = false;
 
 function lget(k){ try{return localStorage.getItem(k);}catch(e){return null;} }
@@ -119,15 +136,50 @@ function screenPick(){
     (window.NMT_LIST||[]).map(function(v){ return '<a href="?v='+v.id+(TEACHER?'&vchytel=1':'')+'">'+esc(v.title)+'</a>'; }).join('') + '</div></div>';
 }
 function screenName(){
-  app.innerHTML = '<div class="card center"><h1>Симулятор НМТ</h1><p>Українська мова · '+esc(D.title)+'</p>' +
-    '<input class="inp" id="nm" placeholder="Прізвище та ім’я" maxlength="60" value="'+esc(lget('student_name')||'')+'">' +
-    '<button class="btn" id="go">Далі →</button></div>';
-  const nm=document.getElementById('nm');
-  document.getElementById('go').onclick=function(){
+  document.body.classList.add('plain');
+  app.innerHTML = '<div class="nm-page"><h1>ПРОБНИЙ НАЦІОНАЛЬНИЙ МУЛЬТИПРЕДМЕТНИЙ ТЕСТ — 2026</h1>' +
+    '<p>Будь ласка, впишіть своє ПІБ для початку тестування.</p>' +
+    '<input class="nm-inp" id="nm" maxlength="60" autocomplete="off" value="'+esc(lget('student_name')||'')+'">' +
+    '<button class="nm-btn" id="go">Підтвердити</button></div>';
+  const nm=document.getElementById('nm'), go=document.getElementById('go');
+  const upd=function(){ go.disabled=!nm.value.trim(); };
+  nm.oninput=upd; upd();
+  const submit=function(){
     const v=nm.value.trim(); if(!v){ nm.focus(); return; }
-    student=v; lset('student_name',v); afterName();
+    student=v; lset('student_name',v); if(AUTO) chooseVariant(); else afterName();
   };
+  go.onclick=submit; nm.onkeydown=function(e){ if(e.key==='Enter') submit(); };
 }
+function doneKey(){ return 'nmt::done::'+student+(TEACHER?'::t':''); }
+function getDone(){ try{ return JSON.parse(lget(doneKey())||'[]'); }catch(e){ return []; } }
+function markDone(id){ const d=getDone(); if(d.indexOf(id)<0){ d.push(id); lset(doneKey(),JSON.stringify(d)); } }
+function loadVariant(id,cb){
+  VID=id;
+  if(window.NMT_DATA&&window.NMT_DATA[id]){ D=window.NMT_DATA[id]; cb(); return; }
+  const sc=document.createElement('script'); sc.src='nmt-v'+id+'.js';
+  sc.onload=function(){ D=(window.NMT_DATA||{})[id]; if(D) cb(); else app.innerHTML='<div class="card center"><h1>Варіант не знайдено</h1></div>'; };
+  sc.onerror=function(){ app.innerHTML='<div class="card center"><h1>Варіант не знайдено</h1><p>Файл nmt-v'+id+'.js відсутній.</p></div>'; };
+  document.head.appendChild(sc);
+}
+function chooseVariant(){
+  const list=(window.NMT_LIST||[]).map(function(v){return v.id;});
+  const sfx=TEACHER?'::t':'';
+  for(let i=0;i<list.length;i++){            // незавершена спроба — продовжуємо її
+    const raw=lget('nmt::'+list[i]+'::'+student+sfx);
+    if(raw){ try{ const o=JSON.parse(raw); if(o&&o.start&&!o.finished){ loadVariant(list[i],afterName); return; } }catch(e){} }
+  }
+  const done=getDone();
+  for(let i=0;i<list.length;i++){
+    if(done.indexOf(list[i])<0){ loadVariant(list[i],afterName); return; }
+  }
+  screenAllDone();
+}
+function screenAllDone(){
+  document.body.classList.remove('plain');
+  app.innerHTML='<div class="card center"><h1>Усі варіанти пройдено</h1><p>'+esc(student)+', ви виконали всі доступні варіанти. Нові з’являться пізніше.</p><button class="btn ghost" id="rs">Почати з першого</button></div>';
+  document.getElementById('rs').onclick=function(){ lset(doneKey(),'[]'); (window.NMT_LIST||[]).forEach(function(v){ try{localStorage.removeItem('nmt::'+v.id+'::'+student+(TEACHER?'::t':''));}catch(e){} }); chooseVariant(); };
+}
+function nextVariant(){ try{localStorage.removeItem(key());}catch(e){} S=null; if(AUTO) chooseVariant(); else screenRules(); }
 function afterName(){
   const raw = lget(key());
   if(raw){ try{ S=JSON.parse(raw); }catch(e){ S=null; } }
@@ -137,20 +189,38 @@ function afterName(){
   screenRules();
 }
 function screenRules(){
-  app.innerHTML = '<div class="card center"><h1>Правила тестування</h1><ul class="rules">' +
-    '<li>Тест містить <b>30 завдань</b>: 25 з одним правильним варіантом (1 бал) і 5 на встановлення відповідності (до 4 балів).</li>' +
-    '<li>На виконання відведено <b>2 години</b>. Таймер іде без зупинок.</li>' +
-    '<li>Обравши відповідь, натисніть <b>«Зберегти відповідь»</b> — інакше вона не зарахується.</li>' +
-    '<li>У завданнях 26–30 перетягніть букву до потрібної цифри (на телефоні: торкніться букви, потім клітинки).</li>' +
-    '<li>Переходити між завданнями можна в будь-який час.</li>' +
-    (TEACHER?'':'<li class="warnli"><b>Не залишайте сторінку</b> і не перемикайте вкладки. Після <b>3 попереджень</b> тест анулюється.</li>') +
-    '</ul><button class="btn" id="st">Розпочати</button></div>';
+  document.body.classList.add('plain');
+  const guard = TEACHER ? '' :
+    '<p><b>Увага!</b> Протягом тестування не залишайте сторінку: не перемикайте вкладки, не згортайте вікно, не відкривайте інші програми. Кожну таку спробу буде зафіксовано як <b>спробу списування</b>. Після <b>третього попередження</b> тест буде анульовано, а результат становитиме 0 балів.</p>';
+  app.innerHTML = '<div class="rl-page"><div class="rl-who">'+esc(student)+'</div>'+
+  '<p class="c">Шановний учаснику / Шановна учасниче!</p>'+
+  '<p>Ви увійшли на персональну сторінку. <b>Перевірте</b>, будь ласка, чи зазначені в правому верхньому куті прізвище, ім’я, по батькові (за наявності) збігаються з Вашими. Якщо ні — повідомте про це вчителя.</p>'+
+  '<p>Ознайомтеся з інформацією щодо особливостей проходження тесту, а також з інструкцією щодо роботи в сервісі. Це пробне тестування з української мови у форматі НМТ.</p>'+
+  '<p>Протягом часу, відведеного на тестування, <b>Вам заборонено</b>:<br>заважати іншим учасникам;<br>спілкуватися в будь-якій формі з іншим учасником;<br>користуватися мобільним телефоном, підручниками, конспектами, іншими матеріалами та підказками, а також іншими програмами й сайтами, що не передбачені тестуванням.</p>'+
+  '<p>Пам’ятайте, що в разі невиконання цих вимог Вас буде позбавлено права продовжувати роботу над тестом, а Ваші результати анулюють.</p>'+
+  guard+
+  '<p>Якщо Ви забули вимкнути мобільний телефон чи залишити його або заборонені предмети осторонь, пропонуємо зробити це зараз.</p>'+
+  '<p>Якщо під час тестування Вам потрібно буде вийти, попередьте вчителя. <b>Зауважте:</b> відлік часу не буде зупинено. Також повідомте вчителя, якщо у Вас виникли проблеми з інтернет-з’єднанням або маєте запитання, що не стосуються змісту завдань.</p>'+
+  '<p>Тест складається з <b>30 завдань</b>: у завданнях 1–25 потрібно обрати одну правильну відповідь (1 бал), у завданнях 26–30 — встановити відповідність (до 4 балів). На виконання відведено <b>120 хвилин</b>.</p>'+
+  '<h3>Інструкція щодо роботи в сервісі</h3>'+
+  '<p>Після натискання на кнопку «Я погоджуюсь з правилами тесту» у правому верхньому куті екрана з’явиться таймер відліку часу, який показуватиме, скільки часу залишилося до завершення тесту. Розпочати можна з будь-якого завдання. Повертатися до завдань, надавати та зберігати відповіді можна протягом усього відведеного часу. На боковій панелі відображатимуться опрацьовані Вами завдання.</p>'+
+  '<p>Для зарахування відповіді на завдання Ви маєте натиснути на кнопку «Зберегти відповідь». Для виправлення відповіді Ви можете вибрати інший варіант і повторно натиснути на кнопку «Зберегти відповідь» — у такому разі буде зараховано останню збережену Вами відповідь.</p>'+
+  '<p><b>Увага!</b> Якщо Ви не збережете відповіді, її не буде зараховано під час визначення результату.</p>'+
+  '<p>У завданнях 26–30 перетягніть букву до потрібної цифри (на телефоні: торкніться букви, а потім клітинки).</p>'+
+  '<p>Уважно читайте завдання й правила їх виконання. Відповідайте лише після того, як уважно прочитали та зрозуміли завдання. За потреби використовуйте аркуш паперу як чернетку.</p>'+
+  '<p>Якщо Ви достроково завершите роботу над завданнями й збережете надані відповіді — можете завершити тест, натиснувши на кнопку «Завершити тест». <b>Будьте уважні:</b> на екрані з’явиться напис з інформацією про те, на які завдання Ви не надали та/або не зберегли відповідей. Ви можете повернутися до них, надати й зберегти відповіді.</p>'+
+  '<p>Після натискання на кнопку «Завершити тест» буде зараховано тільки збережені відповіді, повернутися до завдань буде неможливо.</p>'+
+  '<p>Зичимо успіху!</p>'+
+  '<div class="rl-btnrow"><button class="rl-btn" id="st">Я погоджуюсь з правилами тесту</button></div></div>';
+  window.scrollTo(0,0);
   document.getElementById('st').onclick=function(){
+    document.body.classList.remove('plain');
     S={start:Date.now(),saved:{},warns:0,finished:false,annulled:false,sent:false};
-    save(); startExam();
+    save(); markDone(VID); startExam();
   };
 }
 function startExam(){
+  document.body.classList.remove('plain');
   cur=0; draft={}; selOpt=null;
   document.title='НМТ · '+D.title;
   renderExam();
@@ -295,9 +365,9 @@ function screenResult(){
     '<p>Виконано завдань: '+Object.keys(S.saved).length+' із '+D.tasks.length+' · час: '+fmt(spent)+(S.byTime?' (час вичерпано)':'')+'</p>'+
     '<div class="rgrid">'+g+'</div><div class="hint">Зелені — правильно, жовті — частково, червоні — помилка, сірі — без відповіді. Торкніться номера, щоб побачити ключ.</div>'+
     '<div style="text-align:left">'+rev+'</div><div id="snd" class="send"></div>'+
-    '<div class="actions" style="justify-content:center"><button class="btn" id="again">Пройти ще раз</button></div></div>';
+    '<div class="actions" style="justify-content:center"><button class="btn" id="again">Далі →</button></div></div>';
   document.querySelectorAll('.rg').forEach(function(b){ b.onclick=function(){ const e=document.getElementById('rv'+b.dataset.i); e.classList.toggle('hidden'); }; });
-  document.getElementById('again').onclick=function(){ try{localStorage.removeItem(key());}catch(e){} S=null; screenRules(); };
+  document.getElementById('again').onclick=nextVariant;
   if(!S.sent) sendReport(sc,false);
   else { const e=document.getElementById('snd'); e.textContent='Результат надіслано вчителю ✓'; e.className='send ok'; }
 }
@@ -369,18 +439,15 @@ function screenAnnul(again){
   const old=document.getElementById('wov'); if(old) old.remove();
   app.innerHTML='<div class="card center" style="border-top:6px solid var(--bad)"><h1 style="color:var(--bad)">ТЕСТ АНУЛЬОВАНО</h1><p>Ліміт порушень вичерпано.</p><div class="big" style="color:var(--bad)">0 <span style="font-size:22px">балів</span></div><div id="snd" class="send"></div>'+
     '<button class="btn" id="again">Спробувати ще раз</button></div>';
-  document.getElementById('again').onclick=function(){ try{localStorage.removeItem(key());}catch(e){} S=null; screenRules(); };
+  document.getElementById('again').onclick=nextVariant;
   if(!S.sent) sendReport(scoreOf(),true);
   else { const e=document.getElementById('snd'); e.textContent='Результат надіслано вчителю ✓'; e.className='send ok'; }
 }
 
 // -------- старт --------
 (function init(){
-  if(!VID){ screenPick(); return; }
-  const s=document.createElement('script'); s.src='nmt-v'+VID+'.js';
-  s.onload=function(){ D=(window.NMT_DATA||{})[VID]; if(!D){ app.innerHTML='<div class="card center"><h1>Варіант не знайдено</h1></div>'; return; } screenName(); };
-  s.onerror=function(){ app.innerHTML='<div class="card center"><h1>Варіант не знайдено</h1><p>Файл nmt-v'+VID+'.js відсутній.</p></div>'; };
-  document.head.appendChild(s);
+  if(AUTO){ screenName(); return; }
+  loadVariant(VID,screenName);
 })();
 </script>
 </body>
