@@ -210,8 +210,8 @@ body.exam .ref{background:none;border:0;padding:0;margin:0 0 22px;font-size:17px
 <script>
 const LOG_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzDs5WkG3yAOIFbj4BEvTczkCynEAkhIja0ThB3LGtpXerg2pUdtcX1AzDTisH_v36k/exec";
 const URLP = new URLSearchParams(location.search);
-let TEACHER = URLP.get('vchytel') === '1';
-try{ if(TEACHER) localStorage.setItem('pgTeacher','1'); else if(localStorage.getItem('pgTeacher')==='1') TEACHER=true; }catch(e){}
+const TEACHER = URLP.get('vchytel') === '1';
+// Режим вчителя — ТІЛЬКИ за ?vchytel=1 у посиланні (без запам’ятовування), щоб перевірка «як учень» була справжньою.
 if(TEACHER) document.body.classList.add('teacher');
 const LET = ["А","Б","В","Г","Д"];
 const DURATION = 120*60*1000;
