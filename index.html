@@ -1265,6 +1265,21 @@ Object.keys(STUDENT_ACCESS).forEach(function(code){
   NORMALIZED_ACCESS[normalizeCode(code)] = STUDENT_ACCESS[code];
 });
 
+// Тестовий «учень» Вчитель (?u=Вчитель): видно ВСІ теми й тести, як у справжнього учня,
+// але з обмеженнями учня (контроль виходу в симуляторі тощо) — щоб перевіряти очима учня.
+(function(){
+  const all = [];
+  BLOCKS.forEach(function(b){
+    if (b.generalTest) all.push(b.generalTest.href);
+    if (b.matchTest) all.push(b.matchTest.href);
+    b.subgroups.forEach(function(sg){
+      if (sg.generalTest) all.push(sg.generalTest.href);
+      sg.items.forEach(function(it){ all.push(it.href); if (it.test) all.push(it.test.href); });
+    });
+  });
+  NORMALIZED_ACCESS[normalizeCode('Вчитель')] = all;
+})();
+
 // ============================================================
 // ЗАВЕРШЕННЯ ВХОДУ УЧНЯ: ховає закриті теми, підвантажує ДЗ,
 // і — головне — дописує ?student=Ім'я в кожне посилання на урок,
