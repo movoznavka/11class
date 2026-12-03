@@ -162,6 +162,9 @@ function loadVariant(id,cb){
   document.head.appendChild(sc);
 }
 function chooseVariant(){
+  if(TEACHER){   // у режимі вчителя завжди починаємо з чистого аркуша (з правилами)
+    try{ (window.NMT_LIST||[]).forEach(function(v){ localStorage.removeItem('nmt::'+v.id+'::'+student+'::t'); }); localStorage.removeItem(doneKey()); }catch(e){}
+  }
   const list=(window.NMT_LIST||[]).map(function(v){return v.id;});
   const sfx=TEACHER?'::t':'';
   for(let i=0;i<list.length;i++){            // незавершена спроба — продовжуємо її
