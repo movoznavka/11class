@@ -87,7 +87,7 @@ body.exam .timer{box-shadow:none;border:1px solid #e3e3e3;border-radius:6px;font
 .xtabs{display:flex;gap:6px;border-bottom:1px solid #e6e6e6;margin-bottom:18px}
 .xtab{background:none;border:0;padding:16px 8px;margin-right:22px;font-weight:600;font-size:16px;color:#444;border-bottom:3px solid transparent}
 .xtab.on{color:#c8102e;border-bottom-color:#c8102e}
-.xtop{position:sticky;top:0;z-index:25;background:#f3f3f3;border-left:4px solid #c8102e;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px}
+.xtop{background:#f3f3f3;border-left:4px solid #c8102e;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px}
 .xtopt{color:#444;font-size:15px;line-height:1.5}.xtopt a{color:#c8102e;font-weight:700;margin-left:8px;text-decoration:none}
 .xtopr{display:flex;align-items:center;gap:14px;flex-shrink:0}
 .xfinpill{background:#c8102e;color:#fff;border:0;border-radius:22px;padding:13px 26px;font-weight:700;font-size:15px}
@@ -96,7 +96,10 @@ body.exam .timer{border:0;background:transparent;padding:0;font-size:20px;color:
 .xeye{background:#c8102e;color:#fff;border:0;border-radius:4px;width:40px;height:40px;font-size:17px}
 .xcrumb{color:#777;font-size:15px;margin:0 0 14px}.xcrumb .r{color:#c8102e}
 .xct{text-align:center;font-weight:700;font-size:19px;margin:2px 0 14px}
-.xcard{top:96px}
+.xcard{top:20px}
+.tmf{position:fixed;top:12px;right:16px;z-index:40;background:#fff;border:1px solid #ddd;border-radius:8px;padding:8px 14px;font-weight:800;font-size:20px;font-variant-numeric:tabular-nums;box-shadow:0 2px 10px rgba(0,0,0,.12);display:none}
+.tmf.show{display:block}
+.tmf.low{color:#c8102e}
 .cfm .box.fin{text-align:left;max-width:740px;padding:30px 34px}
 .cfm .fin h3{margin:0 0 12px;font-size:21px;color:#222}
 .cfm .fin p{font-size:15.5px;margin:0 0 22px;color:#555}
@@ -113,6 +116,10 @@ body.exam .timer{border:0;background:transparent;padding:0;font-size:20px;color:
 .restbl th,.restbl td{border:1px solid #ddd;padding:13px 14px;text-align:left}
 .restbl td.sc{background:#a8f0a8;text-align:center;font-weight:700}
 .resn{color:#777;font-size:13px;margin:12px 2px}
+body.exam .passage{background:none;border:0;border-radius:0;padding:0;margin:8px 0 14px;font-size:inherit}
+body.exam .ref{background:none;border:0;padding:0;margin:0 0 22px;font-size:17px}
+.xt{scroll-margin-top:20px}
+.xside{align-self:stretch}
 /* exam */
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .top .ttl{font-weight:800;font-size:17px}
@@ -330,6 +337,7 @@ function fmt(ms){ const s=Math.ceil(ms/1000),h=Math.floor(s/3600),m=Math.floor(s
 function onTick(){
   const el=document.getElementById('tm'); if(!el) return;
   const r=remain(); el.textContent=fmt(r); el.classList.toggle('low',r<10*60*1000);
+  const f2=document.getElementById('tmf'); if(f2){ f2.textContent=fmt(r); f2.classList.toggle('low',r<10*60*1000); }
   if(r<=0){ clearInterval(tick); finish(true); }
 }
 
@@ -341,7 +349,7 @@ function taskHtml(i){
   const t=D.tasks[i], v=curValOf(i);
   let pre='';
   if(t.n===21) pre+='<div class="ref"><b>Завдання 21–25 стосуються речень, що первісно становили зв’язний текст.</b>'+D.text21.map(function(r){return '<div><span class="sym">'+r[0]+'</span>'+r[1]+'</div>';}).join('')+'</div>';
-  let b='<div class="xq">'+t.q+'</div>';
+  let b='<div class="xq">'+t.q.replace(/\((\d)\)/g,'<b>($1)</b>')+'</div>';
   if(t.type==='single'){
     b+='<div class="xopts">'+t.opts.map(function(o,k){
       return '<div class="xo'+(v===k?' on':'')+'" data-k="'+k+'"><span class="rd"></span><span class="xl">'+LET[k]+'</span><span>'+o+'</span></div>';
@@ -382,19 +390,20 @@ function renderExam(){
     '<div id="paneExam"><div class="xtop" id="xtop"><div class="xtopt" id="xtopt">Пробний НМТ-2026 обмежений у часі. Таймер праворуч показує, скільки хвилин залишилося до кінця роботи. Вибравши відповідь, не забудьте натиснути "Зберегти відповідь". <a href="#" id="hidei">Сховати</a></div>'+
     '<div class="xtopr"><button class="xfinpill" id="fin">Завершити роботу над тестом</button><span class="timer" id="tm">'+fmt(remain())+'</span><button class="xeye" id="eye" title="Сховати/показати таймер">👁</button></div></div>'+
     '<div class="xcrumb">Іспит &gt; <span class="r">Пробний НМТ-2026</span> &gt; НМТ-2026</div>'+
-    '<div class="xlayout"><div class="xmain">'+main+'</div>'+
+    '<div class="xlayout"><div class="xmain">'+main+'<div class="xfin"><button class="xfinbtn" id="fin2">Завершити роботу над тестом</button></div></div>'+
     '<div class="xside"><div class="xcard"><div class="xct">Завдання</div><div class="grid">'+gridH+'</div>'+
     '<div class="legend"><i style="background:var(--pri)"></i>збережено<br><i style="background:#fff7e6;border:1px solid var(--warn)"></i>не збережено<br><i style="background:#fff;border:1px solid var(--line)"></i>без відповіді</div></div></div></div></div>'+
-    '<div id="paneRules" class="hidden">'+rulesHtml(false)+'</div>';
+    '<div class="tmf" id="tmf">'+fmt(remain())+'</div><div id="paneRules" class="hidden">'+rulesHtml(false)+'</div>';
   document.querySelectorAll('.gb').forEach(function(b){ b.onclick=function(){ const e=document.getElementById('t'+b.dataset.i); if(e) e.scrollIntoView({behavior:'smooth',block:'start'}); }; });
-  document.getElementById('fin').onclick=confirmFinish;
+  document.getElementById('fin').onclick=confirmFinish; document.getElementById('fin2').onclick=confirmFinish;
+  if(window.IntersectionObserver){ new IntersectionObserver(function(en){ const f=document.getElementById('tmf'); if(f) f.classList.toggle('show',!en[0].isIntersecting&&!document.getElementById('paneExam').classList.contains('hidden')); }).observe(document.getElementById('xtop')); }
   document.querySelectorAll('.xtab').forEach(function(tb){ tb.onclick=function(){
     document.querySelectorAll('.xtab').forEach(function(x){ x.classList.toggle('on',x===tb); });
     document.getElementById('paneExam').classList.toggle('hidden',tb.dataset.tab!=='exam');
     document.getElementById('paneRules').classList.toggle('hidden',tb.dataset.tab!=='rules');
   }; });
   document.getElementById('hidei').onclick=function(e){ e.preventDefault(); document.getElementById('xtopt').style.visibility='hidden'; };
-  document.getElementById('eye').onclick=function(){ const t=document.getElementById('tm'); t.style.visibility=(t.style.visibility==='hidden')?'visible':'hidden'; };
+  document.getElementById('eye').onclick=function(){ const t=document.getElementById('tm'),f=document.getElementById('tmf'); const v=(t.style.visibility==='hidden')?'visible':'hidden'; t.style.visibility=v; f.style.visibility=v; };
   D.tasks.forEach(function(t,i){ bindTask(i); });
   updateGrid(); onTick();
 }
