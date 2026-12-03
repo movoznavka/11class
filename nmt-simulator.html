@@ -42,6 +42,77 @@ html:has(body.plain),body.plain{background:#fff}
 .rl-btnrow{text-align:right;margin-top:30px}
 .rl-btn{background:#d32f2f;color:#fff;border:0;border-radius:4px;padding:15px 30px;font-weight:700;font-size:16px}
 .rl-btn:hover{background:#b71c1c}
+body.exam{--pri:#c8102e;--pri2:#a30d26;--sel:#fbeaed;background:#fff}
+html:has(body.exam){background:#fff}
+body.exam .xh{position:sticky;top:0;z-index:20;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eee;margin-bottom:14px}
+body.exam .timer{box-shadow:none;border:1px solid #e3e3e3;border-radius:6px;font-size:21px}
+.xlayout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:26px;align-items:start}
+@media(max-width:860px){.xlayout{grid-template-columns:1fr}.xside{order:-1}}
+.xcard{border:1px solid #e3e3e3;border-radius:6px;padding:14px;position:sticky;top:78px;background:#fff}
+@media(max-width:860px){.xcard{position:static}}
+.xnote{background:#fdf0f0;border-left:4px solid #c8102e;padding:12px 16px;margin:0 0 18px;font-size:14.5px;color:#444}
+.xt h2{font-size:24px;margin:8px 0 12px;padding-bottom:8px;border-bottom:1px solid #e8e8e8;color:#222}
+.xq{font-size:17px;line-height:1.55;margin:0 0 16px;color:#222}
+.xopts{display:grid;gap:4px}
+.xo{display:flex;align-items:flex-start;gap:12px;padding:11px 8px;cursor:pointer;font-size:16.5px;line-height:1.45;border-radius:4px}
+.xo:hover{background:#f6f6f6}
+.xo .rd{flex:0 0 20px;height:20px;border:2px solid #777;border-radius:50%;margin-top:2px;position:relative;background:#fff}
+.xo.on .rd{border-color:#c8102e}
+.xo.on .rd:after{content:"";position:absolute;inset:3px;border-radius:50%;background:#c8102e}
+.xo .xl{font-weight:800;color:#555;flex:0 0 18px}
+.xact{margin:18px 0 6px;display:flex;align-items:center;gap:14px}
+.xsave{background:#fff;border:1px solid #ccc;border-radius:4px;padding:11px 24px;font-weight:700;font-size:14.5px;color:#444}
+.xsave:hover:not(:disabled){border-color:#c8102e;color:#c8102e}
+.xsave:disabled{opacity:.5;cursor:default}
+.xsep{border-top:2px dashed #ddd;margin:34px 0}
+.xfin{text-align:right;margin:40px 0 60px}
+.xfinbtn{background:#c8102e;color:#fff;border:0;border-radius:4px;padding:14px 26px;font-weight:700;font-size:15px}
+.xfinbtn:hover{background:#a30d26}
+.mrow .mtxt{background:#fafafa}
+.cfm{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:70;padding:16px}
+.cfm .box{background:#fff;border-radius:10px;padding:36px 44px;text-align:center;max-width:720px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.cfm p{font-size:17px;color:#444;margin:0 0 26px}
+.cfm .yes{background:#c8102e;color:#fff;border:0;border-radius:4px;padding:12px 34px;font-weight:700;font-size:16px;margin-right:12px}
+.cfm .no{background:#fff;color:#c8102e;border:1px solid #c8102e;border-radius:4px;padding:11px 26px;font-weight:700;font-size:15px}
+.intro{max-width:1060px;margin:60px auto;background:#fff;border-radius:6px;box-shadow:0 2px 14px rgba(0,0,0,.14);padding:36px 38px 40px}
+.intro h2{display:inline-block;font-size:24px;margin:0 0 26px;padding-bottom:10px;border-bottom:2px solid #c8102e;color:#222}
+.introrow{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:#fafafa;border:1px solid #ddd;border-left:12px solid #c8102e;padding:22px 28px}
+.introrow b{font-size:20px;letter-spacing:.01em;text-transform:uppercase;color:#222}
+.introbtn{background:#c8102e;color:#fff;border:0;border-radius:6px;padding:20px 42px;font-weight:800;font-size:19px;text-transform:uppercase}
+.introbtn:hover{background:#a30d26}
+.xbar{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid #e6e6e6}
+.xlogo{width:44px;height:44px;border-radius:50%;background:#2e9e6b;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;border:3px solid #d8efe4}
+.xbt{font-weight:800;font-size:19px;color:#444;flex:1}
+.xuser{font-weight:600;color:#222}
+.xtabs{display:flex;gap:6px;border-bottom:1px solid #e6e6e6;margin-bottom:18px}
+.xtab{background:none;border:0;padding:16px 8px;margin-right:22px;font-weight:600;font-size:16px;color:#444;border-bottom:3px solid transparent}
+.xtab.on{color:#c8102e;border-bottom-color:#c8102e}
+.xtop{position:sticky;top:0;z-index:25;background:#f3f3f3;border-left:4px solid #c8102e;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px}
+.xtopt{color:#444;font-size:15px;line-height:1.5}.xtopt a{color:#c8102e;font-weight:700;margin-left:8px;text-decoration:none}
+.xtopr{display:flex;align-items:center;gap:14px;flex-shrink:0}
+.xfinpill{background:#c8102e;color:#fff;border:0;border-radius:22px;padding:13px 26px;font-weight:700;font-size:15px}
+.xfinpill:hover{background:#a30d26}
+body.exam .timer{border:0;background:transparent;padding:0;font-size:20px;color:#222}
+.xeye{background:#c8102e;color:#fff;border:0;border-radius:4px;width:40px;height:40px;font-size:17px}
+.xcrumb{color:#777;font-size:15px;margin:0 0 14px}.xcrumb .r{color:#c8102e}
+.xct{text-align:center;font-weight:700;font-size:19px;margin:2px 0 14px}
+.xcard{top:96px}
+.cfm .box.fin{text-align:left;max-width:740px;padding:30px 34px}
+.cfm .fin h3{margin:0 0 12px;font-size:21px;color:#222}
+.cfm .fin p{font-size:15.5px;margin:0 0 22px;color:#555}
+.cfm .fbtns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.cfm .fo{background:#fff;color:#c8102e;border:1px solid #c8102e;border-radius:4px;padding:12px 22px;font-weight:700;font-size:14.5px}
+.cfm .fy{background:#c8102e;color:#fff;border:0;border-radius:4px;padding:13px 24px;font-weight:700;font-size:14.5px}
+.fwarn{display:flex;gap:16px;border:2px solid #c8102e;padding:16px 18px;color:#222}
+.ex{flex:0 0 28px;height:28px;border-radius:50%;background:#c8102e;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.fwarn .fl{font-size:14px;margin-top:8px;line-height:1.5}
+.resbox{max-width:1000px;margin:50px auto;border:1px solid #ddd;padding:26px;background:#fff}
+.resh{background:#f6f7f9;border-radius:6px;padding:22px 24px;font-weight:700;font-size:20px;color:#222;margin-bottom:26px}
+.restbl{display:flex;gap:18px;align-items:flex-start;border:2px solid #c8102e;padding:24px 22px}
+.restbl table{border-collapse:collapse;flex:1;font-size:16px}
+.restbl th,.restbl td{border:1px solid #ddd;padding:13px 14px;text-align:left}
+.restbl td.sc{background:#a8f0a8;text-align:center;font-weight:700}
+.resn{color:#777;font-size:13px;margin:12px 2px}
 /* exam */
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .top .ttl{font-weight:800;font-size:17px}
@@ -92,7 +163,13 @@ html:has(body.plain),body.plain{background:#fff}
 .ov .card{max-width:460px;text-align:center}
 .ov h2{margin:0 0 8px}
 .ov.annul .card{border-top:6px solid var(--bad)}
-.ov.warn .card{border-top:6px solid var(--warn)}
+.ov.warn{background:#e22b2b;z-index:99}
+.ov.warn .card{background:transparent;box-shadow:none;color:#fff;max-width:760px}
+.ov.warn h2{font-size:54px;font-weight:800;margin:0 0 28px;display:flex;align-items:center;justify-content:center;gap:18px}
+.ov.warn .stop{width:56px;height:56px;background:#f0508a;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);display:inline-block;border:0}
+.ov.warn h4{font-size:21px;margin:0 0 26px}
+.ov.warn p{font-size:18px;margin:0 0 30px}
+.ov.warn button{background:#fff;color:#b71c1c;border:0;border-radius:4px;padding:15px 34px;font-weight:700;font-size:17px}
 /* result */
 .big{font-size:54px;font-weight:800;color:var(--pri);margin:6px 0}
 .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:7px;margin:14px 0}
@@ -191,11 +268,10 @@ function afterName(){
   if(S && S.start){ return startExam(); }
   screenRules();
 }
-function screenRules(){
-  document.body.classList.add('plain');
+function rulesHtml(withBtn){
   const guard = TEACHER ? '' :
     '<p><b>Увага!</b> Протягом тестування не залишайте сторінку: не перемикайте вкладки, не згортайте вікно, не відкривайте інші програми. Кожну таку спробу буде зафіксовано як <b>спробу списування</b>. Після <b>третього попередження</b> тест буде анульовано, а результат становитиме 0 балів.</p>';
-  app.innerHTML = '<div class="rl-page"><div class="rl-who">'+esc(student)+'</div>'+
+    let h = '<div class="rl-page"><div class="rl-who">'+esc(student)+'</div>'+
   '<p class="c">Шановний учаснику / Шановна учасниче!</p>'+
   '<p>Ви увійшли на персональну сторінку. <b>Перевірте</b>, будь ласка, чи зазначені в правому верхньому куті прізвище, ім’я, по батькові (за наявності) збігаються з Вашими. Якщо ні — повідомте про це вчителя.</p>'+
   '<p>Ознайомтеся з інформацією щодо особливостей проходження тесту, а також з інструкцією щодо роботи в сервісі. Це пробне тестування з української мови у форматі НМТ.</p>'+
@@ -215,9 +291,27 @@ function screenRules(){
   '<p>Після натискання на кнопку «Завершити тест» буде зараховано тільки збережені відповіді, повернутися до завдань буде неможливо.</p>'+
   '<p>Зичимо успіху!</p>'+
   '<div class="rl-btnrow"><button class="rl-btn" id="st">Я погоджуюсь з правилами тесту</button></div></div>';
+  if(!withBtn) h=h.replace(/<div class="rl-btnrow">.*<\/div><\/div>$/,'</div>');
+  return h;
+}
+function screenRules(){
+  document.body.classList.add('plain');
+  app.innerHTML = rulesHtml(true);
   window.scrollTo(0,0);
   document.getElementById('st').onclick=function(){
-    document.body.classList.remove('plain');
+    const c=document.createElement('div'); c.className='cfm';
+    c.innerHTML='<div class="box"><p>Чи дійсно Ви погоджуєтеся з Правилами проходження тесту?</p><button class="yes">Так</button><button class="no">Ні</button></div>';
+    document.body.appendChild(c);
+    c.querySelector('.no').onclick=function(){ c.remove(); };
+    c.querySelector('.yes').onclick=function(){ c.remove(); screenIntro(); };
+  };
+}
+function screenIntro(){
+  const d=new Date(), p2=function(n){return String(n).padStart(2,'0');};
+  const dt=p2(d.getDate())+'.'+p2(d.getMonth()+1)+'.'+d.getFullYear(), tm=p2(d.getHours())+':'+p2(d.getMinutes());
+  window.scrollTo(0,0);
+  app.innerHTML='<div class="intro"><h2>Вступні випробування</h2><div class="introrow"><b>НМТ, '+dt+' року, час початку: '+tm+'</b><button class="introbtn" id="go2">Перейти до тесту</button></div></div>';
+  document.getElementById('go2').onclick=function(){
     S={start:Date.now(),saved:{},warns:0,finished:false,annulled:false,sent:false};
     save(); markDone(VID); startExam();
   };
@@ -229,6 +323,7 @@ function startExam(){
   renderExam();
   clearInterval(tick); tick=setInterval(onTick,500); onTick();
   armGuard();
+  if(!TEACHER&&S.left){ S.left=false; save(); lastWarn=0; setTimeout(violation,300); }
 }
 function remain(){ return Math.max(0, S.start+DURATION-Date.now()); }
 function fmt(ms){ const s=Math.ceil(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60; return h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0'); }
@@ -238,94 +333,113 @@ function onTick(){
   if(r<=0){ clearInterval(tick); finish(true); }
 }
 
-function task(){ return D.tasks[cur]; }
-function savedOf(i){ return S.saved[i]; }
-function curVal(){ const i=cur; return (draft[i]!==undefined)?draft[i]:S.saved[i]; }
-
-function renderExam(){
-  const t=task();
-  let gridH='';
-  D.tasks.forEach(function(x,i){
-    const cls=['gb']; if(S.saved[i]!==undefined) cls.push('saved'); else if(draft[i]!==undefined&&hasVal(draft[i])) cls.push('draft'); if(i===cur) cls.push('cur');
-    gridH+='<button class="'+cls.join(' ')+'" data-i="'+i+'">'+x.n+'</button>';
-  });
-  let body='<div class="qhead">Завдання '+t.n+' з '+D.tasks.length+'</div>';
-  if(t.group==='txt'){
-    body+='<div class="ref"><b>Завдання 21–25 стосуються речень, що первісно становили зв’язний текст.</b>'+D.text21.map(function(r){return '<div><span class="sym">'+r[0]+'</span>'+r[1]+'</div>';}).join('')+'</div>';
-  }
-  body+='<div class="q">'+t.q+'</div>';
-  const v=curVal();
-  if(t.type==='single'){
-    body+='<div class="opts'+(t.short?' short':'')+'">'+t.opts.map(function(o,k){
-      return '<button class="opt'+(v===k?' on':'')+'" data-k="'+k+'"><span class="lt">'+LET[k]+'</span><span>'+o+'</span></button>';
-    }).join('')+'</div>';
-  } else {
-    const val=Array.isArray(v)?v:[null,null,null,null];
-    body+='<div class="mh">'+t.lh+'</div>';
-    body+=t.left.map(function(l,r){
-      return '<div class="mrow"><div class="mtxt"><span class="mn">'+(r+1)+'</span><span>'+l+'</span></div><div class="slot'+(val[r]!=null?' f':'')+'" data-r="'+r+'">'+(val[r]!=null?LET[val[r]]:'')+'</div></div>';
-    }).join('');
-    body+='<div class="mh">'+t.rh+'</div><div class="mopts">'+t.opts.map(function(o,k){
-      const used=val.indexOf(k)>=0;
-      return '<div class="mo'+(used?' used':'')+(selOpt===k?' sel':'')+'" draggable="true" data-k="'+k+'"><span class="lt">'+LET[k]+'</span><span>'+o+'</span></div>';
-    }).join('')+'</div><div class="hint">Перетягніть букву на клітинку або торкніться букви, а потім клітинки. Торкніться заповненої клітинки, щоб очистити її.</div>';
-  }
-  const isSaved=S.saved[cur]!==undefined && sameVal(S.saved[cur],v);
-  body+='<div class="actions"><button class="btn ghost" id="pv"'+(cur===0?' disabled':'')+'>← Назад</button>'+
-    '<button class="btn" id="sv"'+(hasVal(v)?'':' disabled')+'>Зберегти відповідь</button>'+
-    (isSaved?'<span class="saved-lbl">✓ Збережено</span>':'')+
-    '<span class="sp"></span><button class="btn ghost" id="nx"'+(cur===D.tasks.length-1?' disabled':'')+'>Далі →</button></div>';
-  app.innerHTML='<div class="top"><div><div class="ttl">НМТ · Українська мова · '+esc(D.title)+'</div><div class="who">'+esc(student)+(TEACHER?' · режим вчителя':'')+'</div></div><div class="timer" id="tm">'+fmt(remain())+'</div></div>'+
-    '<div class="layout"><div class="card">'+body+'</div><div class="side"><div class="card"><div class="grid">'+gridH+'</div>'+
-    '<div class="legend"><i style="background:var(--pri)"></i>збережено<br><i style="background:#fff7e6;border:1px solid var(--warn)"></i>не збережено<br><i style="background:#fff;border:1px solid var(--line)"></i>без відповіді</div>'+
-    '<button class="btn red" id="fin" style="width:100%">Завершити тест</button></div></div></div>';
-  bindExam();
-}
+function curValOf(i){ return (draft[i]!==undefined)?draft[i]:S.saved[i]; }
 function hasVal(v){ return Array.isArray(v)?v.some(function(x){return x!=null;}):(v!=null&&v!==undefined); }
 function sameVal(a,b){ return JSON.stringify(a)===JSON.stringify(b); }
 
-function bindExam(){
-  const t=task();
-  document.querySelectorAll('.gb').forEach(function(b){ b.onclick=function(){ cur=+b.dataset.i; selOpt=null; renderExam(); }; });
-  document.getElementById('pv').onclick=function(){ cur--; selOpt=null; renderExam(); };
-  document.getElementById('nx').onclick=function(){ cur++; selOpt=null; renderExam(); };
+function taskHtml(i){
+  const t=D.tasks[i], v=curValOf(i);
+  let pre='';
+  if(t.n===21) pre+='<div class="ref"><b>Завдання 21–25 стосуються речень, що первісно становили зв’язний текст.</b>'+D.text21.map(function(r){return '<div><span class="sym">'+r[0]+'</span>'+r[1]+'</div>';}).join('')+'</div>';
+  let b='<div class="xq">'+t.q+'</div>';
+  if(t.type==='single'){
+    b+='<div class="xopts">'+t.opts.map(function(o,k){
+      return '<div class="xo'+(v===k?' on':'')+'" data-k="'+k+'"><span class="rd"></span><span class="xl">'+LET[k]+'</span><span>'+o+'</span></div>';
+    }).join('')+'</div>';
+  } else {
+    const val=Array.isArray(v)?v:[null,null,null,null];
+    b+='<div class="mh">'+t.lh+'</div>';
+    b+=t.left.map(function(l,r){
+      return '<div class="mrow"><div class="mtxt"><span class="mn">'+(r+1)+'</span><span>'+l+'</span></div><div class="slot'+(val[r]!=null?' f':'')+'" data-r="'+r+'">'+(val[r]!=null?LET[val[r]]:'')+'</div></div>';
+    }).join('');
+    b+='<div class="mh">'+t.rh+'</div><div class="mopts">'+t.opts.map(function(o,k){
+      const used=val.indexOf(k)>=0;
+      return '<div class="mo'+(used?' used':'')+((selOpt&&selOpt.i===i&&selOpt.k===k)?' sel':'')+'" draggable="true" data-k="'+k+'"><span class="lt">'+LET[k]+'</span><span>'+o+'</span></div>';
+    }).join('')+'</div><div class="hint">Перетягніть букву на клітинку або торкніться букви, а потім клітинки. Торкніться заповненої клітинки, щоб очистити її.</div>';
+  }
+  const isSaved=S.saved[i]!==undefined && sameVal(S.saved[i],v);
+  b+='<div class="xact"><button class="xsave" data-s="1"'+(hasVal(v)?'':' disabled')+'>Зберегти відповідь</button>'+(isSaved?'<span class="saved-lbl">Збережено ✓</span>':'')+'</div>';
+  return pre+'<div class="xt" id="t'+i+'" data-i="'+i+'"><h2>Завдання '+t.n+'</h2>'+b+'</div>';
+}
+function updateGrid(){
+  document.querySelectorAll('.gb').forEach(function(g){
+    const i=+g.dataset.i;
+    g.classList.toggle('saved',S.saved[i]!==undefined);
+    g.classList.toggle('draft',S.saved[i]===undefined&&draft[i]!==undefined&&hasVal(draft[i]));
+  });
+}
+function renderExam(){
+  document.body.classList.add('exam');
+  let gridH='';
+  D.tasks.forEach(function(x,i){ gridH+='<button class="gb" data-i="'+i+'">'+x.n+'</button>'; });
+  let main='<div class="xnote">Завдання мають декілька варіантів відповіді, з яких лише ОДИН правильний. Виберіть правильний варіант та <b>ЗБЕРЕЖІТЬ</b>.</div>';
+  D.tasks.forEach(function(t,i){
+    if(t.n===26) main+='<div class="xnote">У завданнях 26–30 до кожного із чотирьох фрагментів інформації, позначених цифрою, доберіть один правильний варіант, позначений буквою.</div>';
+    main+=taskHtml(i)+(i<D.tasks.length-1?'<div class="xsep"></div>':'');
+  });
+  app.innerHTML='<div class="xbar"><div class="xlogo"><span>НМТ</span></div><div class="xbt">Симуляція НМТ-2026</div><div class="xuser">'+esc(student)+(TEACHER?' (вчитель)':'')+' ▼</div></div>'+
+    '<div class="xtabs"><button class="xtab on" data-tab="exam">Іспит</button><button class="xtab" data-tab="rules">Інструкція</button></div>'+
+    '<div id="paneExam"><div class="xtop" id="xtop"><div class="xtopt" id="xtopt">Пробний НМТ-2026 обмежений у часі. Таймер праворуч показує, скільки хвилин залишилося до кінця роботи. Вибравши відповідь, не забудьте натиснути "Зберегти відповідь". <a href="#" id="hidei">Сховати</a></div>'+
+    '<div class="xtopr"><button class="xfinpill" id="fin">Завершити роботу над тестом</button><span class="timer" id="tm">'+fmt(remain())+'</span><button class="xeye" id="eye" title="Сховати/показати таймер">👁</button></div></div>'+
+    '<div class="xcrumb">Іспит &gt; <span class="r">Пробний НМТ-2026</span> &gt; НМТ-2026</div>'+
+    '<div class="xlayout"><div class="xmain">'+main+'</div>'+
+    '<div class="xside"><div class="xcard"><div class="xct">Завдання</div><div class="grid">'+gridH+'</div>'+
+    '<div class="legend"><i style="background:var(--pri)"></i>збережено<br><i style="background:#fff7e6;border:1px solid var(--warn)"></i>не збережено<br><i style="background:#fff;border:1px solid var(--line)"></i>без відповіді</div></div></div></div></div>'+
+    '<div id="paneRules" class="hidden">'+rulesHtml(false)+'</div>';
+  document.querySelectorAll('.gb').forEach(function(b){ b.onclick=function(){ const e=document.getElementById('t'+b.dataset.i); if(e) e.scrollIntoView({behavior:'smooth',block:'start'}); }; });
   document.getElementById('fin').onclick=confirmFinish;
-  document.getElementById('sv').onclick=function(){
-    const v=curVal(); if(!hasVal(v)) return;
-    S.saved[cur]=JSON.parse(JSON.stringify(v)); delete draft[cur]; save(); renderExam();
+  document.querySelectorAll('.xtab').forEach(function(tb){ tb.onclick=function(){
+    document.querySelectorAll('.xtab').forEach(function(x){ x.classList.toggle('on',x===tb); });
+    document.getElementById('paneExam').classList.toggle('hidden',tb.dataset.tab!=='exam');
+    document.getElementById('paneRules').classList.toggle('hidden',tb.dataset.tab!=='rules');
+  }; });
+  document.getElementById('hidei').onclick=function(e){ e.preventDefault(); document.getElementById('xtopt').style.visibility='hidden'; };
+  document.getElementById('eye').onclick=function(){ const t=document.getElementById('tm'); t.style.visibility=(t.style.visibility==='hidden')?'visible':'hidden'; };
+  D.tasks.forEach(function(t,i){ bindTask(i); });
+  updateGrid(); onTick();
+}
+function refreshTask(i){
+  const el=document.getElementById('t'+i); if(!el) return;
+  const tmp=document.createElement('div'); tmp.innerHTML=taskHtml(i);
+  const nw=tmp.querySelector('.xt'); el.replaceWith(nw); bindTask(i); updateGrid();
+}
+function bindTask(i){
+  const t=D.tasks[i], el=document.getElementById('t'+i); if(!el) return;
+  el.querySelector('[data-s]').onclick=function(){
+    const v=curValOf(i); if(!hasVal(v)) return;
+    S.saved[i]=JSON.parse(JSON.stringify(v)); delete draft[i]; save(); refreshTask(i);
   };
   if(t.type==='single'){
-    document.querySelectorAll('.opt').forEach(function(b){ b.onclick=function(){ draft[cur]=+b.dataset.k; renderExam(); }; });
+    el.querySelectorAll('.xo').forEach(function(o){ o.onclick=function(){ draft[i]=+o.dataset.k; refreshTask(i); }; });
   } else {
-    const getVal=function(){ const v=curVal(); return Array.isArray(v)?v.slice():[null,null,null,null]; };
-    const assign=function(r,k){
-      const val=getVal(); const o=val.indexOf(k); if(o>=0) val[o]=null; val[r]=k; draft[cur]=val; selOpt=null; renderExam();
-    };
-    document.querySelectorAll('.mo').forEach(function(m){
+    const getVal=function(){ const v=curValOf(i); return Array.isArray(v)?v.slice():[null,null,null,null]; };
+    const assign=function(r,k){ const val=getVal(); const o=val.indexOf(k); if(o>=0) val[o]=null; val[r]=k; draft[i]=val; selOpt=null; refreshTask(i); };
+    el.querySelectorAll('.mo').forEach(function(m){
       const k=+m.dataset.k;
-      m.onclick=function(){ selOpt=(selOpt===k)?null:k; renderExam(); };
+      m.onclick=function(){ selOpt=(selOpt&&selOpt.i===i&&selOpt.k===k)?null:{i:i,k:k}; refreshTask(i); };
       m.ondragstart=function(e){ e.dataTransfer.setData('text/plain',String(k)); selOpt=null; };
     });
-    document.querySelectorAll('.slot').forEach(function(s){
-      const r=+s.dataset.r;
-      s.onclick=function(){
-        if(selOpt!=null){ assign(r,selOpt); return; }
-        const val=getVal(); if(val[r]!=null){ val[r]=null; draft[cur]=val; renderExam(); }
+    el.querySelectorAll('.slot').forEach(function(sl){
+      const r=+sl.dataset.r;
+      sl.onclick=function(){
+        if(selOpt&&selOpt.i===i){ assign(r,selOpt.k); return; }
+        const val=getVal(); if(val[r]!=null){ val[r]=null; draft[i]=val; refreshTask(i); }
       };
-      s.ondragover=function(e){ e.preventDefault(); s.classList.add('over'); };
-      s.ondragleave=function(){ s.classList.remove('over'); };
-      s.ondrop=function(e){ e.preventDefault(); const k=parseInt(e.dataTransfer.getData('text/plain'),10); if(!isNaN(k)) assign(r,k); };
+      sl.ondragover=function(e){ e.preventDefault(); sl.classList.add('over'); };
+      sl.ondragleave=function(){ sl.classList.remove('over'); };
+      sl.ondrop=function(e){ e.preventDefault(); const k=parseInt(e.dataTransfer.getData('text/plain'),10); if(!isNaN(k)) assign(r,k); };
     });
   }
 }
 
 // -------- завершення --------
 function confirmFinish(){
-  const un=D.tasks.filter(function(x,i){return S.saved[i]===undefined;}).length;
-  const dr=Object.keys(draft).filter(function(i){return S.saved[i]===undefined&&hasVal(draft[i]);}).length;
-  const ov=document.createElement('div'); ov.className='ov';
-  ov.innerHTML='<div class="card"><h2>Завершити тест?</h2><p>Без збереженої відповіді: <b>'+un+'</b>'+(dr?'<br>З них відповідь обрано, але <b>не збережено</b>: <b>'+dr+'</b>':'')+'<br>Після завершення змінити відповіді не можна.</p>'+
-    '<div class="actions" style="justify-content:center"><button class="btn ghost" id="no">Повернутися</button><button class="btn red" id="yes">Завершити</button></div></div>';
+  const miss=[]; D.tasks.forEach(function(t,i){ if(S.saved[i]===undefined) miss.push(t.n); });
+  const ov=document.createElement('div'); ov.className='cfm';
+  ov.innerHTML='<div class="box fin"><h3>Ви впевнені, що бажаєте завершити роботу над тестом?</h3>'+
+    '<p>Переконайтеся, що Ви натиснули на "Зберегти відповідь" біля кожного виконаного завдання. Ви можете повернутися до будь-якого і надати та/або зберегти відповідь.</p>'+
+    '<div class="fbtns"><button class="fo" id="yes">Завершити роботу над тестом</button><button class="fy" id="no">Ні, повернутися до виконання</button></div>'+
+    (miss.length?'<div class="fwarn"><span class="ex">!</span><div><b>Не надано та/або не збережено відповіді до таких завдань:</b><div class="fl"><b>Українська мова:</b> Завдання '+miss.join(', ')+'</div></div></div>':'')+'</div>';
   document.body.appendChild(ov);
   ov.querySelector('#no').onclick=function(){ ov.remove(); };
   ov.querySelector('#yes').onclick=function(){ ov.remove(); finish(false); };
@@ -352,24 +466,21 @@ function ansTxt(t,v){
 function keyTxt(t){ return t.type==='single'?LET[t.a]:t.a.map(function(x,k){return (k+1)+LET[x];}).join(' '); }
 
 function screenResult(){
-  const sc=scoreOf();
-  const spent=Math.min(DURATION,(S.finishedAt||Date.now())-S.start);
-  let g='',rev='';
-  sc.rows.forEach(function(r,i){
-    const cls=r.v===undefined?'none':(r.p===r.m?'ok':(r.p>0?'part':'bad'));
-    g+='<button class="rg '+cls+'" data-i="'+i+'">'+r.n+'</button>';
-  });
-  rev=sc.rows.map(function(r,i){
-    const t=D.tasks[i];
-    return '<div class="rev hidden" id="rv'+i+'"><h4>Завдання '+t.n+' · '+r.p+' з '+r.m+'</h4><div class="ans">Ваша відповідь: <span class="'+(r.p===r.m?'g':'r')+'">'+ansTxt(t,r.v)+'</span><br>Правильна: <span class="g">'+keyTxt(t)+'</span></div></div>';
-  }).join('');
+  document.body.classList.remove('exam'); document.body.classList.add('plain');
+  const sc=scoreOf(); const answered=Object.keys(S.saved).length;
+  const head=S.byTime?'Час, відведений на тестування, вичерпано.':(answered<D.tasks.length?'Ви дочасно завершили роботу над тестом.':'Ви завершили роботу над тестом.');
+  let rev='';
+  if(TEACHER){
+    rev='<div class="rgrid">'+sc.rows.map(function(r,i){ const cls=r.v===undefined?'none':(r.p===r.m?'ok':(r.p>0?'part':'bad')); return '<button class="rg '+cls+'" data-i="'+i+'">'+r.n+'</button>'; }).join('')+'</div>'+
+      sc.rows.map(function(r,i){ const t=D.tasks[i]; return '<div class="rev hidden" id="rv'+i+'"><h4>Завдання '+t.n+' · '+r.p+' з '+r.m+'</h4><div class="ans">Відповідь: <span class="'+(r.p===r.m?'g':'r')+'">'+ansTxt(t,r.v)+'</span><br>Правильна: <span class="g">'+keyTxt(t)+'</span></div></div>'; }).join('')+
+      '<div class="hint">Режим вчителя: торкніться номера, щоб побачити ключ.</div>';
+  }
   document.title='Результат · НМТ';
-  app.innerHTML='<div class="card center" style="max-width:720px"><h1>Результат</h1><p>'+esc(student)+' · '+esc(D.title)+'</p><div class="big">'+sc.pts+' <span style="font-size:24px;color:var(--mute)">із '+sc.max+'</span></div>'+
-    '<p>Виконано завдань: '+Object.keys(S.saved).length+' із '+D.tasks.length+' · час: '+fmt(spent)+(S.byTime?' (час вичерпано)':'')+'</p>'+
-    '<div class="rgrid">'+g+'</div><div class="hint">Зелені — правильно, жовті — частково, червоні — помилка, сірі — без відповіді. Торкніться номера, щоб побачити ключ.</div>'+
-    '<div style="text-align:left">'+rev+'</div><div id="snd" class="send"></div>'+
-    '<div class="actions" style="justify-content:center"><button class="btn" id="again">Далі →</button></div></div>';
-  document.querySelectorAll('.rg').forEach(function(b){ b.onclick=function(){ const e=document.getElementById('rv'+b.dataset.i); e.classList.toggle('hidden'); }; });
+  app.innerHTML='<div class="resbox"><div class="resh">'+head+'</div><div class="restbl"><span class="ex">!</span><table><tr><th>Назва навчального предмета</th><th>Надано та збережено відповідей</th><th>Тестовий бал</th></tr>'+
+    '<tr><td>Українська мова</td><td>'+answered+' з '+D.tasks.length+'</td><td class="sc">'+sc.pts+'</td></tr></table></div>'+
+    '<p class="resn">Тестовий бал — сума первинних балів (максимум '+sc.max+').</p>'+rev+'<div id="snd" class="send"></div>'+
+    '<div class="actions"><button class="xfinbtn" id="again">Далі →</button></div></div>';
+  document.querySelectorAll('.rg').forEach(function(b){ b.onclick=function(){ document.getElementById('rv'+b.dataset.i).classList.toggle('hidden'); }; });
   document.getElementById('again').onclick=nextVariant;
   if(!S.sent) sendReport(sc,false);
   else { const e=document.getElementById('snd'); e.textContent='Результат надіслано вчителю ✓'; e.className='send ok'; }
@@ -421,6 +532,9 @@ let guardOn=false,lastWarn=0;
 function armGuard(){ if(TEACHER||guardOn) return; guardOn=true; document.addEventListener('visibilitychange',onVis); window.addEventListener('blur',onBlur); document.addEventListener('contextmenu',noCtx); document.addEventListener('copy',noCtx); }
 function disarmGuard(){ guardOn=false; document.removeEventListener('visibilitychange',onVis); window.removeEventListener('blur',onBlur); document.removeEventListener('contextmenu',noCtx); document.removeEventListener('copy',noCtx); }
 function noCtx(e){ e.preventDefault(); }
+function onLeavePrompt(e){ if(!S||S.finished||S.annulled) return; e.preventDefault(); e.returnValue='Тест не завершено. Вихід буде зараховано як порушення.'; return e.returnValue; }
+window.addEventListener('beforeunload',function(e){ if(!TEACHER) return onLeavePrompt(e); });
+window.addEventListener('pagehide',function(){ if(!TEACHER&&S&&S.start&&!S.finished&&!S.annulled){ S.left=true; save(); } });
 function onVis(){ if(document.hidden) violation(); }
 function onBlur(){ setTimeout(function(){ if(!document.hasFocus()) violation(); },150); }
 function violation(){
@@ -430,7 +544,7 @@ function violation(){
   if(S.warns>=MAX_WARN){ annul(); return; }
   const old=document.getElementById('wov'); if(old) old.remove();
   const ov=document.createElement('div'); ov.className='ov warn'; ov.id='wov';
-  ov.innerHTML='<div class="card"><h2>Попередження '+S.warns+' з '+MAX_WARN+'</h2><p><b>Спроба списування.</b><br>Ви залишили сторінку тесту. Після '+MAX_WARN+' попереджень тест буде анульовано.</p><button class="btn" id="okw">Зрозуміло</button></div>';
+  ov.innerHTML='<div class="card"><h2><span class="stop"></span>УВАГА!<span class="stop"></span></h2><h4>Порушення правил! Попередження '+S.warns+' з '+MAX_WARN+'</h4><p>Спроба списування. Негайно поверніться до виконання завдань.</p><button id="okw">Повернутися до виконання</button></div>';
   document.body.appendChild(ov); ov.querySelector('#okw').onclick=function(){ ov.remove(); };
 }
 function annul(){
@@ -439,6 +553,7 @@ function annul(){
   screenAnnul(false);
 }
 function screenAnnul(again){
+  document.body.classList.remove('exam');
   const old=document.getElementById('wov'); if(old) old.remove();
   app.innerHTML='<div class="card center" style="border-top:6px solid var(--bad)"><h1 style="color:var(--bad)">ТЕСТ АНУЛЬОВАНО</h1><p>Ліміт порушень вичерпано.</p><div class="big" style="color:var(--bad)">0 <span style="font-size:22px">балів</span></div><div id="snd" class="send"></div>'+
     '<button class="btn" id="again">Спробувати ще раз</button></div>';
