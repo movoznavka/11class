@@ -965,7 +965,7 @@ const BLOCKS = [
         {icon: "В", status: "ready", title: "Додаток", href: "urok-vidokremleni-dodatok.html",
           test: {status: "ready", href: "vidokremleni-dodatok.html"}}
       ]},
-      { title: "Складне речення", items: [
+      { title: "Складне речення", generalTest: {status: "ready", href: "skladne-zahalnyi.html"}, items: [
         {icon: "С", status: "ready", title: "Сурядні", href: "urok-skladne-suryadni.html",
           test: {status: "ready", href: "skladne-suryadni.html"}},
         {icon: "С", status: "ready", title: "Підрядні", href: "urok-skladne-pidryadni.html",
@@ -1405,7 +1405,8 @@ const PROGRESS_ALIASES = {
  "морфологія: відповідність (частини мови)": "morfologiya-vidpovidnist",
  "службові частини мови · загальний тест": "sluzhbovi-zagalnyi",
  "члени речення · загальний тест": "chleny-zagalnyi",
- "відокремлені члени речення · загальний тест": "vidokremleni-zagalnyi"
+ "відокремлені члени речення · загальний тест": "vidokremleni-zagalnyi",
+ "складне речення · загальний тест": "skladne-zahalnyi"
 };
 function computeProgress_(){
   const res = window.__results, all = window.__allTopics;
