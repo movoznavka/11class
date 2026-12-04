@@ -155,6 +155,8 @@
     border-radius:50%;
     background:var(--c1-b);
   }
+  .sg-pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;}
+  .subgroup-test-pill.match.ready{background:rgba(214,232,255,.95);color:#1f5fbf;}
   .subgroup-test-pill{
     display:inline-flex;
     align-items:center;
@@ -965,7 +967,7 @@ const BLOCKS = [
         {icon: "В", status: "ready", title: "Додаток", href: "urok-vidokremleni-dodatok.html",
           test: {status: "ready", href: "vidokremleni-dodatok.html"}}
       ]},
-      { title: "Складне речення", generalTest: {status: "ready", href: "skladne-zahalnyi.html"}, items: [
+      { title: "Складне речення", generalTest: {status: "ready", href: "skladne-zahalnyi.html"}, matchTest: {status: "ready", href: "skladne-vidpovidnist.html"}, items: [
         {icon: "С", status: "ready", title: "Сурядні", href: "urok-skladne-suryadni.html",
           test: {status: "ready", href: "skladne-suryadni.html"}},
         {icon: "С", status: "ready", title: "Підрядні", href: "urok-skladne-pidryadni.html",
@@ -1027,6 +1029,13 @@ function subgroupTestPillHtml(test){
   return `<a class="subgroup-test-pill ${test.status}" href="${clickable ? test.href : '#'}" data-testkey="${test.href}">${label}</a>`;
 }
 
+function subgroupMatchPillHtml(test){
+  if(!test) return '';
+  const clickable = test.status === 'ready';
+  const label = "🔗 Тест на відповідність";
+  return `<a class="subgroup-test-pill match ${test.status}" href="${clickable ? test.href : '#'}" data-testkey="${test.href}">${label}</a>`;
+}
+
 function matchTestPillHtml(test){
   if(!test) return '';
   const clickable = test.status === 'ready';
@@ -1045,10 +1054,10 @@ function renderBlocks_(){
       </div>
       ${block.subgroups.map(sg => `
         <div class="subgroup">
-          ${(sg.title || sg.generalTest) ? `
+          ${(sg.title || sg.generalTest || sg.matchTest) ? `
             <div class="subgroup-header">
               ${sg.title ? `<div class="subgroup-title">${sg.title}</div>` : '<span></span>'}
-              ${subgroupTestPillHtml(sg.generalTest)}
+              <span class="sg-pills">${subgroupTestPillHtml(sg.generalTest)}${subgroupMatchPillHtml(sg.matchTest)}</span>
             </div>` : ''}
           <div class="grid">
             ${sg.items.map(it => `
@@ -1137,6 +1146,7 @@ BLOCKS.forEach(function(b){
     const hs = sg.items.filter(function(i){ return i.status === 'ready'; }).map(function(i){ return i.href; });
     hs.forEach(function(h){ all.push(h); });
     if (sg.generalTest && sg.generalTest.href) AUTO_REQUIRES[sg.generalTest.href] = hs;
+    if (sg.matchTest && sg.matchTest.href) AUTO_REQUIRES[sg.matchTest.href] = hs;
   });
   if (b.generalTest && b.generalTest.href) AUTO_REQUIRES[b.generalTest.href] = all;
   if (b.matchTest && b.matchTest.href) AUTO_REQUIRES[b.matchTest.href] = all;
@@ -1274,6 +1284,7 @@ Object.keys(STUDENT_ACCESS).forEach(function(code){
     if (b.matchTest) all.push(b.matchTest.href);
     b.subgroups.forEach(function(sg){
       if (sg.generalTest) all.push(sg.generalTest.href);
+      if (sg.matchTest) all.push(sg.matchTest.href);
       sg.items.forEach(function(it){ all.push(it.href); if (it.test) all.push(it.test.href); });
     });
   });
@@ -1406,7 +1417,8 @@ const PROGRESS_ALIASES = {
  "службові частини мови · загальний тест": "sluzhbovi-zagalnyi",
  "члени речення · загальний тест": "chleny-zagalnyi",
  "відокремлені члени речення · загальний тест": "vidokremleni-zagalnyi",
- "складне речення · загальний тест": "skladne-zahalnyi"
+ "складне речення · загальний тест": "skladne-zahalnyi",
+ "складне речення · тест на відповідність": "skladne-vidpovidnist"
 };
 function computeProgress_(){
   const res = window.__results, all = window.__allTopics;
