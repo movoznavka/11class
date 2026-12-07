@@ -138,6 +138,44 @@
   .demo-note{margin-top:16px;font-size:13px;line-height:1.55;color:var(--ink-soft);}
   .demo-note b{color:var(--ink);}
 
+  /* flow: правило ↓ приклад */
+  .flowgrid{margin-top:14px;align-items:start;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:620px){.flowgrid{grid-template-columns:1fr;}}
+  .flowitem{background:var(--bg-soft);border-radius:22px;padding:20px 20px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;}
+  .flowitem .fnum{width:28px;height:28px;border-radius:10px;background:var(--c1-b);color:#fff;font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;}
+  .flowitem .frule{font-family:'Manrope',sans-serif;font-weight:800;font-size:16.5px;line-height:1.3;}
+  .flowitem .fdesc{font-size:13.5px;color:var(--ink-soft);line-height:1.5;margin-top:6px;}
+  
+  .flowitem .farrow{width:38px;height:38px;border-radius:50%;margin:14px 0;background:linear-gradient(155deg,var(--c1-a),var(--c1-b));color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;box-shadow:0 8px 16px -8px var(--c1-sh);}
+  .flowitem .fex{width:100%;background:#fff;border:2px solid rgba(226,59,46,.18);border-radius:16px;padding:14px 16px;font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(14.5px,3.8vw,17px);line-height:1.4;box-shadow:0 10px 20px -16px rgba(59,21,18,.4);}
+
+  .flowgrid .flowitem:last-child:nth-child(odd):not(:only-child){grid-column:1 / -1;justify-self:center;width:calc(50% - 8px);}
+  @media(max-width:620px){.flowgrid .flowitem:last-child:nth-child(odd):not(:only-child){width:100%;}}
+  .flowgrid.cols3{grid-template-columns:repeat(3,1fr);align-items:stretch;}
+  @media(max-width:700px){.flowgrid.cols3{grid-template-columns:1fr;}}
+  .flowgrid .flowitem:last-child:nth-child(odd):not(:only-child){justify-self:stretch;width:auto;}
+  .flowitem .fsub{width:100%;margin-top:12px;font-size:13.5px;line-height:2.1;color:var(--ink-soft);font-weight:600;}
+  .flowitem .fins{display:inline-block;background:var(--c1-b);color:#fff;border-radius:8px;padding:2px 8px;line-height:1.3;margin:0 1px;font-weight:800;}
+
+  /* combo: банер + поєднання */
+  .cbanner{margin-top:14px;border-radius:18px;padding:12px 16px;text-align:center;background:linear-gradient(135deg,var(--c1-a),var(--c1-b));color:var(--ink);box-shadow:0 14px 28px -16px var(--c1-sh);}
+  .cbanner .cb-big{font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(18px,5vw,22px);line-height:1.15;}
+  .cbanner .cb-sm{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:2px;font-size:11px;}
+  .cplus{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px 0 12px;font-family:'Manrope',sans-serif;font-weight:800;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);}
+  .cplus::before,.cplus::after{content:'';flex:1;height:1.5px;background:var(--line);}
+  .cpairs{display:flex;flex-direction:column;gap:10px;}
+  .cpair{background:var(--bg-soft);border-radius:20px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;}
+  .cpair .crow{display:flex;align-items:center;gap:10px;}
+  .cpair .cex{background:#fff;border:2px solid rgba(214,158,0,.25);border-radius:14px;padding:11px 14px;font-family:'Manrope',sans-serif;font-weight:700;font-size:clamp(13.5px,3.6vw,15.5px);line-height:1.45;text-align:center;}
+  .cpair .chipx{flex:1;min-width:0;text-align:center;background:#fff;border-radius:14px;padding:11px 4px;font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(12px,3.4vw,14px);box-shadow:0 8px 16px -12px rgba(59,46,10,.35);}
+  .cpair .plus{width:28px;height:28px;border-radius:50%;background:linear-gradient(155deg,var(--c1-a),var(--c1-b));color:#fff;font-weight:800;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 12px -6px var(--c1-sh);}
+  .cleg{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin:0 0 12px;font-size:12.5px;font-weight:700;color:var(--ink-soft);align-items:center;}
+  .sb{border-bottom:2.5px solid var(--ink);padding-bottom:1px;}
+  .pr{border-bottom:5px double var(--ink);padding-bottom:0;}
+  .lk{color:#fff;font-weight:800;padding:2px 6px;border-radius:7px;}
+  .lk.sb2{border-bottom:2.5px solid var(--ink);padding-bottom:1px;}
+  .lk-c{background:#3b82f6;} .lk-p{background:#17a863;} .lk-b{background:#f59e0b;}
+  .cpair .cex{line-height:2.4;}
   footer{text-align:center;margin-top:22px;font-size:12.5px;color:var(--ink-soft);font-weight:500;}
 
   /* ===================== DRAWING / TEACHER MODE ===================== */
@@ -240,239 +278,42 @@
    ============================================================ */
 
 const TOPICS = {
-  "zag": {
-    "label": "Загальне",
+  "oznaky": {
+    "label": "Ознаки",
     "subs": [
       {
-        "id": "z-def",
-        "tab": "Означення",
+        "id": "o-yak",
+        "tab": "Ознаки",
         "dot": "1",
-        "type": "cards",
-        "title": "Складне речення з різними видами зв'язку",
-        "intro": "У такому реченні поєднано щонайменше два різні типи зв'язку між частинами.",
-        "cards": [
-          {
-            "rule": "Які бувають типи зв'язку?",
-            "desc": "",
-            "examples": [
-              {
-                "word": "сурядний, підрядний, безсполучниковий"
-              }
-            ]
-          },
-          {
-            "rule": "Скільки частин у реченні?",
-            "desc": "",
-            "examples": [
-              {
-                "word": "три й більше — інакше немає з чим поєднувати різні зв'язки"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "z-kombo",
-        "tab": "Можливі поєднання",
-        "dot": "2",
-        "type": "cards",
-        "title": "Комбінації зв'язків",
+        "type": "combo",
+        "title": "Ознаки",
         "intro": "",
-        "cards": [
-          {
-            "rule": "Сурядний + підрядний",
-            "desc": "",
-            "examples": [
-              {
-                "word": "частини рівноправні між собою, але одна з них має ще й залежну частину"
-              }
-            ]
-          },
-          {
-            "rule": "Сурядний + безсполучниковий",
-            "desc": "",
-            "examples": [
-              {
-                "word": "частини з'єднані і сполучником, і без нього"
-              }
-            ]
-          },
-          {
-            "rule": "Підрядний + безсполучниковий",
-            "desc": "",
-            "examples": [
-              {
-                "word": "є головна й залежна частини, а також частина без сполучника"
-              }
-            ]
-          },
-          {
-            "rule": "Усі три одночасно",
-            "desc": "",
-            "examples": [
-              {
-                "word": "в одному реченні є і сурядний, і підрядний, і безсполучниковий зв'язок"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  "algo": {
-    "label": "Як визначити",
-    "subs": [
-      {
-        "id": "a-steps",
-        "tab": "Алгоритм розбору",
-        "dot": "1",
-        "type": "cards",
-        "title": "Як визначити вид зв'язку",
-        "intro": "",
-        "cards": [
-          {
-            "rule": "Крок 1",
-            "desc": "",
-            "examples": [
-              {
-                "word": "виділи в реченні всі граматичні основи — кожна основа це окрема частина"
-              }
-            ]
-          },
-          {
-            "rule": "Крок 2",
-            "desc": "",
-            "examples": [
-              {
-                "word": "подивись, чим саме поєднана кожна пара сусідніх частин"
-              }
-            ]
-          },
-          {
-            "rule": "Крок 3",
-            "desc": "",
-            "examples": [
-              {
-                "word": "є сполучник підрядності чи сполучне слово → підрядний зв'язок"
-              }
-            ]
-          },
-          {
-            "rule": "Крок 4",
-            "desc": "",
-            "examples": [
-              {
-                "word": "є сполучник сурядності (і, а, але, або…) → сурядний зв'язок"
-              }
-            ]
-          },
-          {
-            "rule": "Крок 5",
-            "desc": "",
-            "examples": [
-              {
-                "word": "сполучника немає, є лише пауза й інтонація → безсполучниковий зв'язок"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  "demo": {
-    "label": "Приклади",
-    "subs": [
-      {
-        "id": "d-sp",
-        "tab": "Сурядний + підрядний",
-        "dot": "1",
-        "type": "demo",
-        "title": "Сурядний і підрядний в одному реченні",
-        "intro": "Дві частини поєднані сурядним сполучником, а третя підпорядкована одній з них.",
-        "sentences": [
-          "Сонце вже сховалося за обрій, і на землю почала спускатися темрява, яка огортала все навколо."
-        ]
-      },
-      {
-        "id": "d-sb",
-        "tab": "Сурядний + безсполучниковий",
-        "dot": "2",
-        "type": "demo",
-        "title": "Сурядний і безсполучниковий",
-        "intro": "Одні частини з'єднані сполучником, інші — лише інтонацією.",
-        "sentences": [
-          "Вітер стих, дощ ущух, і небо почало прояснюватися."
-        ]
-      },
-      {
-        "id": "d-pb",
-        "tab": "Підрядний + безсполучниковий",
-        "dot": "3",
-        "type": "demo",
-        "title": "Підрядний і безсполучниковий",
-        "intro": "Є головна й залежна частини, а поруч — частина без сполучника.",
-        "sentences": [
-          "Я знаю, що ти прийдеш: ти завжди тримаєш слово."
-        ]
-      }
-    ]
-  },
-  "znaky": {
-    "label": "Розділові знаки",
-    "subs": [
-      {
-        "id": "zn-osn",
-        "tab": "Основне правило",
-        "dot": "1",
-        "type": "cards",
-        "title": "Розділові знаки",
-        "intro": "",
-        "cards": [
-          {
-            "rule": "Загальне правило",
-            "desc": "",
-            "examples": [
-              {
-                "word": "кожна пара частин розділяється так, як того вимагає її власний тип зв'язку"
-              }
-            ]
-          },
-          {
-            "rule": "Сурядний зв'язок",
-            "desc": "",
-            "examples": [
-              {
-                "word": "кома перед сполучником сурядності (і, а, але…)"
-              }
-            ]
-          },
-          {
-            "rule": "Підрядний зв'язок",
-            "desc": "",
-            "examples": [
-              {
-                "word": "кома перед сполучником підрядності або сполучним словом"
-              }
-            ]
-          },
-          {
-            "rule": "Безсполучниковий зв'язок",
-            "desc": "",
-            "examples": [
-              {
-                "word": "кома, крапка з комою, двокрапка або тире — залежно від змісту та інтонації"
-              }
-            ]
-          }
+        "banner": "3 і більше частини",
+        "pairs": [
+          [
+            "Сурядні",
+            "Підрядні",
+            "<span class=\"sb\">Сонце</span> вже <span class=\"pr\">сховалося</span> за обрій<span class=\"lk lk-c\">, і</span> на землю <span class=\"pr\">почала спускатися</span> <span class=\"sb\">темрява</span><span class=\"lk lk-p\">,</span> <span class=\"lk lk-p sb2\">яка</span> <span class=\"pr\">огортала</span> все навколо."
+          ],
+          [
+            "Сурядні",
+            "Безсполучникові",
+            "<span class=\"sb\">Вітер</span> <span class=\"pr\">стих</span><span class=\"lk lk-b\">,</span> <span class=\"sb\">дощ</span> <span class=\"pr\">ущух</span><span class=\"lk lk-c\">, і</span> <span class=\"sb\">небо</span> <span class=\"pr\">почало прояснюватися</span>."
+          ],
+          [
+            "Підрядні",
+            "Безсполучникові",
+            "<span class=\"sb\">Я</span> <span class=\"pr\">знаю</span><span class=\"lk lk-p\">, що</span> <span class=\"sb\">ти</span> <span class=\"pr\">прийдеш</span><span class=\"lk lk-b\">:</span> <span class=\"sb\">ти</span> завжди <span class=\"pr\">тримаєш</span> слово."
+          ]
         ]
       }
     ]
   }
 };
 
-const TOPIC_ORDER = ["zag", "algo", "demo", "znaky"];
+const TOPIC_ORDER = ["oznaky"];
 
-let activeTopic = "zag";
+let activeTopic = "oznaky";
 let activeSub = 0;
 let activeSubsub = 0;
 
@@ -571,6 +412,20 @@ function renderContent(){
         </div>
       </div>`).join('')}</div>`;
     if(s.mnemo) html += `<div class="mnemo">${s.mnemo}</div>`;
+  }
+  if(s.type === "flow"){
+    html += `<div class="flowgrid${s.cols===3?' cols3':''}" style="${s.items.length===1?'grid-template-columns:1fr;max-width:420px;margin:14px auto 0;':''}">${s.items.map((it,i)=>`
+      <div class="flowitem"${it.wide?' style="grid-column:1 / -1;"':''}>
+        ${it.example?`<div class="fnum">${i+1}</div>`:''}
+        <div class="frule">${it.rule}</div>
+        <div class="fdesc">${it.desc||''}</div>
+        ${it.example?`<div class="farrow">↓</div><div class="fex">${it.example}</div>`:''}${it.sub?`<div class="fsub">${it.sub}</div>`:''}
+      </div>`).join('')}</div>`;
+  }
+  if(s.type === "combo"){
+    html += `<div class="cbanner"><div class="cb-sm">У реченні</div><div class="cb-big">${s.banner}</div></div>
+      <div class="cplus">Можливі поєднання</div>
+      ${s.legend?`<div class="cleg"><span><span class="sb">підмет</span></span><span><span class="pr">присудок</span></span><span><span class="lk lk-c">сурядний зв’язок</span></span><span><span class="lk lk-p">підрядний зв’язок</span></span><span><span class="lk lk-b">безсполучниковий зв’язок</span></span></div>`:''}<div class="cpairs">${s.pairs.map(p=>`<div class="cpair"><div class="crow"><div class="chipx">${p[0]}</div><div class="plus">+</div><div class="chipx">${p[1]}</div></div>${p[2]?`<div class="cex">${p[2]}</div>`:''}</div>`).join('')}</div>`;
   }
   if(s.type === "exceptions"){
     html += `<div class="chiprow">${s.words.map((w)=>`
