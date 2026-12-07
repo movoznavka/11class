@@ -138,6 +138,22 @@
   .demo-note{margin-top:16px;font-size:13px;line-height:1.55;color:var(--ink-soft);}
   .demo-note b{color:var(--ink);}
 
+  /* flow: правило ↓ приклад */
+  .flowgrid{margin-top:14px;align-items:start;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:620px){.flowgrid{grid-template-columns:1fr;}}
+  .flowitem{background:var(--bg-soft);border-radius:22px;padding:20px 20px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;}
+  .flowitem .fnum{width:28px;height:28px;border-radius:10px;background:var(--c1-b);color:#fff;font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;}
+  .flowitem .frule{font-family:'Manrope',sans-serif;font-weight:800;font-size:16.5px;line-height:1.3;}
+  .flowitem .fdesc{font-size:13.5px;color:var(--ink-soft);line-height:1.5;margin-top:6px;}
+  
+  .flowitem .farrow{width:38px;height:38px;border-radius:50%;margin:14px 0;background:linear-gradient(155deg,var(--c1-a),var(--c1-b));color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;box-shadow:0 8px 16px -8px var(--c1-sh);}
+  .flowitem .fex{width:100%;background:#fff;border:2px solid rgba(226,59,46,.18);border-radius:16px;padding:14px 16px;font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(14.5px,3.8vw,17px);line-height:1.4;box-shadow:0 10px 20px -16px rgba(59,21,18,.4);}
+
+  .flowgrid .flowitem:last-child:nth-child(odd):not(:only-child){grid-column:1 / -1;justify-self:center;width:calc(50% - 8px);}
+  @media(max-width:620px){.flowgrid .flowitem:last-child:nth-child(odd):not(:only-child){width:100%;}}
+  .flowitem .fsub{width:100%;margin-top:12px;font-size:13.5px;line-height:2.1;color:var(--ink-soft);font-weight:600;}
+  .flowitem .fins{display:inline-block;background:var(--c1-b);color:#fff;border-radius:8px;padding:2px 8px;line-height:1.3;margin:0 1px;font-weight:800;}
+
   footer{text-align:center;margin-top:22px;font-size:12.5px;color:var(--ink-soft);font-weight:500;}
 
   /* ===================== DRAWING / TEACHER MODE ===================== */
@@ -240,103 +256,26 @@
    ============================================================ */
 
 const TOPICS = {
-  "bud": {
-    "label": "Як визначити",
+  "oznaky": {
+    "label": "Ознаки",
     "subs": [
       {
         "id": "b-yak",
         "tab": "Ознаки",
         "dot": "1",
-        "type": "cards",
+        "type": "flow",
         "title": "Безсполучникове складне речення",
         "intro": "Як визначити?",
-        "cards": [
+        "items": [
           {
-            "rule": "Відсутність сполучників чи сполучних слів",
-            "desc": "",
-            "examples": [
-              {
-                "word": "частини не з'єднані ні сполучником, ні сполучним словом"
-              }
-            ]
+            "rule": "Декілька граматичних основ",
+            "desc": "у реченні дві або більше граматичних основ",
+            "example": "Місяць на небі, зіроньки сяють."
           },
           {
-            "rule": "Менш тісна пов'язаність частин",
-            "desc": "",
-            "examples": [
-              {
-                "word": "зв'язок між частинами слабший, ніж у сполучникових реченнях"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  "chast": {
-    "label": "Частини",
-    "subs": [
-      {
-        "id": "c-odn",
-        "tab": "Однорідні частини",
-        "dot": "1",
-        "type": "demo",
-        "title": "З однорідними частинами",
-        "intro": "Частини рівноправні між собою — як у складносурядному реченні.",
-        "sentences": [
-          "Місяць на небі, зіроньки сяють, тихо по морю човен пливе."
-        ]
-      },
-      {
-        "id": "c-neodn",
-        "tab": "Неоднорідні частини",
-        "dot": "2",
-        "type": "demo",
-        "title": "З неоднорідними частинами",
-        "intro": "Одна частина залежить від іншої — як у складнопідрядному реченні.",
-        "sentences": [
-          "Глибше орати — більше хліба мати."
-        ]
-      }
-    ]
-  },
-  "inton": {
-    "label": "Інтонація",
-    "subs": [
-      {
-        "id": "i-all",
-        "tab": "Види інтонації",
-        "dot": "1",
-        "type": "cards",
-        "title": "Інтонація!",
-        "intro": "Тисни на картку, щоб побачити приклад.",
-        "cards": [
-          {
-            "rule": "Перелічувальна",
-            "desc": "події чи явища йдуть одне за одним",
-            "examples": [
-              {
-                "word": "Настало літо, настали жнива."
-              }
-            ]
-          },
-          {
-            "rule": "Пояснення",
-            "desc": "друга частина пояснює або розкриває зміст першої",
-            "examples": [
-              {
-                "word": "Тільки скажу одне: хочеться, так хочеться мені вчитись."
-              }
-            ]
-          },
-          {
-            "rule": "Зіставлення",
-            "desc": "частини протиставляються чи зіставляються за змістом",
-            "examples": [
-              {
-                "word": "Думав: доля зустрінеться — спіткалося горе."
-              }
-            ]
+            "rule": "Відсутність сполучників та сполучних слів",
+            "desc": "частини не з'єднані ні сполучником, ні сполучним словом",
+            "example": "Настало літо, настали жнива."
           }
         ]
       }
@@ -347,94 +286,86 @@ const TOPICS = {
     "subs": [
       {
         "id": "z-koma",
-        "tab": "Кома і крапка з комою",
+        "tab": "Кома",
         "dot": "1",
-        "type": "cards",
-        "title": "Кома та крапка з комою",
-        "intro": "Ставимо при переліку — коли частини рівноправні (перелічувальна інтонація).",
-        "cards": [
+        "type": "flow",
+        "title": "Кома",
+        "intro": "",
+        "items": [
           {
-            "rule": "Кома",
-            "desc": "частини тісно пов'язані за змістом",
-            "examples": [
-              {
-                "word": "Настало літо, настали жнива."
-              }
-            ]
+            "rule": "Якщо частини виражають одночасність або послідовність дії та тісно пов'язані за змістом",
+            "desc": "",
+            "example": "Минають дні, минають ночі, минає літо."
+          }
+        ]
+      },
+      {
+        "id": "z-kz",
+        "tab": "Крапка з комою",
+        "dot": "2",
+        "type": "flow",
+        "title": "Крапка з комою",
+        "intro": "",
+        "items": [
+          {
+            "rule": "Частини великі та мають власні розділові знаки",
+            "desc": "",
+            "example": "Наче зачарований велетень стояв ліс… В ньому було тихо; холодне повітря від лютого морозу, здається загусло, ані ворухнеться."
           },
           {
-            "rule": "Крапка з комою",
-            "desc": "частини далекі за змістом або вже ускладнені комами",
-            "examples": [
-              {
-                "word": "Небо заволокло хмарами; десь далеко глухо гуркотів грім."
-              }
-            ]
+            "rule": "Частини великі та далекі за змістом",
+            "desc": "",
+            "example": "Небо заволокло хмарами; десь далеко глухо гуркотів грім."
           }
         ]
       },
       {
         "id": "z-dvo",
         "tab": "Двокрапка",
-        "dot": "2",
-        "type": "cards",
+        "dot": "3",
+        "type": "flow",
         "title": "Двокрапка",
-        "intro": "Ставимо, коли друга частина пояснює, доповнює або розкриває зміст першої.",
-        "cards": [
+        "intro": "",
+        "items": [
           {
-            "rule": "Друга частина розкриває зміст першої",
-            "desc": "можна вставити а саме",
-            "examples": [
-              {
-                "word": "Тільки скажу одне: хочеться, так хочеться мені вчитись."
-              }
-            ]
+            "rule": "Якщо друга частина називає причину того, про що говориться в першій",
+            "desc": "",
+            "example": "Погасли вечірні огні: усі спочивають у сні.",
+            "sub": "Погасли вечірні огні <span class=\"fins\">(бо, тому що)</span>: усі спочивають у сні."
           },
           {
-            "rule": "Друга частина доповнює зміст першої",
-            "desc": "можна вставити що",
-            "examples": [
-              {
-                "word": "Я знаю: щастя треба заслужити."
-              }
-            ]
+            "rule": "Якщо друга частина пояснює або доповнює першу",
+            "desc": "",
+            "example": "І пригадалося йому дитинство: над водами хиляться лози, лелека пливе на висоті.",
+            "sub": "І пригадалося йому дитинство <span class=\"fins\">(а саме, що, що саме)</span>: над водами хиляться лози, лелека пливе на висоті."
           }
         ]
       },
       {
         "id": "z-tyre",
         "tab": "Тире",
-        "dot": "3",
-        "type": "cards",
+        "dot": "4",
+        "type": "flow",
         "title": "Тире",
-        "intro": "Ставимо при зіставленні, протиставленні, швидкій зміні подій, наслідку чи умові.",
-        "cards": [
+        "intro": "",
+        "items": [
           {
-            "rule": "Зіставлення або протиставлення",
+            "rule": "Якщо перша частина вказує на час або умову того, про що говориться в другій частині",
             "desc": "",
-            "examples": [
-              {
-                "word": "Думав: доля зустрінеться — спіткалося горе."
-              }
-            ]
+            "example": "Робиш добро — не кайся, робиш зло — зла сподівайся.",
+            "sub": "<span class=\"fins\">(якщо, коли)</span> робиш добро — <span class=\"fins\">(то)</span> не кайся, <span class=\"fins\">(якщо, коли)</span> робиш зло — <span class=\"fins\">(то)</span> зла сподівайся."
           },
           {
-            "rule": "Умова в першій частині",
-            "desc": "можна вставити якщо",
-            "examples": [
-              {
-                "word": "Глибше орати — більше хліба мати."
-              }
-            ]
+            "rule": "Якщо друга частина виражає наслідок або висновок з того, про що говориться в першій частині",
+            "desc": "",
+            "example": "Танцюють зорі — мороз чималий буде.",
+            "sub": "Танцюють зорі — <span class=\"fins\">(що це означає?)</span> мороз чималий буде."
           },
           {
-            "rule": "Швидка зміна подій, наслідок",
+            "rule": "Зміст обох частин зіставляється або протиставляється",
             "desc": "",
-            "examples": [
-              {
-                "word": "Настала ніч — усе стихло."
-              }
-            ]
+            "example": "Гляне — холодною водою обіллє.",
+            "sub": "Гляне — <span class=\"fins\">(наче, а)</span> холодною водою обіллє."
           }
         ]
       }
@@ -442,9 +373,9 @@ const TOPICS = {
   }
 };
 
-const TOPIC_ORDER = ["bud", "chast", "inton", "znaky"];
+const TOPIC_ORDER = ["oznaky", "znaky"];
 
-let activeTopic = "bud";
+let activeTopic = "oznaky";
 let activeSub = 0;
 let activeSubsub = 0;
 
@@ -543,6 +474,16 @@ function renderContent(){
         </div>
       </div>`).join('')}</div>`;
     if(s.mnemo) html += `<div class="mnemo">${s.mnemo}</div>`;
+  }
+  if(s.type === "flow"){
+    html += `<div class="flowgrid" style="${s.items.length===1?'grid-template-columns:1fr;max-width:420px;margin:14px auto 0;':''}">${s.items.map((it,i)=>`
+      <div class="flowitem">
+        <div class="fnum">${i+1}</div>
+        <div class="frule">${it.rule}</div>
+        <div class="fdesc">${it.desc||''}</div>
+        <div class="farrow">↓</div>
+        <div class="fex">${it.example}</div>${it.sub?`<div class="fsub">${it.sub}</div>`:''}
+      </div>`).join('')}</div>`;
   }
   if(s.type === "exceptions"){
     html += `<div class="chiprow">${s.words.map((w)=>`
