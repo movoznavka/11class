@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Синтаксис · Урок</title>
+<title>Способи передачі чужого мовлення · Урок</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -127,6 +127,17 @@
   .flip-example:last-child{margin-bottom:0;}
   .flip-note{font-size:11px;opacity:.7;font-weight:500;}
   .flip-hint{position:absolute;bottom:9px;right:14px;font-size:10px;font-weight:700;opacity:.4;}
+
+  /* scheme: схема + приклад під нею */
+  .schgrid{display:grid;grid-template-columns:1fr;gap:14px;}
+  @media(max-width:620px){.schgrid{grid-template-columns:1fr;}}
+  .sch{background:var(--bg-soft);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;}
+  .sch-g{font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--c1-b);margin:10px 2px -4px;padding-bottom:6px;border-bottom:2px solid var(--bg-soft);}
+  .sch-g:first-child{margin-top:0;}
+  .sch-s{font-family:'Manrope',sans-serif;font-weight:800;font-size:16.5px;line-height:1.3;color:var(--c1-b);}
+  .sch-e{background:#fff;border-radius:14px;padding:11px 14px;font-weight:700;font-size:14.5px;line-height:1.5;box-shadow:0 8px 16px -14px rgba(19,33,59,.4);}
+
+  .cp{color:#0D9488;} .ca{color:#E8710A;}
 
   /* exceptions chips */
   .chiprow{display:flex;flex-wrap:wrap;gap:10px;}
@@ -447,17 +458,21 @@ const TOPICS = {
         ]
       },
       {
-        id: "d-schemes", tab: "Схеми запису", dot: "2", type: "cards",
+        id: "d-schemes", tab: "Схеми запису", dot: "2", type: "scheme",
         title: "Схеми запису прямої мови",
-        intro: "Тисни на картку, щоб побачити приклад до кожної схеми.",
+        intro: "",
         cards: [
-          {rule: "«П?!» – а.", desc: "пряма мова стоїть перед словами автора", examples: [{word: "«Ти підеш?!» – здивувалася вона."}]},
-          {rule: "А: «П?!»", desc: "слова автора стоять перед прямою мовою", examples: [{word: "Вона запитала: «Ти підеш?!»"}]},
-          {rule: "«П», – а.", desc: "пряма мова стоїть перед словами автора", examples: [{word: "«Буде дощ», – сказала мама."}]},
-          {rule: "А: «П».", desc: "слова автора стоять перед прямою мовою", examples: [{word: "Мама сказала: «Буде дощ»."}]},
-          {rule: "«П, – а, – п». (одне речення)", desc: "слова автора розривають одне речення прямої мови", examples: [{word: "«Сьогодні, – сказала мама, – буде дощ»."}]},
-          {rule: "«П, – а. – П». (два речення)", desc: "слова автора стоять між двома реченнями прямої мови", examples: [{word: "«Сьогодні буде дощ, – сказала мама. – Візьми зонт»."}]},
-          {rule: "«П, – а: – П».", desc: "у словах автора є вказівка на продовження мовлення", examples: [{word: "«Сьогодні буде дощ, – сказала мама і додала: – Візьми зонт»."}]}
+          {group: "Пряма мова перед словами автора", rule: "«<span class=\"cp\">П?</span>» – <span class=\"ca\">а</span>.", desc: "пряма мова — питання: після неї знак питання і тире", examples: [{word: "<span class=\"cp\">«Ти підеш?»</span> – <span class=\"ca\">запитала вона</span>."}]},
+          {group: "Пряма мова перед словами автора", rule: "«<span class=\"cp\">П!</span>» – <span class=\"ca\">а</span>.", desc: "пряма мова — окличне речення: після неї знак оклику і тире", examples: [{word: "<span class=\"cp\">«Обережно!»</span> – <span class=\"ca\">крикнув він</span>."}]},
+          {group: "Пряма мова перед словами автора", rule: "«<span class=\"cp\">П</span>», – <span class=\"ca\">а</span>.", desc: "пряма мова — розповідне речення: після лапок кома і тире", examples: [{word: "<span class=\"cp\">«Буде дощ»,</span> – <span class=\"ca\">сказала мама</span>."}]},
+          {group: "Пряма мова перед словами автора", rule: "«<span class=\"cp\">П?!</span>» – <span class=\"ca\">а</span>.", desc: "риторичне питання (відповіді не чекають): знаки ?! і тире", examples: [{word: "<span class=\"cp\">«Хто ж так робить?!»</span> – <span class=\"ca\">обурилась вчителька</span>."}]},
+          {group: "Слова автора перед прямою мовою", rule: "<span class=\"ca\">А</span>: «<span class=\"cp\">П</span>».", desc: "пряма мова — розповідне речення: крапка після лапок", examples: [{word: "<span class=\"ca\">Мама сказала</span>: <span class=\"cp\">«Буде дощ»</span>."}]},
+          {group: "Слова автора перед прямою мовою", rule: "<span class=\"ca\">А</span>: «<span class=\"cp\">П!</span>»", desc: "пряма мова — окличне речення: після неї знак оклику", examples: [{word: "<span class=\"ca\">Він крикнув</span>: <span class=\"cp\">«Обережно!»</span>"}]},
+          {group: "Слова автора перед прямою мовою", rule: "<span class=\"ca\">А</span>: «<span class=\"cp\">П?</span>»", desc: "пряма мова — питання: після неї знак питання", examples: [{word: "<span class=\"ca\">Вона запитала</span>: <span class=\"cp\">«Ти підеш?»</span>"}]},
+          {group: "Слова автора перед прямою мовою", rule: "<span class=\"ca\">А</span>: «<span class=\"cp\">П?!</span>»", desc: "риторичне питання (відповіді не чекають): знаки ?!", examples: [{word: "<span class=\"ca\">Вчителька обурилась</span>: <span class=\"cp\">«Хто ж так робить?!»</span>"}]},
+          {group: "Слова автора всередині прямої мови", rule: "«<span class=\"cp\">П</span>, – <span class=\"ca\">а</span>, – <span class=\"cp\">п</span>». (одне речення)", desc: "слова автора розривають одне речення прямої мови", examples: [{word: "<span class=\"cp\">«Сьогодні,</span> – <span class=\"ca\">сказала мама</span>, – <span class=\"cp\">буде дощ»</span>."}]},
+          {group: "Слова автора всередині прямої мови", rule: "«<span class=\"cp\">П</span>, – <span class=\"ca\">а</span>. – <span class=\"cp\">П</span>». (два речення)", desc: "слова автора стоять між двома реченнями прямої мови", examples: [{word: "<span class=\"cp\">«Сьогодні буде дощ,</span> – <span class=\"ca\">сказала мама</span>. – <span class=\"cp\">Візьми зонт»</span>."}]},
+          {group: "Слова автора всередині прямої мови", rule: "«<span class=\"cp\">П</span>, – <span class=\"ca\">а</span>: – <span class=\"cp\">П</span>». (якщо є вказівка на продовження мовлення)", desc: "у словах автора є вказівка на продовження мовлення", examples: [{word: "<span class=\"cp\">«Сьогодні буде дощ,</span> – <span class=\"ca\">сказала мама і додала</span>: – <span class=\"cp\">Візьми зонт»</span>."}]}
         ]
       }
     ]
@@ -466,22 +481,21 @@ const TOPICS = {
     label: "Непряма мова",
     subs: [
       {
-        id: "i-what", tab: "Що це?", dot: "1", type: "cards",
+        id: "i-what", tab: "Що це?", dot: "1", type: "scheme",
         title: "Непряма мова",
         intro: "Непряма мова передає чужі слова недослівно — лише головну думку.",
         cards: [
           {rule: "Завжди складнопідрядне речення!", desc: "це головна відмінність від прямої мови", examples: [{word: "Мама сказала, що буде дощ."}]},
-          {rule: "Головна частина", desc: "це слова автора", examples: [{word: "Мама сказала…"}]},
-          {rule: "Підрядна частина", desc: "це колишня пряма мова", examples: [{word: "…що буде дощ."}]}
+          {rule: "<span class=\"ca\">Головна частина</span> <span style=\"color:#475569;font-weight:600\">(слова автора)</span> + <span class=\"cp\">підрядна частина</span> <span style=\"color:#475569;font-weight:600\">(колишня пряма мова)</span>", desc: "з'єднуються сполучником або сполучним словом", examples: [{word: "<span class=\"ca\">Мама сказала</span>, <span class=\"cp\">що буде дощ</span>."}]}
+          ,{rule: "<span class=\"ca\">Цитата</span> <span style=\"color:#475569;font-weight:600\">у непрямій мові</span>", desc: "", examples: [{word: "<span class=\"ca\">Важко не погодитися з Григорієм Сковородою,</span> <span class=\"cp\">що «шукати й дивуватися означає те ж саме»</span>."}]}
         ]
       },
       {
-        id: "i-convert", tab: "Заміна прямої на непряму", dot: "2", type: "cards",
+        id: "i-convert", tab: "Заміна прямої на непряму", dot: "2", type: "scheme",
         title: "Як перетворити пряму мову на непряму",
         intro: "Лапки зникають, з'являється сполучник (що, щоб, чи) або сполучне слово.",
         cards: [
-          {rule: "Пряма мова", desc: "з лапками й тире", examples: [{word: "Мама сказала: «Буде дощ»."}]},
-          {rule: "Непряма мова", desc: "без лапок, зі сполучником що", examples: [{word: "Мама сказала, що буде дощ."}]}
+          {rule: "<span class=\"ca\">Пряма мова</span> → <span class=\"cp\">непряма мова</span>", desc: "", examples: [{word: "<span class=\"ca\">Мама сказала: «Буде дощ».</span><br><span style=\"color:#0D9488;font-size:18px;\">↓</span><br><span class=\"cp\">Мама сказала, що буде дощ.</span>"}]}
         ]
       }
     ]
@@ -490,22 +504,23 @@ const TOPICS = {
     label: "Діалог",
     subs: [
       {
-        id: "g-what", tab: "Що це?", dot: "1", type: "cards",
+        id: "g-what", tab: "Що це?", dot: "1", type: "scheme",
         title: "Діалог",
-        intro: "Діалог — розмова двох або кількох осіб. Кожне окреме висловлювання називається реплікою.",
+        intro: "",
         cards: [
-          {rule: "Репліка", desc: "слова однієї з осіб у розмові", examples: [{word: "– Підеш?"}]}
+          {rule: "<span class=\"ca\">Діалог</span> — розмова двох або кількох осіб", desc: "", examples: []},
+          {rule: "Кожне окреме висловлювання називається <span class=\"ca\">реплікою</span>", desc: "", examples: []}
         ]
       },
       {
-        id: "g-record", tab: "Способи запису", dot: "2", type: "cards",
-        title: "Як записують діалог",
-        intro: "Тисни на картку, щоб побачити приклад.",
+        id: "g-schemes", tab: "Схеми запису", dot: "2", type: "scheme",
+        title: "Схеми запису діалогу",
+        intro: "",
         cards: [
-          {rule: "Репліка з нового рядка", desc: "перед кожною реплікою ставлять тире", examples: [{word: "– Підеш?"}, {word: "– Ні."}]},
-          {rule: "Репліка, – слова автора.", desc: "якщо репліку супроводжують слова автора", examples: [{word: "– Підеш? – запитав він."}]},
-          {rule: "«Репліка» – «Репліка» – «Репліка».", desc: "репліки в лапках, розділені тире", examples: [{word: "«Підеш?» – «Ні!» – «Чому?»"}]},
-          {rule: "Діалог у рядок", desc: "якщо весь діалог записаний в один рядок, слова автора не потрібні", examples: [{word: "«Підеш?» – «Ні!» – «Чому?» – «Не хочу»."}]}
+          {group: "Діалог у стовпчик", rule: "<span class=\"cp\">– Р₁</span><br><span class=\"cp\">– Р₂</span>", desc: "", examples: [{word: "– Підеш?<br>– Ні."}]},
+          {group: "Діалог у рядок (якщо немає слів автора)", rule: "«<span class=\"cp\">Р₁</span>» – «<span class=\"cp\">Р₂</span>»", desc: "", examples: [{word: "«Підеш?» – «Ні!»"}]},
+          {group: "Репліки зі словами автора", rule: "<span class=\"cp\">– Р,</span> – <span class=\"ca\">а</span>.", desc: "", examples: [{word: "– Іду, – <span class=\"ca\">відповів він</span>."}]},
+          {group: "Репліки зі словами автора", rule: "<span class=\"ca\">А</span>: <span class=\"cp\">– Р</span>.", desc: "", examples: [{word: "<span class=\"ca\">Він запитав</span>: – Підеш?"}]}
         ]
       }
     ]
@@ -514,22 +529,22 @@ const TOPICS = {
     label: "Цитата",
     subs: [
       {
-        id: "q-what", tab: "Що це?", dot: "1", type: "cards",
+        id: "q-what", tab: "Що це?", dot: "1", type: "scheme",
         title: "Цитата",
-        intro: "Цитата — це використання чужих слів у власному висловлюванні, щоб підтвердити або проілюструвати думку.",
+        intro: "",
         cards: [
-          {rule: "Цитата = чужі слова у своєму тексті", desc: "завжди з точним посиланням на джерело чи автора", examples: [{word: "«Тичина – феномен доби» (В. Стус)."}]}
+          {rule: "<span class=\"ca\">Цитата</span> — це використання чужих слів у власному висловлюванні, щоб підтвердити або проілюструвати думку.", desc: "", examples: []}
         ]
       },
       {
-        id: "q-ways", tab: "Способи цитування", dot: "2", type: "cards",
+        id: "q-ways", tab: "Способи цитування", dot: "2", type: "scheme",
         title: "Чотири способи оформити цитату",
-        intro: "Тисни на картку, щоб побачити приклад.",
+        intro: "",
         cards: [
-          {rule: "Як пряма мова", desc: "у лапках, з посиланням на автора через слова автора", examples: [{word: "Стус сказав: «Тичина – феномен доби»."}]},
-          {rule: "Як непряма мова", desc: "без лапок, зі сполучником що", examples: [{word: "Стус сказав, що Тичина – феномен доби."}]},
-          {rule: "Віршована цитата", desc: "рядки вірша оформляють без лапок, стовпчиком, як у першоджерелі", examples: [{word: "(цитата у формі вірша)"}]},
-          {rule: "Як висловлення автора", desc: "цитата в лапках, а прізвище автора — в дужках після неї", examples: [{word: "«Тичина – феномен доби» (В. Стус)."}]}
+          {rule: "<span class=\"ca\">Як пряма мова</span>", desc: "", examples: [{word: "<span class=\"ca\">Стус сказав</span>: <span class=\"cp\">«Тичина – феномен доби»</span>."}]},
+          {rule: "<span class=\"ca\">Як непряма мова</span>", desc: "", examples: [{word: "<span class=\"ca\">Стус сказав</span>, <span class=\"cp\">що Тичина – феномен доби</span>."}, {word: "<span class=\"ca\">Важко не погодитися з Григорієм Сковородою,</span> <span class=\"cp\">що «шукати й дивуватися означає те ж саме»</span>."}]},
+          {rule: "<span class=\"ca\">Віршована цитата</span> <span style=\"color:#475569;font-weight:600\">— рядки вірша без лапок, стовпчиком, як у першоджерелі</span>", desc: "", examples: [{word: "<span class=\"ca\">У В. Сухомлинського є такі рядки:</span><div style=\"text-align:center;margin-top:8px;\"><span class=\"cp\">Я був на далекій чужині,<br>Там небо таке ж голубе,<br>Та тільки нема Батьківщини,<br>Нема там, Вітчизно, тебе…</span></div>"}]},
+          {rule: "<span class=\"ca\">Як висловлення автора</span> <span style=\"color:#475569;font-weight:600\">— цитата в лапках, а прізвище автора — в дужках після неї</span>", desc: "", examples: [{word: "<span class=\"cp\">«Тичина – феномен доби»</span> <span class=\"ca\">(В. Стус)</span>."}]}
         ]
       }
     ]
@@ -631,7 +646,7 @@ function renderSubSubs(){
 
 function renderContent(){
   const s = currentSection();
-  let html = `<p class="section-title">${s.title}</p><p class="section-intro">${s.intro}</p>`;
+  let html = `<p class="section-title">${s.title}</p>${s.intro?`<p class="section-intro">${s.intro}</p>`:''}`;
   if(s.type === "cards"){
     html += `<div class="cardgrid">${s.cards.map((c)=>`
       <div class="flip" data-kind="card">        <div class="flip-inner">
@@ -646,6 +661,18 @@ function renderContent(){
         </div>
       </div>`).join('')}</div>`;
     if(s.mnemo) html += `<div class="mnemo">${s.mnemo}</div>`;
+  }
+
+  if(s.type === "scheme"){
+    let lastG = null;
+    html += `<div class="schgrid">${s.cards.map(c=>{
+      let h = '';
+      if(c.group && c.group !== lastG){ h = `<div class="sch-g">${c.group}</div>`; lastG = c.group; }
+      return h + `
+      <div class="sch">
+        <div class="sch-s">${c.rule}</div>
+        ${c.examples.length?`<div class="sch-e">${c.examples.map(e=>e.word).join('<br>')}</div>`:''}
+      </div>`;}).join('')}</div>`;
   }
 
   if(s.type === "exceptions"){
