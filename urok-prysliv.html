@@ -128,6 +128,18 @@
   .flip-note{font-size:11px;opacity:.7;font-weight:500;}
   .flip-hint{position:absolute;bottom:9px;right:14px;font-size:10px;font-weight:700;opacity:.4;}
 
+
+  /* scheme: правило + приклад */
+  .schgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;}
+  .sch{min-width:0;background:var(--bg-soft);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;}
+  .sch-s{font-family:'Manrope',sans-serif;font-weight:800;font-size:16.5px;line-height:1.35;color:var(--c1-b);}
+  .sch-s .sd{display:block;margin-top:3px;font-weight:600;font-size:14px;color:var(--ink-soft);line-height:1.45;}
+  .sch-s .sd b{color:var(--ink);}
+  .sch-arrow{font-size:18px;line-height:1;color:var(--ink-soft);}
+  .sch-e{background:#fff;border-radius:14px;padding:11px 14px;font-weight:700;font-size:14.5px;line-height:1.6;box-shadow:0 8px 16px -14px rgba(18,42,40,.4);}
+  .sch-e .note{display:block;margin-top:2px;font-weight:600;font-size:13px;color:var(--c4-b);}
+  .ce{color:var(--c4-b);}
+
   /* exceptions chips */
   .chiprow{display:flex;flex-wrap:wrap;gap:10px;}
   .chip{background:var(--bg-soft);border-radius:16px;padding:13px 18px;cursor:pointer;min-width:126px;transition:background .2s;}
@@ -484,26 +496,24 @@ const TOPICS = {
     label: "Правопис",
     subs: [
       {
-        id: "p-yi", tab: "-и / -і в кінці", dot: "1", type: "cards",
+        id: "p-yi", tab: "-и / -і в кінці", dot: "1", type: "scheme",
         title: "Правопис -и або -і в кінці прислівників",
         intro: "Інколи кінцеві звуки прислівників <b>[и]</b> або <b>[і]</b> нечітко артикулюються в нашому мовленні, через що можна припуститися помилки. Щоб уникнути помилок, варто запам'ятати кілька правил.",
-        callout: "<b>Запам'ятайте:</b> безвісти, восени, почасти — пишемо <b>-и</b>.",
         cards: [
-          {rule: "-и після твердих приголосних", desc: "після літер, що позначають тверді приголосні", examples: [{word: "докупи, завбільшки"}]},
-          {rule: "-и після г, к, х", desc: "після г, к, х завжди пишемо -и", examples: [{word: "верхи, навпочіпки"}]},
-          {rule: "-и з префіксом по-", desc: "у прислівниках із префіксом по-", examples: [{word: "по-заячи, по-панськи, по-латинськи", note: "АЛЕ: по-латині"}]},
-          {rule: "-и у слові безвісти", desc: "виняток, який треба запам'ятати", examples: [{word: "безвісти, восени, почасти"}]},
-          {rule: "-і після м'яких і пом'якшених", desc: "після літер, що позначають м'які або пом'якшені приголосні", examples: [{word: "двічі, наодинці, ввечері, навесні, поволі"}]}
+          {rule: "<span class=\"ce\">-и</span> після г, к, х", desc: "", examples: [{word: "верхи, навпочіпки"}]},
+          {rule: "<span class=\"ce\">-и</span> у прислівниках із префіксом по-", desc: "", examples: [{word: "по-заячи, по-панськи", note: "АЛЕ: по-латині"}]},
+          {rule: "Запам'ятайте", desc: "пишемо <b>-и</b>", examples: [{word: "безвісти, восени, почасти"}]},
+          {rule: "<span class=\"ce\">-і</span> після букв, що позначають м'які або пом'якшені приголосні", desc: "", examples: [{word: "двічі, наодинці"}]}
         ]
       },
       {
-        id: "p-oe", tab: "-о / -е в кінці", dot: "2", type: "cards",
+        id: "p-oe", tab: "-о / -е в кінці", dot: "2", type: "scheme",
         title: "Правопис -о або -е в кінці прислівників",
         intro: "Кінцева буква прислівників залежить від того, від якої частини мови вони утворені та після якого приголосного стоять.",
         cards: [
-          {rule: "-о (переважно)", desc: "у прислівниках, утворених від прикметників і дієприкметників, у кінці переважно пишемо -о", examples: [{word: "неждано, чисто, яскраво"}]},
-          {rule: "-е (зрідка)", desc: "зрідка, зокрема після шиплячих, пишемо -е", examples: [{word: "найвище, терпляче"}]},
-          {rule: "Обидва варіанти", desc: "АЛЕ: вороже та ворожо, сліпуче й сліпучо", examples: [{word: "вороже / ворожо, сліпуче / сліпучо"}]}
+          {rule: "<span class=\"ce\">-о</span> переважно", desc: "у прислівниках, утворених від прикметників і дієприкметників", examples: [{word: "неждано, чисто, яскраво"}]},
+          {rule: "<span class=\"ce\">-е</span> зрідка, зокрема після шиплячих (ж, ч, ш, щ)", desc: "", examples: [{word: "найвище, терпляче"}]},
+          {rule: "АЛЕ", desc: "обидва варіанти правильні", examples: [{word: "вороже та ворожо<br>сліпуче й сліпучо"}]}
         ]
       }
     ]
@@ -623,6 +633,16 @@ function renderContent(){
             ${c.examples.map(e=>`<div class="flip-example">${e.word}${e.ipa?' '+e.ipa:''}</div>${e.note?`<div class="flip-note">${e.note}</div>`:''}`).join('')}
           </div>
         </div>
+      </div>`).join('')}</div>`;
+    if(s.mnemo) html += `<div class="mnemo">${s.mnemo}</div>`;
+  }
+
+  if(s.type === "scheme"){
+    html += `<div class="schgrid">${s.cards.map(c=>`
+      <div class="sch">
+        <div class="sch-s">${c.rule}${c.desc?`<span class="sd">${c.desc}</span>`:''}</div>
+        <div class="sch-arrow">↓</div>
+        <div class="sch-e">${c.examples.map(e=>e.word+(e.note?`<span class="note">${e.note}</span>`:'')).join('<br>')}</div>
       </div>`).join('')}</div>`;
     if(s.mnemo) html += `<div class="mnemo">${s.mnemo}</div>`;
   }
