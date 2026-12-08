@@ -128,6 +128,16 @@
   .flip-note{font-size:11px;opacity:.7;font-weight:500;}
   .flip-hint{position:absolute;bottom:9px;right:14px;font-size:10px;font-weight:700;opacity:.4;}
 
+
+  /* scheme: правило + приклад */
+  .schgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;}
+  .sch{min-width:0;}
+  .sch{background:var(--bg-soft);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;}
+  .sch-s{font-family:'Manrope',sans-serif;font-weight:800;font-size:16.5px;line-height:1.3;color:var(--c1-b);}
+  .sch-arrow{font-size:18px;line-height:1;color:var(--ink-soft);text-align:left;}
+  .sch-e{background:#fff;border-radius:14px;padding:11px 14px;font-weight:700;font-size:14.5px;line-height:1.5;box-shadow:0 8px 16px -14px rgba(42,32,16,.4);}
+  .cd{color:var(--c3-b);} .cz{color:var(--c4-b);}
+
   /* exceptions chips */
   .chiprow{display:flex;flex-wrap:wrap;gap:10px;}
   .chip{background:var(--bg-soft);border-radius:16px;padding:13px 18px;cursor:pointer;min-width:126px;transition:background .2s;}
@@ -449,19 +459,19 @@ const TOPICS = {
       },
       {
         id: "m-nedok", tab: "Недоконаний вид", dot: "2", type: "cards",
-        title: "Дієприслівники недоконаного виду",
+        title: "Дієприслівники недоконаного виду (що роблячи?)",
         intro: "Творяться від основи теперішнього часу за допомогою суфіксів -учи, -ючи, -ачи, -ячи.",
         cards: [
-          {rule: "-учи, -ючи", desc: "", examples: [{word: "несучи, малюючи", ipa: ""}]},
-          {rule: "-ачи, -ячи", desc: "", examples: [{word: "лежачи, сидячи", ipa: ""}]}
+          {rule: "-учи, -ючи", desc: "1 дієвідміна", examples: [{word: "несучи, малюючи", ipa: ""}]},
+          {rule: "-ачи, -ячи", desc: "2 дієвідміна", examples: [{word: "лежачи, сидячи", ipa: ""}]}
         ]
       },
       {
         id: "m-dok", tab: "Доконаний вид", dot: "3", type: "cards",
-        title: "Дієприслівники доконаного виду",
+        title: "Дієприслівники доконаного виду (що зробивши?)",
         intro: "Творяться від основи минулого часу за допомогою суфіксів -ши, -вши.",
         cards: [
-          {rule: "-ши", desc: "після приголосного", examples: [{word: "принісши", ipa: ""}]},
+          {rule: "-ши", desc: "", examples: [{word: "принісши", ipa: ""}]},
           {rule: "-вши", desc: "після голосного", examples: [{word: "написавши, прочитавши", ipa: ""}]}
         ]
       }
@@ -471,22 +481,23 @@ const TOPICS = {
     label: "Зворот",
     subs: [
       {
-        id: "z-info", tab: "Дієприслівниковий зворот", dot: "1", type: "cards",
+        id: "z-info", tab: "Дієприслівниковий зворот", dot: "1", type: "scheme",
         title: "Дієприслівниковий зворот",
         intro: "Дієприслівник із залежним словом (або кількома) утворює дієприслівниковий зворот, який завжди відокремлюється комами.",
         cards: [
-          {rule: "Дієприслівник + залежне слово", desc: "", examples: [{word: "виглянувши з вікна", ipa: ""}]}
+          {rule: "<span class=\"cd\">Дієприслівник</span> + <span class=\"cz\">залежне слово</span>", desc: "", examples: [{word: "<span class=\"cd\">виглянувши</span> <span class=\"cz\">з вікна</span>", ipa: ""}]}
         ],
         mnemo: "<b>Головне правило:</b> підмет речення повинен виконувати і основну, і додаткову дію."
       },
       {
-        id: "z-rules", tab: "Правила вживання", dot: "2", type: "cards",
+        id: "z-rules", tab: "Правила вживання", dot: "2", type: "scheme",
         title: "Коли зворот вжито неправильно",
         intro: "Дієприслівниковий зворот <b>не вживається</b> в безособових реченнях, де підмета немає.",
         cards: [
-          {rule: "❌ Неправильно", desc: "речення безособове — дія дієприслівника не має виконавця", examples: [{word: "Прийшовши додому, було вже пізно", ipa: ""}]},
-          {rule: "❌ Неправильно", desc: "дієприслівник і присудок стосуються різних осіб", examples: [{word: "Виглянувши з вікна вагона, мене огорнули спогади", ipa: ""}]},
-          {rule: "✓ Правильно", desc: "підмет виконує обидві дії — основну й додаткову", examples: [{word: "Виглянувши з вікна, я побачив ліс", ipa: ""}]}
+          {rule: "❌ Неправильно<br><span style=\"color:#6b5a35;font-weight:600;font-size:14px;\">речення безособове — дія дієприслівника не має виконавця</span>", desc: "", examples: [{word: "Прийшовши додому, було вже пізно", ipa: ""}]},
+          {rule: "❌ Неправильно<br><span style=\"color:#6b5a35;font-weight:600;font-size:14px;\">дієприслівник і присудок стосуються різних осіб</span>", desc: "", examples: [{word: "<span class=\"arrowline\" data-arrows=\"s>p;s>v!\" style=\"display:block;position:relative;padding-top:46px;white-space:nowrap;font-size:14.5px;\"><span data-a=\"v\">Виглянувши</span> з вікна вагона, мене <span data-a=\"p\">огорнули</span> <span data-a=\"s\" style=\"color:#DD4466\">спогади</span></span>", ipa: ""}]},
+          {rule: "✓ Правильно<br><span style=\"color:#6b5a35;font-weight:600;font-size:14px;\">підмет виконує обидві дії — основну й додаткову</span>", desc: "", examples: [{word: "<span class=\"arrowline\" data-arrows=\"s>v;s>p\" style=\"display:block;position:relative;padding-top:38px;white-space:nowrap;font-size:14.5px;\"><span data-a=\"v\">Виглянувши</span> з вікна, <span data-a=\"s\" style=\"color:#DD4466\">я</span> <span data-a=\"p\">побачив</span> ліс</span>", ipa: ""}]},
+          {rule: "✓ Правильно<br><span style=\"color:#6b5a35;font-weight:600;font-size:14px;\">коли до присудка можна підставити особу (я, ти, він, ми…)</span>", desc: "", examples: [{word: "<span style=\"display:block;line-height:2.1;padding-top:4px;\">Прийшовши додому, одразу <ruby>ліг<rt style=\"font-size:12px;color:#DD4466;font-weight:800;\">я</rt></ruby> спати</span>", ipa: ""}]}
         ]
       }
     ]
@@ -610,6 +621,16 @@ function renderContent(){
     if(s.mnemo) html += `<div class="mnemo">${s.mnemo}</div>`;
   }
 
+  if(s.type === "scheme"){
+    html += `<div class="schgrid">${s.cards.map(c=>`
+      <div class="sch">
+        <div class="sch-s">${c.rule}</div>
+        <div class="sch-arrow">↓</div>
+        <div class="sch-e">${c.examples.map(e=>e.word).join('<br>')}</div>
+      </div>`).join('')}</div>`;
+    if(s.mnemo) html += `<div class="mnemo">${s.mnemo}</div>`;
+  }
+
   if(s.type === "exceptions"){
     html += `<div class="chiprow">${s.words.map((w)=>`
       <div class="chip" data-kind="chip">
@@ -636,12 +657,77 @@ function renderContent(){
   }
 
   lessonArea.innerHTML = html;
+  drawArrows();
   lessonArea.querySelectorAll('[data-kind="card"], [data-kind="chip"], [data-kind="row"]').forEach(el=>{
     const toggle = ()=>{ el.classList.toggle('open'); };
     attachTapToggle(el, toggle);
   });
   syncCanvasAfterRender();
 }
+
+
+function drawArrows(){
+  document.querySelectorAll('.arrowline').forEach(box=>{
+    const old = box.querySelector('svg'); if(old) old.remove();
+    box.style.fontSize='14.5px';
+    let fs=14.5; while(box.scrollWidth>box.clientWidth+1 && fs>9){ fs-=0.5; box.style.fontSize=fs+'px'; }
+    const spec = (box.dataset.arrows||'').split(';').filter(Boolean).map(t=>{
+      const crossed = t.endsWith('!'); t = t.replace('!','');
+      const [from,to] = t.split('>'); return {from,to,crossed};
+    });
+    const g = k => box.querySelector('[data-a="'+k+'"]');
+    const b = box.getBoundingClientRect();
+    const pt = el => { const r = el.getBoundingClientRect(); return {x:r.left-b.left+r.width/2, y:r.top-b.top-3}; };
+    const ns='http://www.w3.org/2000/svg';
+    const svg=document.createElementNS(ns,'svg');
+    svg.setAttribute('width',b.width); svg.setAttribute('height',b.height);
+    svg.style.cssText='position:absolute;left:0;top:0;pointer-events:none;overflow:visible;';
+    const col='#DD4466';
+    // ближча ціль — нижча лінія, дальша — вища
+    const items = spec.map(sp=>({sp, S:pt(g(sp.from)), T:pt(g(sp.to))}))
+                      .sort((m,n)=>Math.abs(m.T.x-m.S.x)-Math.abs(n.T.x-n.S.x));
+    let out = '';
+    items.forEach((it,i)=>{
+      const {S,T,sp} = it;
+      const dir = T.x < S.x ? -1 : 1;
+      const P0 = {x:S.x + dir*(2 + i*4), y:S.y};
+      const P2 = {x:T.x, y:T.y};                     // кінчик стрілки
+      const lift = 15 + i*9 + Math.min(12, Math.abs(T.x-P0.x)*0.06);
+      const P1 = {x:(P0.x+P2.x)/2, y:Math.min(P0.y,P2.y) - lift*1.6};
+      const q = (t,k)=>{ const u=1-t; return {x:u*u*P0.x+2*u*t*P1.x+t*t*P2.x, y:u*u*P0.y+2*u*t*P1.y+t*t*P2.y}; };
+      const tg = t=>{ const u=1-t; let dx=2*u*(P1.x-P0.x)+2*t*(P2.x-P1.x), dy=2*u*(P1.y-P0.y)+2*t*(P2.y-P1.y); const l=Math.hypot(dx,dy)||1; return {x:dx/l,y:dy/l}; };
+      // наконечник: довжина HL уздовж кривої, ширина HW
+      const HL = 10, HW = 5.5;
+      const curveLen = Math.hypot(P2.x-P0.x, P2.y-P0.y) + lift;
+      const tb = Math.max(0.55, 1 - HL/curveLen);    // де закінчується тіло
+      const N = 28, left=[], right=[];
+      for(let k=0;k<=N;k++){
+        const t = tb*k/N, c = q(t), d = tg(t);
+        const w = 0.25 + 1.25*Math.pow(k/N,1.2);     // півтовщина: від тонкого хвоста до ~1.5px
+        left.push((c.x - d.y*w).toFixed(2)+','+(c.y + d.x*w).toFixed(2));
+        right.push((c.x + d.y*w).toFixed(2)+','+(c.y - d.x*w).toFixed(2));
+      }
+      const cb = q(tb), dtip = tg(1);
+      const base = {x:P2.x - dtip.x*HL, y:P2.y - dtip.y*HL};
+      const head = [
+        (base.x - dtip.y*HW).toFixed(2)+','+(base.y + dtip.x*HW).toFixed(2),
+        P2.x.toFixed(2)+','+P2.y.toFixed(2),
+        (base.x + dtip.y*HW).toFixed(2)+','+(base.y - dtip.x*HW).toFixed(2)
+      ];
+      const op = sp.crossed ? ' opacity=".55"' : '';
+      out += '<polygon points="'+left.join(' ')+' '+right.reverse().join(' ')+'" fill="'+col+'"'+op+'/>'
+          +  '<polygon points="'+head.join(' ')+'" fill="'+col+'"'+op+'/>';
+      if(sp.crossed){
+        const m = q(0.5), mx=m.x, my=m.y;
+        out += '<circle cx="'+mx+'" cy="'+my+'" r="8" fill="#fff" stroke="'+col+'" stroke-width="1.6"/>'
+            +  '<path d="M'+(mx-3.5)+','+(my-3.5)+' L'+(mx+3.5)+','+(my+3.5)+' M'+(mx+3.5)+','+(my-3.5)+' L'+(mx-3.5)+','+(my+3.5)+'" stroke="'+col+'" stroke-width="2" stroke-linecap="round"/>';
+      }
+    });
+    svg.innerHTML = out;
+    box.appendChild(svg);
+  });
+}
+window.addEventListener('resize', drawArrows);
 
 function syncCanvasAfterRender(){
   // дає верстці "осісти", а тоді підганяє розмір канвасу малювання під нову висоту сторінки,
