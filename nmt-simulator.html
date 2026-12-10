@@ -214,7 +214,7 @@ const TEACHER = URLP.get('vchytel') === '1';
 // Режим вчителя — ТІЛЬКИ за ?vchytel=1 у посиланні (без запам’ятовування), щоб перевірка «як учень» була справжньою.
 if(TEACHER) document.body.classList.add('teacher');
 const LET = ["А","Б","В","Г","Д"];
-const DURATION = 120*60*1000;
+const DURATION = 60*60*1000;
 const MAX_WARN = 3;
 const app = document.getElementById('app');
 let VID = parseInt(URLP.get('v')||'0',10);
@@ -237,7 +237,7 @@ function screenName(){
   document.body.classList.add('plain');
   app.innerHTML = '<div class="nm-page"><h1>ПРОБНИЙ НАЦІОНАЛЬНИЙ МУЛЬТИПРЕДМЕТНИЙ ТЕСТ — 2026</h1>' +
     '<p>Будь ласка, впишіть своє ПІБ для початку тестування.</p>' +
-    '<input class="nm-inp" id="nm" maxlength="60" autocomplete="off" value="'+esc(URLP.get('student')||lget('student_name')||'')+'">' +
+    '<input class="nm-inp" id="nm" maxlength="60" autocomplete="off" value="'+esc(URLP.get('student')||(TEACHER?'':lget('student_name'))||'')+'">' +
     '<button class="nm-btn" id="go">Підтвердити</button></div>';
   const nm=document.getElementById('nm'), go=document.getElementById('go');
   const upd=function(){ go.disabled=!nm.value.trim(); };
