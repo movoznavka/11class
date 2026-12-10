@@ -120,7 +120,11 @@
     background:var(--bg-soft);
     cursor:pointer;
   }
+  .seg.flagged{background:#F5B800;}
+  .seg.current.flagged{background:#F5B800;box-shadow:0 0 0 2px var(--c1-b);}
   .seg.current{background:var(--c1-b);}
+  .seg.flagged{background:#F5B800;}
+  .seg.current.flagged{background:#F5B800;box-shadow:0 0 0 2px var(--c1-b);}
   .seg.done-correct{background:var(--c3-b);}
   .seg.done-wrong{background:var(--c2-b);}
 
@@ -133,13 +137,6 @@
     letter-spacing:-0.005em;
   }
   .qtext u{ text-decoration-thickness:2px; text-underline-offset:2px; }
-  .qtext .quote{
-    display:block;
-    font-weight:500;
-    font-style:italic;
-    line-height:1.55;
-    margin:10px 0 12px;
-  }
 
   .options{display:flex;flex-direction:column;gap:10px;}
   .opt{
@@ -327,60 +324,6 @@
     font-weight:500;
   }
 
-  /* ===================== MATCHING (Установіть відповідність) ===================== */
-  .mhead{
-    font-family:'Manrope',sans-serif;
-    font-weight:800;
-    font-size:12px;
-    letter-spacing:.08em;
-    text-transform:uppercase;
-    color:var(--ink-soft);
-    margin:2px 0 9px;
-  }
-  .mex-list{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
-  .mex{
-    display:flex;align-items:center;gap:13px;
-    padding:7px 14px 7px 9px;
-    border-radius:18px;
-    background:var(--bg-soft);
-    font-size:15px;font-weight:500;
-  }
-  .mgrid{display:flex;flex-direction:column;gap:10px;}
-  .mrow{
-    display:flex;align-items:center;justify-content:space-between;
-    gap:10px 14px;flex-wrap:wrap;
-    padding:9px 12px 9px 16px;
-    border-radius:18px;
-    background:var(--bg-soft);
-  }
-  .mlab{font-size:15px;font-weight:500;flex:1 1 150px;}
-  .mlab b{font-family:'Manrope',sans-serif;font-weight:800;color:var(--c1-b);margin-right:9px;}
-  .mbtns{display:flex;gap:8px;}
-  .mbtn{
-    position:relative;
-    width:36px;height:36px;
-    border-radius:11px;
-    border:1px solid rgba(19,33,59,0.08);
-    background:#fff;
-    font-family:'Manrope',sans-serif;
-    font-weight:800;font-size:13.5px;
-    color:var(--c1-b);
-    cursor:pointer;
-    display:flex;align-items:center;justify-content:center;
-    padding:0;
-    transition:transform .12s ease, background .15s ease;
-  }
-  .mbtn:hover{transform:translateY(-1px);}
-  .mbtn[disabled]{cursor:default;}
-  .mbtn[disabled]:hover{transform:none;}
-  .mbtn.sel{background:linear-gradient(155deg,var(--c1-a),var(--c1-b));color:#fff;border-color:transparent;}
-  .mbtn.correct{background:var(--correct-bg);color:var(--correct-ink);border-color:var(--c3-b);}
-  .mbtn.wrong{background:var(--wrong-bg);color:var(--wrong-ink);border-color:var(--c2-b);}
-  @media (max-width:480px){
-    .mbtn{width:34px;height:34px;}
-    .mbtns{gap:6px;}
-  }
-
   /* ===================== DRAWING / TEACHER MODE ===================== */
   #drawCanvas{
     position:absolute;
@@ -548,7 +491,7 @@
 </div>
 
 <script>
-// Усі питання об'єднано в один суцільний список.
+// Усі питання об'єднано в один суцільний список (розділи більше не розділені вкладками)
 // Слово в подвійних квадратних дужках, напр. [[а]] всередині опції, підкреслюється автоматично.
 const ALL_QUESTIONS = [
   {q:"Закінчення -а (-я) у формі родового відмінка однини мають усі іменники рядка", opts:["якір, автомобіль, Тибет", "варіант, дуб, Донецьк", "язик, конверт, мозок", "гопак, долар, гандбол"], a:1},
@@ -599,9 +542,9 @@ const ALL_QUESTIONS = [
 ];
 
 // ============================================================
-// ДЗ: підтримує і "одне число" (?hw=35 — почати з №35 і до кінця),
-// і "список/діапазон" (?hw=2-5,10-12 — показати ЛИШЕ ці завдання,
-// під їхніми справжніми номерами).
+// ДЗ: підтримує і "одне число" (?hw=35 — почати з №35 і до кінця,
+// як завжди було), і "список/діапазон" (?hw=22-28,36-46 — показати
+// ЛИШЕ ці завдання, під їхніми справжніми номерами).
 // ============================================================
 function parseHwSpec_(raw){
   if(!raw) return null;
@@ -651,6 +594,7 @@ const LETTERS = ["А","Б","В","Г","Д"];
 // --- Telegram reporting config ---
 
 // Адреса вашого Apps Script веб-застосунку (закінчується на /exec).
+// Вставте сюди URL, який ви отримаєте після деплою Code.gs.
 const LOG_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyDGcDVtwD0L8WW0zDIsXwYwwf6zp4XzmofzdI0wU-AhhfZIXbH2lOHquNSHI8cKRc7/exec";
 
 // Тихо надсилає результат у Google-таблицю (для кнопок-учнів у боті).
@@ -674,11 +618,12 @@ let studentName = "";
 let started = false;
 let reportSent = false;
 let finished = false;
-let matchDraft = {}; // { questionIndex: [picks] } — чернетка відповіді на завдання на відповідність
 let reviewMode = false; // true, коли сторінку відкрито за посиланням "розбір відповідей"
 
 // ============================================================
 // ЗБЕРЕЖЕННЯ ПРОГРЕСУ (щоб не пропадало, якщо зникне інтернет)
+// Пишемо у звичайний localStorage браузера (не window.storage —
+// той працює лише в превʼю Claude, а не на реальному сайті).
 // Ключ прив'язаний до сторінки й імені учня, тож прогрес з одного
 // тесту не змішається з іншим.
 // ============================================================
@@ -688,7 +633,7 @@ function progressKey_(){
 function saveProgress_(){
   try{
     localStorage.setItem(progressKey_(), JSON.stringify({
-      answers, flags, matchDraft, qIdx, finished, hwParam: _hwParam || '', ts: Date.now()
+      answers, flags, qIdx, finished, hwParam: _hwParam || '', ts: Date.now()
     }));
   }catch(e){ /* сховище недоступне (приватний режим тощо) — просто не збережеться */ }
 }
@@ -747,16 +692,18 @@ async function clearStoredName(){
 
 // ---- Посилання "розбір відповідей" ----
 // Кодує відповіді учня прямо в URL цієї ж сторінки: ?review=1&name=...&ans=0-0,2-1,5-3,...
+// У рядок ans потрапляють лише питання, на які учень ВІДПОВІВ (номер-вибір),
+// тож посилання лишається коротким, навіть якщо тест зі 49 питань, а відповіли на 7.
 function buildReviewLink(){
   const pairs = [];
   QUESTIONS.forEach((_,i)=>{
     const rec = answers[i];
-    if(rec) pairs.push(i + '-' + (rec.picks ? rec.picks.join('.') : rec.picked));
+    if(rec) pairs.push(i + '-' + rec.picked);
   });
   const ansStr = pairs.join(',');
   const flagStr = Object.keys(flags).filter(i=>flags[i]).join(',');
   const base = location.origin + location.pathname;
-  let url = `${base}?review=1&name=${encodeURIComponent(studentName)}&ans=${ansStr}`;
+    let url = `${base}?review=1&name=${encodeURIComponent(studentName)}&ans=${ansStr}`;
   if(flagStr) url += `&flags=${flagStr}`;
   if(_hwParam) url += `&hw=${encodeURIComponent(_hwParam)}`;
   return url;
@@ -775,16 +722,9 @@ function parseReviewParam(){
   ansParam.split(',').forEach(pair=>{
     const [idxStr, valStr] = pair.split('-');
     const i = Number(idxStr);
-    if(Number.isNaN(i) || i < 0 || i >= QUESTIONS.length || valStr === undefined) return;
-    const qq = QUESTIONS[i];
-    if(qq.type === 'match'){
-      const picks = valStr.split('.').map(Number);
-      if(picks.length === qq.a.length && picks.every(n=>!Number.isNaN(n))){
-        answers[i] = {picks, picked: valStr, correct: picks.every((pk,k)=>pk === qq.a[k])};
-      }
-    } else {
-      const picked = Number(valStr);
-      if(!Number.isNaN(picked)) answers[i] = {picked, correct: picked === qq.a};
+    const picked = Number(valStr);
+    if(!Number.isNaN(i) && !Number.isNaN(picked) && i >= 0 && i < QUESTIONS.length){
+      answers[i] = {picked, correct: picked === QUESTIONS[i].a};
     }
   });
 
@@ -866,39 +806,6 @@ async function sendTelegramReport(){
   }
 }
 
-function matchAnswerStr(q){
-  return q.a.map((x,i)=> (i+1) + '–' + LETTERS[x]).join(', ');
-}
-
-function renderMatchBody(q, rec){
-  const locked = !!rec || reviewMode;
-  const picks = rec ? rec.picks : (matchDraft[qIdx] || q.left.map(()=>-1));
-  const ex = q.opts.map((o,i)=>`
-      <div class="mex"><span class="tile"><span>${LETTERS[i]}</span></span><span>${renderOpt(o)}</span></div>`).join('');
-  const rows = q.left.map((lab,r)=>{
-    const btns = q.opts.map((_,i)=>{
-      const sel = picks[r] === i;
-      const isRight = q.a[r] === i;
-      let cls = 'mbtn', badge = '';
-      if(locked){
-        if(isRight){ cls += ' correct'; badge = '<span class="badge ok">✓</span>'; }
-        else if(rec && sel){ cls += ' wrong'; badge = '<span class="badge no">✕</span>'; }
-      } else if(sel){
-        cls += ' sel';
-      }
-      return `<button type="button" class="${cls}" data-r="${r}" data-i="${i}" ${locked?'disabled':''}>${LETTERS[i]}${badge}</button>`;
-    }).join('');
-    return `<div class="mrow"><div class="mlab"><b>${r+1}</b>${lab}</div><div class="mbtns">${btns}</div></div>`;
-  }).join('');
-  const allPicked = picks.every(v=>v >= 0);
-  return `
-    <div class="mhead">${q.optsHead || 'Приклад'}</div>
-    <div class="mex-list">${ex}</div>
-    <div class="mhead">${q.leftHead || 'Форма дієслова'}</div>
-    <div class="mgrid">${rows}</div>
-    ${locked ? '' : `<button class="btn primary" id="checkBtn" style="margin-top:16px;" ${allPicked?'':'disabled'}>Перевірити</button>`}`;
-}
-
 function renderQuiz(){
   document.getElementById('reviewBanner').classList.toggle('show', reviewMode);
 
@@ -917,7 +824,7 @@ function renderQuiz(){
       </div>`;
     if(!reviewMode){
       document.getElementById('restartBtn').onclick = ()=>{
-        answers = {}; flags = {}; matchDraft = {};
+        answers = {}; flags = {};
         qIdx = 0; reportSent = false; finished = false;
         clearProgress_();
         renderQuiz();
@@ -939,18 +846,11 @@ function renderQuiz(){
   QUESTIONS.forEach((_,i)=>{
     const r = answers[i];
     let cls = i===qIdx ? 'current' : (r ? (r.correct?'done-correct':'done-wrong') : '');
+    if(flags[i]) cls += ' flagged';
     segs += `<div class="seg ${cls}" data-i="${i}"></div>`;
   });
 
   const canGoNext = rec || reviewMode;
-  const isMatch = q.type === 'match';
-  const ansStr = isMatch ? matchAnswerStr(q) : LETTERS[q.a];
-  const optionsHtml = isMatch ? renderMatchBody(q, rec) : `<div class="options">
-      ${q.opts.map((o,i)=>`
-        <button class="opt" data-i="${i}" ${(rec||reviewMode)?'disabled':''}>
-          <span class="tile"><span>${LETTERS[i]}</span></span><span>${renderOpt(o)}</span>
-        </button>`).join('')}
-    </div>`;
 
   quizArea.innerHTML = `
     <div class="progress-row">
@@ -963,11 +863,16 @@ function renderQuiz(){
     ${reviewMode && isFlagged ? `<p class="sub" style="color:#B8860B;font-weight:700;margin:0 0 6px;">❓ Учень позначив це питання як незрозуміле</p>` : ''}
     <div class="segbar">${segs}</div>
     <p class="qtext">${q.q}</p>
-    ${optionsHtml}
+    <div class="options">
+      ${q.opts.map((o,i)=>`
+        <button class="opt" data-i="${i}" ${(rec||reviewMode)?'disabled':''}>
+          <span class="tile"><span>${LETTERS[i]}</span></span><span>${renderOpt(o)}</span>
+        </button>`).join('')}
+    </div>
     <div class="feedback ${rec ? 'show '+(rec.correct?'ok':'bad') : (reviewMode ? 'show bad' : '')}" id="fb">
       ${rec
-        ? (rec.correct ? `<span><b>Правильно.</b> Відповідь — ${ansStr}.</span>` : `<span>Правильна відповідь — ${ansStr}.</span>`)
-        : (reviewMode ? `<span>Учень не відповів. Правильна відповідь — ${ansStr}.</span>` : '')}
+        ? (rec.correct ? `<span><b>Правильно.</b> Відповідь — ${LETTERS[q.a]}.</span>` : `<span>Правильна відповідь — ${LETTERS[q.a]}.</span>`)
+        : (reviewMode ? `<span>Учень не відповів. Правильна відповідь — ${LETTERS[q.a]}.</span>` : '')}
     </div>
     <div class="nav-row">
       <button class="btn ghost" id="prevBtn" ${qIdx===0?'disabled':''}>← Назад</button>
@@ -994,6 +899,7 @@ function renderQuiz(){
       }
     });
   } else if(reviewMode){
+    // учень не відповів на це питання — просто показуємо правильну відповідь
     quizArea.querySelectorAll('.opt').forEach((btn,i)=>{
       const tile = btn.querySelector('.tile');
       if(i===q.a){
@@ -1015,26 +921,6 @@ function renderQuiz(){
       renderQuiz();
     };
   });
-  if(isMatch && !rec && !reviewMode){
-    quizArea.querySelectorAll('.mbtn').forEach(btn=>{
-      btn.onclick = ()=>{
-        const cur = (matchDraft[qIdx] || q.left.map(()=>-1)).slice();
-        cur[+btn.dataset.r] = +btn.dataset.i;
-        matchDraft[qIdx] = cur;
-        saveProgress_();
-        renderQuiz();
-      };
-    });
-    const checkBtn = document.getElementById('checkBtn');
-    if(checkBtn) checkBtn.onclick = ()=>{
-      const picks = matchDraft[qIdx];
-      if(!picks || picks.some(v=>v<0)) return;
-      answers[qIdx] = {picks, picked: picks.join('.'), correct: picks.every((pk,k)=>pk === q.a[k])};
-      delete matchDraft[qIdx];
-      saveProgress_();
-      renderQuiz();
-    };
-  }
   document.getElementById('prevBtn').onclick = ()=>{ qIdx--; saveProgress_(); renderQuiz(); };
   document.getElementById('nextBtn').onclick = ()=>{ qIdx++; saveProgress_(); renderQuiz(); };
   if(!reviewMode){
@@ -1080,7 +966,6 @@ async function init(){
     if(saved){
       answers = saved.answers || {};
       flags = saved.flags || {};
-      matchDraft = saved.matchDraft || {};
       qIdx = typeof saved.qIdx === 'number' ? saved.qIdx : _hwStartIdx;
       finished = !!saved.finished;
     } else {

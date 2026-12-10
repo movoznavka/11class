@@ -120,7 +120,11 @@
     background:var(--bg-soft);
     cursor:pointer;
   }
+  .seg.flagged{background:#F5B800;}
+  .seg.current.flagged{background:#F5B800;box-shadow:0 0 0 2px var(--c1-b);}
   .seg.current{background:var(--c1-b);}
+  .seg.flagged{background:#F5B800;}
+  .seg.current.flagged{background:#F5B800;box-shadow:0 0 0 2px var(--c1-b);}
   .seg.done-correct{background:var(--c3-b);}
   .seg.done-wrong{background:var(--c2-b);}
 
@@ -668,7 +672,7 @@ async function clearStoredName(){
 // ---- Посилання "розбір відповідей" ----
 // Кодує відповіді учня прямо в URL цієї ж сторінки: ?review=1&name=...&ans=0-0,2-1,5-3,...
 // У рядок ans потрапляють лише питання, на які учень ВІДПОВІВ (номер-вибір),
-// тож посилання лишається коротким, навіть якщо тест зі 24 питань, а відповіли на 7.
+// тож посилання лишається коротким, навіть якщо тест зі 49 питань, а відповіли на 7.
 function buildReviewLink(){
   const pairs = [];
   QUESTIONS.forEach((_,i)=>{
@@ -821,6 +825,7 @@ function renderQuiz(){
   QUESTIONS.forEach((_,i)=>{
     const r = answers[i];
     let cls = i===qIdx ? 'current' : (r ? (r.correct?'done-correct':'done-wrong') : '');
+    if(flags[i]) cls += ' flagged';
     segs += `<div class="seg ${cls}" data-i="${i}"></div>`;
   });
 

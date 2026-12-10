@@ -32,6 +32,7 @@
     font-family:'Inter', sans-serif;
     min-height:100vh;
     padding:28px 16px 64px;
+    position:relative;
   }
   .wrap{max-width:720px;margin:0 auto;}
 
@@ -110,19 +111,20 @@
     border-radius:999px;
   }
 
-  .segbar{
-    display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(7px, 1fr));
-    gap:3px;
-    margin-bottom:22px;
-  }
+  .segbar{display:flex;gap:3px;margin-bottom:22px;flex-wrap:wrap;}
   .seg{
+    flex:1;
+    min-width:6px;
     height:6px;
     border-radius:999px;
     background:var(--bg-soft);
     cursor:pointer;
   }
+  .seg.flagged{background:#F5B800;}
+  .seg.current.flagged{background:#F5B800;box-shadow:0 0 0 2px var(--c1-b);}
   .seg.current{background:var(--c1-b);}
+  .seg.flagged{background:#F5B800;}
+  .seg.current.flagged{background:#F5B800;box-shadow:0 0 0 2px var(--c1-b);}
   .seg.done-correct{background:var(--c3-b);}
   .seg.done-wrong{background:var(--c2-b);}
 
@@ -159,6 +161,7 @@
   .opt[disabled]:hover{transform:none;}
   .opt u{ text-decoration-thickness:2px; text-underline-offset:2px; }
 
+  /* --- glass letter tile: uniform accent color, translucent, blurred, like iOS icons --- */
   .tile{
     position:relative;
     width:32px;height:32px;min-width:32px;
@@ -320,6 +323,151 @@
     color:var(--ink-soft);
     font-weight:500;
   }
+
+  /* ===================== DRAWING / TEACHER MODE ===================== */
+  #drawCanvas{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:9998;
+    pointer-events:none;
+  }
+
+  #drawToggleBtn{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    width:58px;height:58px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,0.5);
+    background:
+      linear-gradient(150deg, rgba(255,255,255,0.35), rgba(255,255,255,0) 60%),
+      linear-gradient(155deg,var(--c1-a),var(--c1-b));
+    backdrop-filter: blur(10px) saturate(160%);
+    -webkit-backdrop-filter: blur(10px) saturate(160%);
+    box-shadow:
+      0 14px 28px -10px var(--c1-sh),
+      inset 0 1px 1px rgba(255,255,255,0.6),
+      inset 0 -6px 10px -4px rgba(0,0,0,0.15);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    z-index:9999;
+    transition:transform .18s cubic-bezier(.34,1.56,.64,1), background .2s ease, box-shadow .2s ease;
+  }
+  #drawToggleBtn svg{
+    width:24px;height:24px;
+    display:block;
+    transition:transform .25s ease, opacity .15s ease;
+  }
+  #drawToggleBtn:active{transform:scale(0.90);}
+  #drawToggleBtn.on{
+    background:
+      linear-gradient(150deg, rgba(255,255,255,0.35), rgba(255,255,255,0) 60%),
+      linear-gradient(155deg,#FF8A65,var(--c2-b));
+    box-shadow:
+      0 14px 28px -10px rgba(229,72,77,0.55),
+      inset 0 1px 1px rgba(255,255,255,0.6),
+      inset 0 -6px 10px -4px rgba(0,0,0,0.15);
+  }
+  #drawToggleBtn.on svg{ transform:rotate(90deg); }
+
+  #drawToolbar{
+    position:fixed;
+    left:50%;
+    bottom:22px;
+    transform:translateX(-50%) translateY(130%) scale(0.94);
+    opacity:0;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:
+      linear-gradient(150deg, rgba(255,255,255,0.6), rgba(255,255,255,0.15));
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border:1px solid rgba(255,255,255,0.7);
+    padding:9px 16px;
+    border-radius:999px;
+    box-shadow:
+      0 24px 48px -20px rgba(19,33,59,0.45),
+      inset 0 1px 1px rgba(255,255,255,0.9);
+    z-index:9999;
+    transition:transform .25s cubic-bezier(.34,1.56,.64,1), opacity .2s ease;
+    pointer-events:none;
+  }
+  #drawToolbar.show{
+    transform:translateX(-50%) translateY(0) scale(1);
+    opacity:1;
+    pointer-events:auto;
+  }
+  .swatch{
+    position:relative;
+    width:25px;height:25px;
+    border-radius:50%;
+    border:none;
+    box-shadow:
+      0 3px 8px -2px rgba(19,33,59,0.35),
+      inset 0 1px 1px rgba(255,255,255,0.5);
+    cursor:pointer;
+    padding:0;
+    transition:transform .15s cubic-bezier(.34,1.56,.64,1);
+  }
+  .swatch::after{
+    content:'';
+    position:absolute;
+    inset:-4px;
+    border-radius:50%;
+    border:2px solid var(--ink);
+    opacity:0;
+    transform:scale(0.7);
+    transition:opacity .15s ease, transform .15s cubic-bezier(.34,1.56,.64,1);
+  }
+  .swatch.selected{ transform:scale(1.08); }
+  .swatch.selected::after{ opacity:1; transform:scale(1); }
+  .tool-btn{
+    width:34px;height:34px;
+    border-radius:50%;
+    border:none;
+    background:rgba(255,255,255,0.5);
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:background .15s ease, color .15s ease, transform .15s cubic-bezier(.34,1.56,.64,1);
+  }
+  .tool-btn svg{ width:16px; height:16px; }
+  .tool-btn .dot{
+    border-radius:50%;
+    background:currentColor;
+  }
+  #thinBtn .dot{ width:6px; height:6px; }
+  #thickBtn .dot{ width:12px; height:12px; }
+  .tool-btn.selected{
+    background:var(--c1-b);
+    color:#fff;
+    transform:scale(1.06);
+  }
+  .tool-sep{
+    width:1px;
+    height:22px;
+    background:rgba(19,33,59,0.14);
+  }
+
+  @media (max-width:480px){
+    #drawToolbar{
+      max-width:94vw;
+      overflow-x:auto;
+      padding:8px 13px;
+      gap:9px;
+    }
+    .swatch{width:21px;height:21px;}
+    .tool-btn{width:30px;height:30px;}
+    .tool-btn svg{width:14px;height:14px;}
+  }
 </style>
 <script src="page-theme.js"></script>
 </head>
@@ -333,7 +481,7 @@
   <div class="review-banner" id="reviewBanner">👀 Режим перегляду відповідей учня</div>
 
   <h1>Тренажер <span class="hl">імен по батькові</span></h1>
-  <p class="sub">Формат ЗНО — обери правильний варіант.</p>
+  <p class="sub">Формат НМТ — обери правильний варіант, перевір відповідь одразу.</p>
 
   <div class="card">
     <div id="quizArea"></div>
@@ -343,6 +491,8 @@
 </div>
 
 <script>
+// Усі питання об'єднано в один суцільний список (розділи більше не розділені вкладками)
+// Слово в подвійних квадратних дужках, напр. [[а]] всередині опції, підкреслюється автоматично.
 const ALL_QUESTIONS = [
   {q:"НЕПРАВИЛЬНО утворено ім'я по батькові в рядку", opts:["Сергійович, Григорійович","Борисівна, Віталіївна","Іванович, Георгійович","Іллівна, Петрівна"], a:0},
   {q:"НЕПРАВИЛЬНО утворено ім'я по батькові в рядку", opts:["Захарівна, Львівна","Петрович, Анатолієвич","Олександрівна, Олегівна","Савович, Миколайович"], a:1},
@@ -437,12 +587,13 @@ if(_hwSpec){
 const LETTERS = ["А","Б","В","Г","Д"];
 
 // --- Telegram reporting config ---
+
 // Адреса вашого Apps Script веб-застосунку (закінчується на /exec).
-// Через нього результат одразу і зберігається в таблицю, і надсилається
-// вчителю в Telegram (див. Code.gs) — сама сторінка тесту в бот більше
-// напряму не пише.
+// Вставте сюди URL, який ви отримаєте після деплою Code.gs.
 const LOG_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyDGcDVtwD0L8WW0zDIsXwYwwf6zp4XzmofzdI0wU-AhhfZIXbH2lOHquNSHI8cKRc7/exec";
 
+// Тихо надсилає результат у Google-таблицю (для кнопок-учнів у боті).
+// Якщо це не спрацює — на роботу тесту й на сповіщення вчителю це не вплине.
 function logToSheet(payload){
   try{
     return fetch(LOG_WEBAPP_URL, {
@@ -497,6 +648,7 @@ function clearProgress_(){
 const quizArea = document.getElementById('quizArea');
 document.getElementById('totalTag').textContent = QUESTIONS.length + " завдань";
 
+// [[текст]] у варіанті відповіді перетворюється на <u>текст</u>
 function renderOpt(o){
   return o.replace(/\[\[([^\]]+)\]\]/g, '<u>$1</u>');
 }
@@ -522,7 +674,9 @@ async function getStoredName(){
 async function setStoredName(name){
   try{
     await window.storage.set('student_name', name);
-  }catch(e){}
+  }catch(e){
+    // сховище недоступне — ім'я просто не запам'ятається між сесіями
+  }
 }
 
 async function clearStoredName(){
@@ -531,11 +685,10 @@ async function clearStoredName(){
   }catch(e){}
 }
 
-
 // ---- Посилання "розбір відповідей" ----
 // Кодує відповіді учня прямо в URL цієї ж сторінки: ?review=1&name=...&ans=0-0,2-1,5-3,...
 // У рядок ans потрапляють лише питання, на які учень ВІДПОВІВ (номер-вибір),
-// тож посилання лишається коротким, навіть якщо тест великий, а відповіли на кілька.
+// тож посилання лишається коротким, навіть якщо тест зі 49 питань, а відповіли на 7.
 function buildReviewLink(){
   const pairs = [];
   QUESTIONS.forEach((_,i)=>{
@@ -688,8 +841,11 @@ function renderQuiz(){
   QUESTIONS.forEach((_,i)=>{
     const r = answers[i];
     let cls = i===qIdx ? 'current' : (r ? (r.correct?'done-correct':'done-wrong') : '');
+    if(flags[i]) cls += ' flagged';
     segs += `<div class="seg ${cls}" data-i="${i}"></div>`;
   });
+
+  const canGoNext = rec || reviewMode;
 
   quizArea.innerHTML = `
     <div class="progress-row">
@@ -715,7 +871,7 @@ function renderQuiz(){
     </div>
     <div class="nav-row">
       <button class="btn ghost" id="prevBtn" ${qIdx===0?'disabled':''}>← Назад</button>
-      <button class="btn primary" id="nextBtn" ${(rec||reviewMode)?'':'disabled'}>${qIdx===total-1?'До результату':'Далі →'}</button>
+      <button class="btn primary" id="nextBtn" ${canGoNext?'':'disabled'}>${qIdx===total-1?'До результату':'Далі →'}</button>
     </div>
     ${reviewMode ? '' : `
     <div class="reset-row">
@@ -738,6 +894,7 @@ function renderQuiz(){
       }
     });
   } else if(reviewMode){
+    // учень не відповів на це питання — просто показуємо правильну відповідь
     quizArea.querySelectorAll('.opt').forEach((btn,i)=>{
       const tile = btn.querySelector('.tile');
       if(i===q.a){
@@ -761,7 +918,6 @@ function renderQuiz(){
   });
   document.getElementById('prevBtn').onclick = ()=>{ qIdx--; saveProgress_(); renderQuiz(); };
   document.getElementById('nextBtn').onclick = ()=>{ qIdx++; saveProgress_(); renderQuiz(); };
-
   if(!reviewMode){
     const flagBtn = document.getElementById('flagBtn');
     if(flagBtn) flagBtn.onclick = ()=>{
@@ -769,29 +925,17 @@ function renderQuiz(){
       saveProgress_();
       renderQuiz();
     };
-    const finishBtn = document.getElementById('finishBtn');
-    let finishPending = false;
-    let finishTimer = null;
-    finishBtn.onclick = ()=>{
-      if(!finishPending){
-        finishPending = true;
-        const {answered:ansNow} = scoreOverall();
-        finishBtn.textContent = ansNow===0
-          ? 'Точно? Ти ще нічого не відповів. Натисни ще раз'
-          : 'Точно завершити? Натисни ще раз';
-        finishTimer = setTimeout(()=>{
-          finishPending = false;
-          finishBtn.textContent = 'Завершити і надіслати результат';
-        }, 3000);
-      } else {
-        clearTimeout(finishTimer);
-        finishPending = false;
+    document.getElementById('finishBtn').onclick = ()=>{
+      const {answered} = scoreOverall();
+      const msg = answered===0
+        ? 'Ти ще не відповів на жодне питання. Завершити тест зараз?'
+        : `Завершити тест зараз і надіслати результат (відповідено на ${answered} із ${total})?`;
+      if(confirm(msg)){
         finished = true;
         saveProgress_();
         renderQuiz();
       }
     };
-
     document.getElementById('changeNameBtn').onclick = async ()=>{
       await clearStoredName();
       started = false;
@@ -833,6 +977,7 @@ async function init(){
   renderQuiz();
 }
 init();
+
 </script>
 <script src="memes.js"></script>
 <script src="pen.js"></script>

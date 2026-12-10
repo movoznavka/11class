@@ -32,6 +32,7 @@
     font-family:'Inter', sans-serif;
     min-height:100vh;
     padding:28px 16px 64px;
+    position:relative;
   }
   .wrap{max-width:720px;margin:0 auto;}
 
@@ -79,41 +80,7 @@
     text-transform:uppercase;
   }
   h1 .hl{color:var(--c1-b);}
-  .sub{color:var(--ink-soft);font-size:15px;max-width:50ch;margin:0 0 18px;font-weight:500;}
-
-  /* --- Topic / subtopic tabs (more subtopics will be added here later) --- */
-  .topic-tabs{
-    display:flex;
-    gap:8px;
-    overflow-x:auto;
-    padding-bottom:4px;
-    margin-bottom:22px;
-    scrollbar-width:none;
-  }
-  .topic-tabs::-webkit-scrollbar{display:none;}
-  .topic-tab{
-    flex:0 0 auto;
-    font-family:'Manrope',sans-serif;
-    font-weight:700;
-    font-size:13px;
-    padding:10px 18px;
-    border-radius:999px;
-    border:none;
-    cursor:pointer;
-    white-space:nowrap;
-    background:rgba(255,255,255,0.55);
-    color:var(--ink-soft);
-  }
-  .topic-tab.active{
-    background:linear-gradient(155deg,var(--c1-a),var(--c1-b));
-    color:#fff;
-    box-shadow:0 10px 20px -10px var(--c1-sh);
-    cursor:default;
-  }
-  .topic-tab[disabled]{
-    opacity:.45;
-    cursor:not-allowed;
-  }
+  .sub{color:var(--ink-soft);font-size:15px;max-width:50ch;margin:0 0 22px;font-weight:500;}
 
   .card{
     background:var(--card);
@@ -153,7 +120,11 @@
     background:var(--bg-soft);
     cursor:pointer;
   }
+  .seg.flagged{background:#F5B800;}
+  .seg.current.flagged{background:#F5B800;box-shadow:0 0 0 2px var(--c1-b);}
   .seg.current{background:var(--c1-b);}
+  .seg.flagged{background:#F5B800;}
+  .seg.current.flagged{background:#F5B800;box-shadow:0 0 0 2px var(--c1-b);}
   .seg.done-correct{background:var(--c3-b);}
   .seg.done-wrong{background:var(--c2-b);}
 
@@ -355,16 +326,12 @@
 
   /* ===================== DRAWING / TEACHER MODE ===================== */
   #drawCanvas{
-    position:fixed;
-    inset:0;
-    width:100vw;
-    height:100vh;
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
     z-index:9998;
-    touch-action:none;
     pointer-events:none;
-  }
-  #drawCanvas.active{
-    pointer-events:auto;
   }
 
   #drawToggleBtn{
@@ -514,7 +481,7 @@
   <div class="review-banner" id="reviewBanner">👀 Режим перегляду відповідей учня</div>
 
   <h1>Тренажер <span class="hl">подвоєння в іншомовних словах</span></h1>
-  <p class="sub">Формат НМТ — обери правильний варіант.</p>
+  <p class="sub">Формат НМТ — обери правильний варіант, перевір відповідь одразу.</p>
 
   <div class="card">
     <div id="quizArea"></div>
@@ -524,7 +491,7 @@
 </div>
 
 <script>
-// Усі питання підтеми "Кличний відмінок" зібрано в один список.
+// Усі питання об'єднано в один суцільний список (розділи більше не розділені вкладками)
 // Слово в подвійних квадратних дужках, напр. [[а]] всередині опції, підкреслюється автоматично.
 const ALL_QUESTIONS = [
   {q:"Подвоєння літер на місці пропуску відбувається в слові", opts:["кас..а","тон..а","тен..іс","груп..а"], a:1},
@@ -629,12 +596,13 @@ if(_hwSpec){
 const LETTERS = ["А","Б","В","Г","Д"];
 
 // --- Telegram reporting config ---
+
 // Адреса вашого Apps Script веб-застосунку (закінчується на /exec).
-// Через нього результат одразу і зберігається в таблицю, і надсилається
-// вчителю в Telegram (див. Code.gs) — сама сторінка тесту в бот більше
-// напряму не пише.
+// Вставте сюди URL, який ви отримаєте після деплою Code.gs.
 const LOG_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyDGcDVtwD0L8WW0zDIsXwYwwf6zp4XzmofzdI0wU-AhhfZIXbH2lOHquNSHI8cKRc7/exec";
 
+// Тихо надсилає результат у Google-таблицю (для кнопок-учнів у боті).
+// Якщо це не спрацює — на роботу тесту й на сповіщення вчителю це не вплине.
 function logToSheet(payload){
   try{
     return fetch(LOG_WEBAPP_URL, {
@@ -726,11 +694,10 @@ async function clearStoredName(){
   }catch(e){}
 }
 
-
 // ---- Посилання "розбір відповідей" ----
 // Кодує відповіді учня прямо в URL цієї ж сторінки: ?review=1&name=...&ans=0-0,2-1,5-3,...
 // У рядок ans потрапляють лише питання, на які учень ВІДПОВІВ (номер-вибір),
-// тож посилання лишається коротким, навіть якщо тест великий, а відповіли на кілька.
+// тож посилання лишається коротким, навіть якщо тест зі 49 питань, а відповіли на 7.
 function buildReviewLink(){
   const pairs = [];
   QUESTIONS.forEach((_,i)=>{
@@ -883,8 +850,11 @@ function renderQuiz(){
   QUESTIONS.forEach((_,i)=>{
     const r = answers[i];
     let cls = i===qIdx ? 'current' : (r ? (r.correct?'done-correct':'done-wrong') : '');
+    if(flags[i]) cls += ' flagged';
     segs += `<div class="seg ${cls}" data-i="${i}"></div>`;
   });
+
+  const canGoNext = rec || reviewMode;
 
   quizArea.innerHTML = `
     <div class="progress-row">
@@ -910,7 +880,7 @@ function renderQuiz(){
     </div>
     <div class="nav-row">
       <button class="btn ghost" id="prevBtn" ${qIdx===0?'disabled':''}>← Назад</button>
-      <button class="btn primary" id="nextBtn" ${(rec||reviewMode)?'':'disabled'}>${qIdx===total-1?'До результату':'Далі →'}</button>
+      <button class="btn primary" id="nextBtn" ${canGoNext?'':'disabled'}>${qIdx===total-1?'До результату':'Далі →'}</button>
     </div>
     ${reviewMode ? '' : `
     <div class="reset-row">
@@ -933,6 +903,7 @@ function renderQuiz(){
       }
     });
   } else if(reviewMode){
+    // учень не відповів на це питання — просто показуємо правильну відповідь
     quizArea.querySelectorAll('.opt').forEach((btn,i)=>{
       const tile = btn.querySelector('.tile');
       if(i===q.a){
@@ -954,8 +925,8 @@ function renderQuiz(){
       renderQuiz();
     };
   });
-  document.getElementById('prevBtn').onclick = ()=>{ qIdx--; clearDrawing(); renderQuiz(); };
-  document.getElementById('nextBtn').onclick = ()=>{ qIdx++; clearDrawing(); renderQuiz(); };
+  document.getElementById('prevBtn').onclick = ()=>{ qIdx--; saveProgress_(); renderQuiz(); };
+  document.getElementById('nextBtn').onclick = ()=>{ qIdx++; saveProgress_(); renderQuiz(); };
   if(!reviewMode){
     const flagBtn = document.getElementById('flagBtn');
     if(flagBtn) flagBtn.onclick = ()=>{
@@ -990,7 +961,8 @@ async function init(){
     renderQuiz();
     return;
   }
-  const fromUrl = new URLSearchParams(location.search).get('student');
+  const urlParams = new URLSearchParams(location.search);
+  const fromUrl = urlParams.get('student');
   if(fromUrl){
     studentName = fromUrl;
     started = true;

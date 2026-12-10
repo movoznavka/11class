@@ -120,7 +120,11 @@
     background:var(--bg-soft);
     cursor:pointer;
   }
+  .seg.flagged{background:#F5B800;}
+  .seg.current.flagged{background:#F5B800;box-shadow:0 0 0 2px var(--c1-b);}
   .seg.current{background:var(--c1-b);}
+  .seg.flagged{background:#F5B800;}
+  .seg.current.flagged{background:#F5B800;box-shadow:0 0 0 2px var(--c1-b);}
   .seg.done-correct{background:var(--c3-b);}
   .seg.done-wrong{background:var(--c2-b);}
 
@@ -321,35 +325,14 @@
   }
 
   /* ===================== DRAWING / TEACHER MODE ===================== */
-  /* Canvas is positioned over the whole DOCUMENT (not just the viewport),
-     so ink scrolls together with the page content instead of staying
-     glued to the screen. Its size is recalculated after every content
-     change (see resizeCanvas() below). */
   #drawCanvas{
     position:absolute;
     top:0;
     left:0;
+    width:100%;
     z-index:9998;
-    pointer-events:none; /* drawing is handled via window-level listeners so
-                             taps/clicks on real UI underneath always pass through */
-  }
-
-  #drawDebug{
-    position:fixed;
-    top:8px;
-    left:8px;
-    z-index:10000;
-    background:rgba(19,33,59,0.82);
-    color:#fff;
-    font-family:'Manrope',monospace;
-    font-size:12px;
-    font-weight:700;
-    padding:5px 10px;
-    border-radius:10px;
     pointer-events:none;
-    display:none;
   }
-  #drawDebug.show{display:block;}
 
   #drawToggleBtn{
     position:fixed;
@@ -420,35 +403,6 @@
     opacity:1;
     pointer-events:auto;
   }
-  /* панель згорнута, але малювання лишається увімкненим */
-  #drawToolbar.mini{
-    transform:translateX(-50%) translateY(130%) scale(0.94);
-    opacity:0;
-    pointer-events:none;
-  }
-  #drawToolbarMini{
-    position:fixed;
-    left:50%;
-    bottom:20px;
-    transform:translateX(-50%) translateY(130%) scale(0.9);
-    opacity:0;
-    width:40px;height:26px;
-    border-radius:14px;
-    border:1px solid rgba(255,255,255,0.5);
-    background:linear-gradient(155deg,var(--c1-a),var(--c1-b));
-    box-shadow:0 10px 20px -10px var(--c1-sh);
-    display:flex;align-items:center;justify-content:center;
-    cursor:pointer;
-    z-index:9999;
-    transition:transform .25s cubic-bezier(.34,1.56,.64,1), opacity .2s ease;
-    pointer-events:none;
-  }
-  #drawToolbarMini svg{width:18px;height:18px;}
-  #drawToolbarMini.show{
-    transform:translateX(-50%) translateY(0) scale(1);
-    opacity:1;
-    pointer-events:auto;
-  }
   .swatch{
     position:relative;
     width:25px;height:25px;
@@ -490,9 +444,8 @@
     border-radius:50%;
     background:currentColor;
   }
-  #xthinBtn .dot{ width:3.5px; height:3.5px; }
-  #thinBtn .dot{ width:7px; height:7px; }
-  #thickBtn .dot{ width:12.5px; height:12.5px; }
+  #thinBtn .dot{ width:6px; height:6px; }
+  #thickBtn .dot{ width:12px; height:12px; }
   .tool-btn.selected{
     background:var(--c1-b);
     color:#fff;
@@ -545,10 +498,6 @@ const ALL_QUESTIONS = [
   {q:"Вигук виділено в рядку", opts:["<b>Бувай здоров</b>, Орлюче! Кланяйся від нас своєму дому.","Як тебе не любити, <b>Києве мій</b>!","Ви <b>чуєте</b>, скільки вогню в нашій мові!","<b>Онде</b> балочка весела, в ній хороші, красні села.","Хай шумить єдиним світлим шумом синій Дніпро і срібноводна Вісла."], a:0},
   {q:"Правильно записано обидва вигуки в усіх рядках, ОКРІМ", opts:["на все добре, до побачення","присягай-бо, будь ласка","надобраніч, їй-богу","добридень, нумо","їй-право, цур йому!"], a:2}
 ];
-
-
-
-
 
 // ============================================================
 // ДЗ: підтримує і "одне число" (?hw=35 — почати з №35 і до кінця,
@@ -702,7 +651,7 @@ async function clearStoredName(){
 // ---- Посилання "розбір відповідей" ----
 // Кодує відповіді учня прямо в URL цієї ж сторінки: ?review=1&name=...&ans=0-0,2-1,5-3,...
 // У рядок ans потрапляють лише питання, на які учень ВІДПОВІВ (номер-вибір),
-// тож посилання лишається коротким, навіть якщо тест зі 3 питань, а відповіли на 7.
+// тож посилання лишається коротким, навіть якщо тест зі 49 питань, а відповіли на 7.
 function buildReviewLink(){
   const pairs = [];
   QUESTIONS.forEach((_,i)=>{
@@ -855,6 +804,7 @@ function renderQuiz(){
   QUESTIONS.forEach((_,i)=>{
     const r = answers[i];
     let cls = i===qIdx ? 'current' : (r ? (r.correct?'done-correct':'done-wrong') : '');
+    if(flags[i]) cls += ' flagged';
     segs += `<div class="seg ${cls}" data-i="${i}"></div>`;
   });
 

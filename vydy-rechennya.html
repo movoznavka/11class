@@ -120,7 +120,11 @@
     background:var(--bg-soft);
     cursor:pointer;
   }
+  .seg.flagged{background:#F5B800;}
+  .seg.current.flagged{background:#F5B800;box-shadow:0 0 0 2px var(--c1-b);}
   .seg.current{background:var(--c1-b);}
+  .seg.flagged{background:#F5B800;}
+  .seg.current.flagged{background:#F5B800;box-shadow:0 0 0 2px var(--c1-b);}
   .seg.done-correct{background:var(--c3-b);}
   .seg.done-wrong{background:var(--c2-b);}
 
@@ -488,6 +492,37 @@
     .match-row{grid-template-columns:1fr auto;}
     .letters{grid-column:1 / -1;margin-top:2px;}
   }
+
+/* ===== Відповідність у формі НМТ (NMM) ===== */
+.nmm-wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin:10px 0 6px;font-family:'Inter','Manrope',sans-serif;}
+@media(max-width:760px){.nmm-wrap{grid-template-columns:minmax(0,1fr);}}
+.nmm-L,.nmm-R{min-width:0;box-sizing:border-box;}
+.nmm-L{background:linear-gradient(180deg,#e8f1fb,#dbe9f6);border-radius:12px;padding:14px 14px 6px;}
+.nmm-R{background:#eef3ee;border-radius:12px;padding:14px;min-height:120px;}
+.nmm-hd{font-size:12px;font-weight:800;color:#6a7a90;text-transform:uppercase;letter-spacing:.05em;margin:0 0 10px;}
+.nmm-rw{margin-bottom:12px;}
+.nmm-row{display:flex;align-items:center;gap:10px;}
+.nmm-item{flex:1.15;min-width:0;background:#cfe3f4;border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.45;color:#2d3d52;box-shadow:0 1px 3px rgba(0,0,0,.08);font-weight:600;}
+.nmm-item b{font-weight:800;margin-right:2px;}
+.nmm-arr{color:#6b7a8c;font-size:18px;flex:0 0 auto;}
+.nmm-slot{flex:1;min-width:0;min-height:72px;border:2px dashed #b7c6d6;border-radius:8px;background:rgba(255,255,255,.6);display:flex;align-items:stretch;}
+.nmm-slot.over{border-color:#c8102e;background:#fff;}
+.nmm-slot.f{border-style:solid;border-color:transparent;background:transparent;}
+.nmm-card{position:relative;background:#a9e29b;border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.45;color:#25361f;box-shadow:0 1px 3px rgba(0,0,0,.12);cursor:grab;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px;font-weight:600;}
+.nmm-slot .nmm-card{margin:0;flex:1;min-width:0;}
+.nmm-card .nmm-t{min-width:0;}
+.nmm-card.nmm-opt{cursor:pointer;}
+.nmm-card.sel{outline:3px solid #c8102e;}
+.nmm-card.ok{background:#a9e29b;cursor:default;}
+.nmm-card.no{background:#f3b8b8;color:#5a1d1d;cursor:default;}
+.nmm-card.ref{cursor:default;opacity:.9;}
+.nmm-x{flex:0 0 26px;height:26px;align-self:flex-end;background:#fff;border-radius:4px;text-align:center;line-height:24px;font-weight:700;color:#444;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.2);}
+.nmm-mark{flex:0 0 auto;font-weight:800;align-self:flex-start;}
+.nmm-mark.ok{color:#1d7a1d;}.nmm-mark.no{color:#b3261e;}
+.nmm-fix{margin:6px 0 0 0;padding:8px 12px;border-radius:8px;background:#e6f6e1;color:#25361f;font-size:13.5px;line-height:1.4;}
+.nmm-hint{font-size:13px;color:#6a7a90;margin:6px 0 4px;}
+@media(max-width:560px){.nmm-row{flex-direction:column;align-items:stretch;gap:6px;}.nmm-arr{display:none;}.nmm-slot{min-height:56px;}.nmm-L{padding:12px 10px 4px;}.nmm-R{padding:12px 10px;}}
+
 </style>
 <script src="page-theme.js"></script>
 </head>
@@ -510,6 +545,70 @@
   <footer>@movoznavka</footer>
 </div>
 
+<script>
+/* ===== Відповідність у формі НМТ (NMM) ===== */
+window.NMM = (function(){
+  var NM = {sel:null, qid:null};
+  NM.render = function(c){
+    var L = c.letters || 'АБВГДЕЖ';
+    if(c.qid !== undefined && c.qid !== NM.qid){ NM.qid = c.qid; NM.sel = null; }
+    var view = c.mode === 'view';
+    var picks = c.picks.map(function(p){ return (p === null || p === undefined || p < 0) ? null : p; });
+    var rows = c.left.map(function(t,k){
+      var p = picks[k], inner = '', cls = 'nmm-slot';
+      if(p !== null){
+        var st = '';
+        if(view && c.key) st = (p === c.key[k]) ? ' ok' : ' no';
+        inner = '<div class="nmm-card'+st+'"'+(view?'':' draggable="true" data-l="'+p+'"')+'><span class="nmm-t"><b>'+L[p]+'.</b> '+c.opts[p]+'</span>'
+          + (view ? (st === ' ok' ? '<span class="nmm-mark ok">✓</span>' : '<span class="nmm-mark no">✕</span>')
+                  : '<span class="nmm-x" data-k="'+k+'" title="Прибрати відповідь">×</span>') + '</div>';
+        cls += ' f';
+      }
+      var fix = '';
+      if(view && c.key && p !== c.key[k]) fix = '<div class="nmm-fix">Правильно: <b>'+L[c.key[k]]+'.</b> '+c.opts[c.key[k]]+'</div>';
+      return '<div class="nmm-rw"><div class="nmm-row"><div class="nmm-item"><b>'+(k+1)+'.</b> '+t+'</div><span class="nmm-arr">→</span><div class="'+cls+'" data-k="'+k+'">'+inner+'</div></div>'+fix+'</div>';
+    }).join('');
+    var used = {}; picks.forEach(function(p){ if(p !== null) used[p] = 1; });
+    var right = c.opts.map(function(o,l){
+      if(view) return '<div class="nmm-card ref"><span class="nmm-t"><b>'+L[l]+'.</b> '+o+'</span></div>';
+      if(used[l]) return '';
+      return '<div class="nmm-card nmm-opt'+(NM.sel === l ? ' sel' : '')+'" draggable="true" data-l="'+l+'"><span class="nmm-t"><b>'+L[l]+'.</b> '+o+'</span></div>';
+    }).join('');
+    return '<div class="nmm-wrap"><div class="nmm-L"><div class="nmm-hd">'+(c.leftHead || '')+'</div>'+rows+'</div>'
+      + '<div class="nmm-R"><div class="nmm-hd">'+(c.optsHead || '')+'</div>'+right+'</div></div>'
+      + (view ? '' : '<div class="nmm-hint">Перетягніть відповідь з правої колонки в клітинку або торкніться відповіді, а потім клітинки. «×» повертає відповідь назад.</div>');
+  };
+  NM.bind = function(root, cb){
+    var drag = function(e, l){ try{ e.dataTransfer.setData('text/plain', String(l)); e.dataTransfer.effectAllowed = 'move'; }catch(_){} NM.sel = null; };
+    root.querySelectorAll('.nmm-opt').forEach(function(el){
+      var l = +el.dataset.l;
+      el.onclick = function(){ NM.sel = (NM.sel === l) ? null : l; cb.redraw(); };
+      el.ondragstart = function(e){ drag(e, l); };
+    });
+    root.querySelectorAll('.nmm-slot').forEach(function(sl){
+      var k = +sl.dataset.k;
+      sl.onclick = function(e){
+        if(e.target.classList.contains('nmm-x')) return;
+        if(NM.sel !== null){ var s = NM.sel; NM.sel = null; cb.place(k, s); }
+      };
+      sl.ondragover = function(e){ e.preventDefault(); sl.classList.add('over'); };
+      sl.ondragleave = function(){ sl.classList.remove('over'); };
+      sl.ondrop = function(e){
+        e.preventDefault(); sl.classList.remove('over');
+        var v = parseInt(e.dataTransfer.getData('text/plain'), 10);
+        if(!isNaN(v)){ NM.sel = null; cb.place(k, v); }
+      };
+      var card = sl.querySelector('.nmm-card[draggable]');
+      if(card){ var l2 = +card.dataset.l; card.ondragstart = function(e){ drag(e, l2); }; }
+    });
+    root.querySelectorAll('.nmm-x').forEach(function(x){
+      x.onclick = function(e){ e.stopPropagation(); NM.sel = null; cb.clear(+x.dataset.k); };
+    });
+  };
+  return NM;
+})();
+
+</script>
 <script>
 // Усі питання об'єднано в один суцільний список (розділи більше не розділені вкладками)
 // Слово в подвійних квадратних дужках, напр. [[а]] всередині опції, підкреслюється автоматично.
@@ -876,6 +975,7 @@ function renderQuiz(){
     if(i!==qIdx && g!==null){
       cls = g===qMax_(qq) ? 'done-correct' : (g===0 ? 'done-wrong' : 'done-partial');
     }
+    if(flags[i]) cls += ' flagged';
     segs += `<div class="seg ${cls}" data-i="${i}"></div>`;
   });
 
@@ -885,22 +985,10 @@ function renderQuiz(){
   if(isMatch){
     const picks = (rec && rec.picks) ? rec.picks : [null,null,null,null];
     const allPicked = picks.every(p=>p!==null && p!==undefined);
-    const rows = q.items.map((word,k)=>{
-      let lb = '';
-      q.opts.forEach((_,li)=>{
-        let cls = 'letter-btn';
-        if(locked){
-          if(rec && rec.checked){
-            if(li===q.ans[k]) cls += ' correct';
-            else if(li===picks[k]) cls += ' wrong';
-          } else if(li===q.ans[k]) cls += ' correct';
-        } else if(li===picks[k]) cls += ' picked';
-        lb += `<button class="${cls}" data-k="${k}" data-li="${li}" ${locked?'disabled':''}>${LETTERS[li]}</button>`;
-      });
-      return `<div class="match-row"><div class="match-left"><span class="n">${k+1}.</span>${word}</div><div class="arrow">→</div><div class="letters">${lb}</div></div>`;
-    }).join('');
-    const legend = q.opts.map((o,i)=>`<div class="row"><span class="l">${LETTERS[i]}</span><span>${o}</span></div>`).join('');
-    bodyHtml = `<div class="match-box">${rows}</div><div class="opts-legend">${legend}</div>`;
+    bodyHtml = NMM.render({
+      left: q.items, opts: q.opts.map(function(o){ return renderOpt(o); }), picks: picks, key: q.ans,
+      mode: (locked ? 'view' : 'edit'), letters: LETTERS, leftHead: q.leftHead || '', optsHead: q.optsHead || '', qid: qIdx
+    });
     if(locked){
       if(rec && rec.checked){
         const nc = rec.picks.filter((p,k)=>p===q.ans[k]).length;
@@ -975,14 +1063,11 @@ function renderQuiz(){
       };
     });
   } else if(!locked){
-    quizArea.querySelectorAll('.letter-btn').forEach(btn=>{
-      btn.onclick = ()=>{
-        const k = +btn.dataset.k, li = +btn.dataset.li;
-        if(!answers[qIdx]) answers[qIdx] = {picks:[null,null,null,null], checked:false};
-        answers[qIdx].picks[k] = li;
-        saveProgress_();
-        renderQuiz();
-      };
+    const mpicks = function(){ if(!answers[qIdx]) answers[qIdx] = {picks:[null,null,null,null], checked:false}; return answers[qIdx].picks; };
+    NMM.bind(quizArea, {
+      place: function(k, l){ const p = mpicks(); p.forEach(function(v,i){ if(v === l) p[i] = null; }); p[k] = l; saveProgress_(); renderQuiz(); },
+      clear: function(k){ mpicks()[k] = null; saveProgress_(); renderQuiz(); },
+      redraw: renderQuiz
     });
     const checkBtn = document.getElementById('checkBtn');
     if(checkBtn) checkBtn.onclick = ()=>{
