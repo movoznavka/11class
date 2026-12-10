@@ -1179,6 +1179,9 @@ function loadRepeat(studentCode){
 // або задали по ньому ДЗ.
 // ------------------------------------------------------------
 const AUTO_REQUIRES = {};
+// Великі загальні тести розділів — відкриваються, щойно відкрито ХОЧА Б ОДНУ тему
+// розділу, а завдання в них беруться лише з відкритих тем.
+const ANY_OPEN_GENERALS = {"orfografiya-zagalnyi.html":1, "morfologiya-zagalnyi.html":1, "syntaksys-zagalnyi.html":1};
 BLOCKS.forEach(function(b){
   const all = [];
   b.subgroups.forEach(function(sg){
@@ -1196,6 +1199,9 @@ function testOpen_(key){
   if (_allowed.indexOf(key) !== -1) return true;                       // відкрито вручну
   if (_lastHomeworkMap && _lastHomeworkMap[key]) return true;          // задано ДЗ
   const req = AUTO_REQUIRES[key];
+  if (req && req.length && ANY_OPEN_GENERALS[key]){   // великі загальні тести: досить ОДНІЄЇ відкритої теми розділу
+    return req.some(function(h){ return _allowed.indexOf(h) !== -1; });
+  }
   return !!(req && req.length && req.every(function(h){ return _allowed.indexOf(h) !== -1; }));
 }
 
@@ -1361,6 +1367,9 @@ function applyAccessAndRender_(studentCode, allowed, displayName){
   // а показуємо лише ті, що відкриті (вручну, через ДЗ або автоматично
   // після всіх уроків своєї теми — див. AUTO_REQUIRES).
   _allowed = allowed;
+  // Для загальних тестів: запам'ятовуємо, які теми відкрито учню, щоб завдання
+  // генерувалися лише з відкритих тем (тести читають open_lessons з localStorage).
+  try{ localStorage.setItem('open_lessons', JSON.stringify({student: displayName || '', list: allowed, ts: Date.now()})); }catch(e){}
   document.querySelectorAll('.block-test-pill, .subgroup-test-pill').forEach(function(a){
     const h = a.getAttribute('href');
     if (h && h !== '#' && h.indexOf('student=') === -1) {
