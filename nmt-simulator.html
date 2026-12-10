@@ -115,6 +115,7 @@ body.exam .timer{border:0;background:transparent;padding:0;font-size:20px;color:
 .restbl table{border-collapse:collapse;flex:1;font-size:16px}
 .restbl th,.restbl td{border:1px solid #ddd;padding:13px 14px;text-align:left}
 .restbl td.sc{background:#a8f0a8;text-align:center;font-weight:700}
+.myres{font-size:26px;font-weight:600;color:#222;margin:0 2px 20px}.myres b{color:#c8102e;font-weight:800}
 .resn{color:#777;font-size:13px;margin:12px 2px}
 body.exam .passage{background:none;border:0;border-radius:0;padding:0;margin:8px 0 14px;font-size:inherit}
 body.exam .ref{background:none;border:0;padding:0;margin:0 0 22px;font-size:17px}
@@ -216,6 +217,21 @@ body.exam .ref{background:none;border:0;padding:0;margin:0 0 22px;font-size:17px
 .ans .g{color:var(--ok);font-weight:700}.ans .r{color:var(--bad);font-weight:700}
 .send{font-size:14px;margin:8px 0;color:var(--mute)}.send.ok{color:var(--ok)}.send.bad{color:var(--bad)}
 .hidden{display:none!important}
+/* телефон */
+@media(max-width:700px){
+.xbar{flex-wrap:wrap;gap:10px}.xbt{font-size:16px;min-width:0}
+.xtop{flex-direction:column;align-items:stretch;gap:10px;padding:12px 14px}
+.xtopr{flex-wrap:wrap;justify-content:space-between;flex-shrink:1;gap:10px}
+.xfinpill{padding:11px 16px;font-size:14px;flex:1 1 auto}
+.xfin{text-align:center}.xfinbtn{width:100%}
+.resbox{margin:14px auto;padding:14px}
+.resh{font-size:18px;padding:16px}.myres{font-size:22px}
+.restbl{flex-direction:column;gap:8px;padding:14px 10px}
+.restbl .ex{display:none}.restbl table{font-size:14px;width:100%}.restbl th,.restbl td{padding:9px 8px}
+.mrow2{flex-direction:column;align-items:stretch;gap:6px}.marr{display:none}.slot2{min-height:64px}
+.xo{font-size:15.5px}
+.rvhead h1{font-size:19px}
+}
 </style>
 </head>
 <body>
@@ -511,7 +527,7 @@ function screenResult(){
       '<div class="hint">Режим вчителя: торкніться номера, щоб побачити ключ.</div>';
   }
   document.title='Результат · НМТ';
-  app.innerHTML='<div class="resbox"><div class="resh">'+head+'</div><div class="restbl"><span class="ex">!</span><table><tr><th>Назва навчального предмета</th><th>Надано та збережено відповідей</th><th>Тестовий бал</th></tr>'+
+  app.innerHTML='<div class="resbox"><div class="resh">'+head+'</div><div class="myres">Ваш результат: <b>'+sc.pts+' з '+sc.max+'</b> балів</div><div class="restbl"><span class="ex">!</span><table><tr><th>Назва навчального предмета</th><th>Надано та збережено відповідей</th><th>Тестовий бал</th></tr>'+
     '<tr><td>Українська мова</td><td>'+answered+' з '+D.tasks.length+'</td><td class="sc">'+sc.pts+'</td></tr></table></div>'+
     '<p class="resn">Тестовий бал — сума первинних балів (максимум '+sc.max+').</p>'+rev+'<div id="snd" class="send"></div>'+
     '<div class="actions"><button class="xfinbtn" id="again">Далі →</button></div></div>';
