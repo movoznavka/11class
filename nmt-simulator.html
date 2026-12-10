@@ -134,6 +134,20 @@ body.exam .ref{background:none;border:0;padding:0;margin:0 0 22px;font-size:17px
 .mgc.sel{outline:3px solid #c8102e}
 .slot2 .mgc{margin:0}
 .mx{flex:0 0 26px;height:26px;align-self:flex-end;background:#fff;border-radius:4px;text-align:center;line-height:24px;font-weight:700;color:#444;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+/* розбір */
+.xo.ok{background:#e4f6ea}.xo.bad{background:#fde7e9}
+.xo.ok .rd{border-color:var(--ok)}.xo.bad .rd{border-color:var(--bad)}
+.xo.on.ok .rd:after{background:var(--ok)}.xo.on.bad .rd:after{background:var(--bad)}
+.xo{cursor:default}
+.rvhead{max-width:900px;margin:0 auto;padding:18px 16px 4px}.rvhead h1{font-size:22px;margin:0 0 6px}
+.rvgrid{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.rvgrid button{width:38px;height:34px;border:0;border-radius:6px;color:#fff;font-weight:700;cursor:pointer}
+.rvgrid .ok{background:var(--ok)}.rvgrid .bad{background:var(--bad)}.rvgrid .part{background:var(--warn)}.rvgrid .none{background:#9aa5c4}
+.rvmain{max-width:900px;margin:0 auto;padding:0 16px 40px}
+.rvres{font-weight:700;margin:6px 0 8px}.rvres.ok{color:var(--ok)}.rvres.bad{color:var(--bad)}.rvres.part{color:#b27300}
+.mgc.ok{background:#a9e29b}.mgc.bad{background:#f3b8b8;color:#5a1d1d}.mgc{cursor:default}
+.slot2 .mgc.ok,.slot2 .mgc.bad{cursor:default}
+.mfix{margin:6px 0 0;padding:8px 12px;border-radius:8px;background:#e6f6e1;color:#25361f;font-size:13.5px}
 /* exam */
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .top .ttl{font-weight:800;font-size:17px}
@@ -506,6 +520,13 @@ function screenResult(){
   if(!S.sent) sendReport(sc,false);
   else { const e=document.getElementById('snd'); e.textContent='Результат надіслано вчителю ✓'; e.className='send ok'; }
 }
+function buildReviewLink(){
+  const a=D.tasks.map(function(t,i){
+    const v=S.saved[i]; if(v===undefined) return '_';
+    return Array.isArray(v)?v.map(function(x){return x==null?'x':x;}).join('.'):String(v);
+  }).join(',');
+  return location.origin+location.pathname+'?review=1&v='+VID+'&name='+encodeURIComponent(student)+'&ans='+a;
+}
 function logToSheet(payload){
   try{
     return fetch(LOG_WEBAPP_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)})
@@ -521,7 +542,7 @@ async function sendReport(sc,annul){
   let note='🎓 Симулятор НМТ · час '+fmt(spent)+(S.byTime?' (вичерпано)':'')+' · попереджень: '+S.warns;
   if(annul) note='🚫 ТЕСТ АНУЛЬОВАНО: вичерпано ліміт порушень (вихід зі сторінки). Результат 0.';
   const ok=await logToSheet({type:'quiz_result',student:student,testName:'НМТ · Українська мова · '+D.title,
-    correct:annul?0:sc.pts,answered:sc.max,total:sc.max,wrongList:annul?[]:wrong,flaggedList:[],reviewLink:'',note:note,finished:true});
+    correct:annul?0:sc.pts,answered:sc.max,total:sc.max,wrongList:annul?[]:wrong,flaggedList:[],reviewLink:annul?'':buildReviewLink(),note:note,finished:true});
   sending=false;
   if(ok){ S.sent=true; save(); }
   const e2=document.getElementById('snd');
@@ -541,7 +562,7 @@ function sendPartial(){
   const wrong=[]; sc.rows.forEach(function(r){ if(r.v!==undefined&&r.p<r.m) wrong.push(r.n+(D.tasks[r.n-1].type==='match'?' ('+r.p+'/'+r.m+')':'')); });
   lastPartial=sig;
   const body=JSON.stringify({type:'quiz_result',student:student,testName:'НМТ · Українська мова · '+D.title+' (НЕ завершено)',
-    correct:sc.pts,answered:mx,total:sc.max,wrongList:wrong,flaggedList:[],reviewLink:'',
+    correct:sc.pts,answered:mx,total:sc.max,wrongList:wrong,flaggedList:[],reviewLink:buildReviewLink(),
     note:'⏸ Учень вийшов, не завершивши тест: виконано '+done+' із '+D.tasks.length+' завдань, залишилось часу '+fmt(remain())+', попереджень: '+S.warns,finished:false});
   try{ fetch(LOG_WEBAPP_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:body}); }catch(e){}
 }
@@ -583,8 +604,55 @@ function screenAnnul(again){
   else { const e=document.getElementById('snd'); e.textContent='Результат надіслано вчителю ✓'; e.className='send ok'; }
 }
 
+// -------- розбір (за посиланням з бота) --------
+const REVIEW = URLP.get('review')==='1';
+function reviewTaskHtml(i){
+  const t=D.tasks[i], v=S.saved[i];
+  let pre='';
+  if(t.n===21) pre+='<div class="ref"><b>Завдання 21–25 стосуються речень, що первісно становили зв’язний текст.</b>'+D.text21.map(function(r){return '<div><span class="sym">'+r[0]+'</span>'+r[1]+'</div>';}).join('')+'</div>';
+  let b='<div class="xq">'+t.q.replace(/\((\d)\)/g,'<b>($1)</b>')+'</div>', p=0, m=1;
+  if(t.type==='single'){
+    p=(v===t.a)?1:0;
+    b+='<div class="xopts">'+t.opts.map(function(o,k){
+      const cls=(k===t.a?' ok':'')+((v===k&&v!==t.a)?' bad':'')+(v===k?' on':'');
+      return '<div class="xo'+cls+'"><span class="rd"></span><span class="xl">'+LET[k]+'</span><span>'+o+'</span></div>';
+    }).join('')+'</div>';
+  } else {
+    m=t.a.length; const val=Array.isArray(v)?v:[null,null,null,null];
+    t.a.forEach(function(x,k){ if(val[k]===x) p++; });
+    b+='<div class="mwrap"><div class="mL"><div class="mhd">'+t.lh+'</div>'+t.left.map(function(l,r){
+      const k=val[r], good=(k===t.a[r]);
+      const slot=(k!=null)?'<div class="mgc '+(good?'ok':'bad')+'"><span class="mgt"><b>'+LET[k]+'.</b> '+t.opts[k]+'</span><span>'+(good?'✓':'✕')+'</span></div>':'';
+      const fix=good?'':'<div class="mfix">Правильно: <b>'+LET[t.a[r]]+'.</b> '+t.opts[t.a[r]]+'</div>';
+      return '<div><div class="mrow2"><div class="mbc"><b>'+(r+1)+'.</b> '+l+'</div><span class="marr">→</span><div class="slot2'+(k!=null?' f':'')+'">'+slot+'</div></div>'+fix+'</div>';
+    }).join('')+'</div><div class="mR"><div class="mhd">'+t.rh+'</div>'+t.opts.map(function(o,k){
+      return '<div class="mgc" style="opacity:.9"><span class="mgt"><b>'+LET[k]+'.</b> '+o+'</span></div>';
+    }).join('')+'</div></div>';
+  }
+  const cls=(v===undefined)?'bad':(p===m?'ok':(p>0?'part':'bad'));
+  const txt=(v===undefined)?'Відповіді немає · 0 з '+m:(p===m?'Правильно · '+p+' з '+m:(t.type==='single'?'Неправильно · відповідь учня: '+LET[v]+', правильно: '+LET[t.a]:(p>0?'Частково · '+p+' з '+m:'Неправильно · 0 з '+m)));
+  b+='<div class="rvres '+cls+'">'+txt+'</div>';
+  return pre+'<div class="xt" id="t'+i+'"><h2>Завдання '+t.n+'</h2>'+b+'</div>';
+}
+function screenReview(){
+  student=URLP.get('name')||'Учень';
+  const parts=(URLP.get('ans')||'').split(',');
+  S={saved:{},finished:true};
+  D.tasks.forEach(function(t,i){
+    const q=parts[i]; if(q===undefined||q===''||q==='_') return;
+    S.saved[i]=(t.type==='single')?+q:q.split('.').map(function(x){return x==='x'?null:+x;});
+  });
+  const sc=scoreOf();
+  document.body.classList.add('exam'); document.title='Розбір · НМТ · '+student;
+  app.innerHTML='<div class="rvhead"><h1>Розбір відповідей · '+esc(D.title)+'</h1><div>Учень: <b>'+esc(student)+'</b> · Результат: <b>'+sc.pts+' з '+sc.max+'</b></div><div class="rvgrid">'+
+    sc.rows.map(function(r,i){ const cls=r.v===undefined?'none':(r.p===r.m?'ok':(r.p>0?'part':'bad')); return '<button class="'+cls+'" data-i="'+i+'">'+r.n+'</button>'; }).join('')+'</div></div>'+
+    '<div class="rvmain">'+D.tasks.map(function(t,i){ return reviewTaskHtml(i)+(i<D.tasks.length-1?'<div class="xsep"></div>':''); }).join('')+'</div>';
+  document.querySelectorAll('.rvgrid button').forEach(function(b){ b.onclick=function(){ const e=document.getElementById('t'+b.dataset.i); if(e) e.scrollIntoView({behavior:'smooth',block:'start'}); }; });
+}
+
 // -------- старт --------
 (function init(){
+  if(REVIEW && VID){ loadVariant(VID,screenReview); return; }
   if(AUTO){ screenName(); return; }
   loadVariant(VID,screenName);
 })();
