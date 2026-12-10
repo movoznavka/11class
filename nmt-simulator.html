@@ -237,7 +237,7 @@ function screenName(){
   document.body.classList.add('plain');
   app.innerHTML = '<div class="nm-page"><h1>ПРОБНИЙ НАЦІОНАЛЬНИЙ МУЛЬТИПРЕДМЕТНИЙ ТЕСТ — 2026</h1>' +
     '<p>Будь ласка, впишіть своє ПІБ для початку тестування.</p>' +
-    '<input class="nm-inp" id="nm" maxlength="60" autocomplete="off" value="'+esc(lget('student_name')||'')+'">' +
+    '<input class="nm-inp" id="nm" maxlength="60" autocomplete="off" value="'+esc(URLP.get('student')||lget('student_name')||'')+'">' +
     '<button class="nm-btn" id="go">Підтвердити</button></div>';
   const nm=document.getElementById('nm'), go=document.getElementById('go');
   const upd=function(){ go.disabled=!nm.value.trim(); };
