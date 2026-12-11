@@ -232,6 +232,26 @@
     .block[data-blk="nmt"] .tile{ grid-row:1 / span 4; }
   }
 
+  /* Тексти: довга широка плашка, кольори — як у звичайних тем */
+  .block[data-blk="txt"] .grid{ grid-template-columns:1fr; justify-items:center; }
+  .block[data-blk="txt"] .card-wrap{ width:100%; max-width:640px; }
+  .block[data-blk="txt"] .card{
+    display:grid; grid-template-columns:auto 1fr auto; grid-template-rows:auto auto;
+    column-gap:16px; row-gap:8px; align-items:center; padding:14px 22px;
+  }
+  .block[data-blk="txt"] .card-top{ display:contents; }
+  .block[data-blk="txt"] .tile{ grid-column:1; grid-row:1 / span 2; }
+  .block[data-blk="txt"] .card-title{ grid-column:2; grid-row:1; align-self:end; }
+  .block[data-blk="txt"] .card-sub{ grid-column:2; grid-row:2; align-self:start; }
+  .block[data-blk="txt"] .status{ grid-column:3; grid-row:1; justify-self:end; align-self:end; }
+  .block[data-blk="txt"] .open-badge{ grid-column:3; grid-row:2; justify-self:end; align-self:start; margin-top:0; white-space:nowrap; }
+  @media (max-width:520px){
+    .block[data-blk="txt"] .card{ grid-template-columns:auto 1fr; }
+    .block[data-blk="txt"] .status{ grid-column:2; grid-row:3; justify-self:start; }
+    .block[data-blk="txt"] .open-badge{ grid-column:2; grid-row:4; justify-self:start; }
+    .block[data-blk="txt"] .tile{ grid-row:1 / span 4; }
+  }
+
   .card-wrap{
     display:flex;
     flex-direction:column;
