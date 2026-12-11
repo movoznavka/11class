@@ -364,7 +364,7 @@ function screenIntro(){
   window.scrollTo(0,0);
   app.innerHTML='<div class="intro"><h2>Вступні випробування</h2><div class="introrow"><b>НМТ, '+dt+' року, час початку: '+tm+'</b><button class="introbtn" id="go2">Перейти до тесту</button></div></div>';
   document.getElementById('go2').onclick=function(){
-    S={start:Date.now(),saved:{},warns:0,finished:false,annulled:false,sent:false};
+    S={start:Date.now(),saved:{},warns:0,finished:false,annulled:false,sent:false,sid:newSid()};
     save(); markDone(VID); startExam();
   };
 }
@@ -553,6 +553,8 @@ function logToSheet(payload){
       .then(function(r){return r.ok;}).catch(function(){return false;});
   }catch(e){ return Promise.resolve(false); }
 }
+function newSid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
+function getSid(){ if(S&&!S.sid){ S.sid=newSid(); try{save();}catch(e){} } return S?S.sid:''; }
 async function sendReport(sc,annul){
   if(sending) return; sending=true;
   const el=document.getElementById('snd'); if(el){ el.textContent='Надсилаємо результат…'; el.className='send'; }
@@ -562,7 +564,7 @@ async function sendReport(sc,annul){
   let note='🎓 Симулятор НМТ · шкала 100–200: '+(scale100(sc.pts)==null?'—':scale100(sc.pts))+' · час '+fmt(spent)+(S.byTime?' (вичерпано)':'')+' · попереджень: '+S.warns;
   if(annul) note='🚫 ТЕСТ АНУЛЬОВАНО: вичерпано ліміт порушень (вихід зі сторінки). Результат 0.';
   const ok=await logToSheet({type:'quiz_result',student:student,testName:'НМТ · Українська мова · '+D.title,
-    correct:annul?0:sc.pts,answered:sc.max,total:sc.max,wrongList:annul?[]:wrong,flaggedList:[],reviewLink:annul?'':buildReviewLink(),note:note,finished:true});
+    correct:annul?0:sc.pts,answered:sc.max,total:sc.max,wrongList:annul?[]:wrong,flaggedList:[],reviewLink:annul?'':buildReviewLink(),note:note,finished:true,annulled:!!annul,sid:getSid()});
   sending=false;
   if(ok){ S.sent=true; save(); }
   const e2=document.getElementById('snd');
@@ -576,14 +578,14 @@ async function sendReport(sc,annul){
 let lastPartial='';
 function sendPartial(){
   if(!S||!S.start||S.finished||S.annulled||TEACHER) return;
-  const sig=JSON.stringify(S.saved); if(sig===lastPartial) return;
+  const sig=JSON.stringify([S.saved,S.warns]); if(sig===lastPartial) return;
   const sc=scoreOf(); let done=0,mx=0;
   sc.rows.forEach(function(r){ if(r.v!==undefined){ done++; mx+=r.m; } });
   const wrong=[]; sc.rows.forEach(function(r){ if(r.v!==undefined&&r.p<r.m) wrong.push(r.n+(D.tasks[r.n-1].type==='match'?' ('+r.p+'/'+r.m+')':'')); });
   lastPartial=sig;
   const body=JSON.stringify({type:'quiz_result',student:student,testName:'НМТ · Українська мова · '+D.title+' (НЕ завершено)',
     correct:sc.pts,answered:mx,total:sc.max,wrongList:wrong,flaggedList:[],reviewLink:buildReviewLink(),
-    note:'⏸ Учень вийшов, не завершивши тест: виконано '+done+' із '+D.tasks.length+' завдань, залишилось часу '+fmt(remain())+', попереджень: '+S.warns,finished:false});
+    note:'⏸ Учень вийшов, не завершивши тест: виконано '+done+' із '+D.tasks.length+' завдань, залишилось часу '+fmt(remain())+', попереджень: '+S.warns,finished:false,sid:getSid()});
   try{ fetch(LOG_WEBAPP_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:body}); }catch(e){}
 }
 window.addEventListener('pagehide',sendPartial);
