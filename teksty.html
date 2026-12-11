@@ -484,6 +484,15 @@
 
   /* ---- групи за варіантами ---- */
   .vchips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+  .vpick{position:relative;margin:0 0 12px}
+  .vcur{--gc:var(--c1-b);width:100%;display:flex;align-items:center;gap:9px;border:2px solid var(--gc);background:#fff;color:var(--gc);border-radius:14px;padding:10px 14px;font:800 14px 'Manrope',sans-serif;cursor:pointer;text-align:left}
+  .vcur .ve{font-size:18px;line-height:1}
+  .vcur .vt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .vcur .vc{opacity:.85}
+  .vcur .vcaret{font-size:13px;transition:transform .15s}
+  .vcur.open .vcaret{transform:rotate(180deg)}
+  .vpanel{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;margin:0;padding:12px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -14px rgba(0,0,0,.35);max-height:min(60vh,420px);overflow:auto}
+  .vpanel[hidden]{display:none}
   .vchip{--gc:var(--c1-b);display:inline-flex;align-items:center;gap:7px;border:2px solid var(--gc);background:#fff;color:var(--gc);border-radius:999px;padding:7px 13px;font:700 13px 'Manrope',sans-serif;cursor:pointer;transition:transform .12s,box-shadow .12s}
   .vchip:hover{transform:translateY(-1px);box-shadow:0 6px 14px -8px var(--gc)}
   .vchip .ve{font-size:16px;line-height:1}
@@ -1135,7 +1144,7 @@ function renderQuiz(){
       </div>
     </div>
     ${reviewMode && isFlagged ? `<p class="sub" style="color:#B8860B;font-weight:700;margin:0 0 6px;">❓ Учень позначив це питання як незрозуміле</p>` : ''}
-    <div class="vchips">${groupStats().map(s=>`<button type="button" class="vchip g${s.g}${q.txt===s.g?' on':''}${s.d===s.n?' full':''}" data-first="${s.first}"><span class="ve">${TEXTS[s.g].emoji}</span><span class="vt">${TEXTS[s.g].short}</span><span class="vc">${s.d===s.n?'✓ ':''}${s.d}/${s.n}</span></button>`).join('')}</div>
+    <div class="vpick"><button type="button" class="vcur g${q.txt}" id="vcurBtn"><span class="ve">${TEXTS[q.txt].emoji}</span><span class="vt">${TEXTS[q.txt].short}</span><span class="vc">${groupStats().filter(s=>s.g===q.txt).map(s=>s.d+'/'+s.n)[0]||''}</span><span class="vcaret">▾</span></button><div class="vchips vpanel" id="vpanel" hidden>${groupStats().map(s=>`<button type="button" class="vchip g${s.g}${q.txt===s.g?' on':''}${s.d===s.n?' full':''}" data-first="${s.first}"><span class="ve">${TEXTS[s.g].emoji}</span><span class="vt">${TEXTS[s.g].short}</span><span class="vc">${s.d===s.n?'✓ ':''}${s.d}/${s.n}</span></button>`).join('')}</div></div>
     <div class="segbar">${segs}</div>
     ${textBox(q.txt)}
     <p class="qtext">${X(q.q)}</p>
@@ -1152,7 +1161,7 @@ function renderQuiz(){
     </div>
     <div class="nav-row">
       <button class="btn ghost" id="prevBtn" ${qIdx===0?'disabled':''}>← Назад</button>
-      <button class="btn primary" id="nextBtn" ${canGoNext?'':'disabled'}>${qIdx===total-1?'До результату':'Далі →'}</button>
+      <button class="btn primary" id="nextBtn" ${canGoNext?'':'disabled'}>${qIdx===total-1?'До результату':(QUESTIONS[qIdx+1].txt!==q.txt?'До наступного тексту →':'Далі →')}</button>
     </div>
     ${reviewMode ? '' : `
     <div class="reset-row">
@@ -1223,6 +1232,13 @@ function renderQuiz(){
       renderNameScreen(studentName);
     };
   }
+  (function(){
+    const vb=document.getElementById('vcurBtn'), vp=document.getElementById('vpanel');
+    if(!vb||!vp) return;
+    vb.onclick=function(e){ e.stopPropagation(); vp.hidden=!vp.hidden; vb.classList.toggle('open',!vp.hidden); if(!vp.hidden){ const on=vp.querySelector('.vchip.on'); if(on) on.scrollIntoView({block:'nearest'}); } };
+    vp.onclick=function(e){ e.stopPropagation(); };
+    if(!window.__vpClose){ window.__vpClose=1; document.addEventListener('click',function(){ const p=document.getElementById('vpanel'),b=document.getElementById('vcurBtn'); if(p&&!p.hidden){ p.hidden=true; if(b) b.classList.remove('open'); } }); }
+  })();
   quizArea.querySelectorAll('.vchip').forEach(b=>{
     b.onclick = ()=>{ qIdx = +b.dataset.first; saveProgress_(); renderQuiz(); };
   });
