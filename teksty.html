@@ -481,6 +481,24 @@
   .qtext b{font-weight:800}
   .opt i,.qtext i{font-style:italic;font-weight:500}
   @media(max-width:600px){.txtbox{padding:12px 12px;font-size:16px}.tshape{flex-basis:22px}}
+
+  /* ---- групи за варіантами ---- */
+  .vchips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+  .vchip{--gc:var(--c1-b);display:inline-flex;align-items:center;gap:7px;border:2px solid var(--gc);background:#fff;color:var(--gc);border-radius:999px;padding:7px 13px;font:700 13px 'Manrope',sans-serif;cursor:pointer;transition:transform .12s,box-shadow .12s}
+  .vchip:hover{transform:translateY(-1px);box-shadow:0 6px 14px -8px var(--gc)}
+  .vchip .ve{font-size:16px;line-height:1}
+  .vchip .vc{font-weight:800;opacity:.85}
+  .vchip.on{background:var(--gc);color:#fff;box-shadow:0 8px 18px -8px var(--gc)}
+  .vchip.full:not(.on){background:color-mix(in srgb,var(--gc) 12%,#fff)}
+  .g0{--gc:#3355EE}.g1{--gc:#17A863}.g2{--gc:#F08A24}.g3{--gc:#9A4DFF}
+  .seg.gstart{margin-left:10px}
+  .txtbox{border-left-color:var(--gc,var(--c1-b))}
+  .gres{display:grid;gap:8px;margin:14px auto 6px;max-width:420px;text-align:left}
+  .grow{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+  .grow .ve{font-size:18px}.grow .gt{flex:0 0 96px}
+  .grow .gbar{flex:1;height:10px;background:rgba(19,33,59,.08);border-radius:99px;overflow:hidden}
+  .grow .gbar i{display:block;height:100%;background:var(--gc);border-radius:99px}
+  .grow b{color:var(--gc)}
 </style>
 <script src="page-theme.js"></script>
 </head>
@@ -508,6 +526,7 @@
 // Слово в подвійних квадратних дужках, напр. [[а]] всередині опції, підкреслюється автоматично.
 const TEXTS = [
  {
+  "emoji": "🌊", "short": "Варіант 1",
   "h": "Варіант 1",
   "rows": [
    [
@@ -533,6 +552,7 @@ const TEXTS = [
   ]
  },
  {
+  "emoji": "🚗", "short": "Варіант 2",
   "h": "Варіант 2",
   "rows": [
    [
@@ -558,6 +578,7 @@ const TEXTS = [
   ]
  },
  {
+  "emoji": "🏖️", "short": "Варіант 3",
   "h": "Варіант 3",
   "rows": [
    [
@@ -583,6 +604,7 @@ const TEXTS = [
   ]
  },
  {
+  "emoji": "🌐", "short": "Інтернет",
   "h": "Текст 1 «Можливості інтернету»",
   "rows": [
    [
@@ -749,9 +771,16 @@ function renderOpt(o){
 }
 const SHAPES={o:'<circle cx="10" cy="10" r="7.6"/>',t:'<polygon points="10,2.6 18,17 2,17"/>',d:'<polygon points="10,1.8 18.2,10 10,18.2 1.8,10"/>',s:'<rect x="3" y="3" width="14" height="14"/>',z:'<polygon points="5.2,4 14.8,4 19,16 1,16"/>',v:'<polygon points="1,4 19,4 14.8,16 5.2,16"/>'};
 function X(h){ return String(h).replace(/\{([otdszv])\}/g,function(_,c){ return '<svg class="shp" viewBox="0 0 20 20" aria-hidden="true">'+SHAPES[c]+'</svg>'; }); }
+function groupStats(){
+  return TEXTS.map(function(_,g){
+    let n=0,d=0,c=0,first=-1;
+    QUESTIONS.forEach(function(q,i){ if(q.txt===g){ n++; if(first<0) first=i; const r=answers[i]; if(r){ d++; if(r.correct) c++; } } });
+    return {g:g,n:n,d:d,c:c,first:first};
+  }).filter(function(x){ return x.n; });
+}
 function textBox(ix){
   const t=TEXTS[ix]; if(!t) return '';
-  return X('<div class="txtbox"><div class="txth">'+t.h+'</div>'+t.rows.map(function(r){ return '<div class="trow"><span class="tshape">'+r[0]+'</span><span class="ttext">'+r[1]+'</span></div>'; }).join('')+'</div>');
+  return X('<div class="txtbox g'+ix+'"><div class="txth">'+t.h+'</div>'+t.rows.map(function(r){ return '<div class="trow"><span class="tshape">'+r[0]+'</span><span class="ttext">'+r[1]+'</span></div>'; }).join('')+'</div>');
 }
 
 
@@ -916,6 +945,7 @@ function renderQuiz(){
       <div class="done-screen">
         <div class="ring"><div class="big">${correct}/${answered}</div></div>
         <p class="sub" style="margin:0 auto 4px;">${studentName} · Тексти · відповідано ${answered} з ${total}</p>
+        <div class="gres">${groupStats().map(s=>`<div class="grow g${s.g}"><span class="ve">${TEXTS[s.g].emoji}</span><span class="gt">${TEXTS[s.g].short}</span><span class="gbar"><i style="width:${Math.round(100*s.c/s.n)}%"></i></span><b>${s.c}/${s.n}</b></div>`).join('')}</div>
         ${reviewMode ? '' : `<div class="send-status" id="sendStatus">Надсилаємо результат...</div>
         <button class="btn primary" id="restartBtn" style="margin-top:14px;">Пройти ще раз</button>`}
       </div>`;
@@ -944,6 +974,7 @@ function renderQuiz(){
     const r = answers[i];
     let cls = i===qIdx ? 'current' : (r ? (r.correct?'done-correct':'done-wrong') : '');
     if(flags[i]) cls += ' flagged';
+    if(i>0 && QUESTIONS[i].txt!==QUESTIONS[i-1].txt) cls += ' gstart';
     segs += `<div class="seg ${cls}" data-i="${i}"></div>`;
   });
 
@@ -958,6 +989,7 @@ function renderQuiz(){
       </div>
     </div>
     ${reviewMode && isFlagged ? `<p class="sub" style="color:#B8860B;font-weight:700;margin:0 0 6px;">❓ Учень позначив це питання як незрозуміле</p>` : ''}
+    <div class="vchips">${groupStats().map(s=>`<button type="button" class="vchip g${s.g}${q.txt===s.g?' on':''}${s.d===s.n?' full':''}" data-first="${s.first}"><span class="ve">${TEXTS[s.g].emoji}</span><span class="vt">${TEXTS[s.g].short}</span><span class="vc">${s.d===s.n?'✓ ':''}${s.d}/${s.n}</span></button>`).join('')}</div>
     <div class="segbar">${segs}</div>
     ${textBox(q.txt)}
     <p class="qtext">${X(q.q)}</p>
@@ -1045,6 +1077,9 @@ function renderQuiz(){
       renderNameScreen(studentName);
     };
   }
+  quizArea.querySelectorAll('.vchip').forEach(b=>{
+    b.onclick = ()=>{ qIdx = +b.dataset.first; saveProgress_(); renderQuiz(); };
+  });
   quizArea.querySelectorAll('.seg').forEach(d=>{
     d.onclick = ()=>{ qIdx = +d.dataset.i; saveProgress_(); renderQuiz(); };
   });
