@@ -971,6 +971,7 @@ function renderQuiz(){
 
   let segs = '';
   QUESTIONS.forEach((_,i)=>{
+    if(QUESTIONS[i].txt !== q.txt) return;
     const r = answers[i];
     let cls = i===qIdx ? 'current' : (r ? (r.correct?'done-correct':'done-wrong') : '');
     if(flags[i]) cls += ' flagged';
@@ -982,7 +983,7 @@ function renderQuiz(){
 
   quizArea.innerHTML = `
     <div class="progress-row">
-      <div class="qnum">${studentName} · Питання ${qIdx+1} з ${total}</div>
+      <div class="qnum">${studentName} · Питання ${qIdx - QUESTIONS.findIndex(x=>x.txt===q.txt) + 1} з ${QUESTIONS.filter(x=>x.txt===q.txt).length}</div>
       <div style="display:flex;align-items:center;gap:10px;">
         ${!reviewMode ? `<button id="flagBtn" type="button" title="Позначити, якщо незрозуміло" style="background:${isFlagged?'#FFE27A':'none'};border:none;cursor:pointer;font-size:13px;line-height:1;padding:4px 7px;border-radius:8px;opacity:${isFlagged?'1':'0.3'};">❓</button>` : ''}
         <div class="score">${correct}/${answered||0}</div>
