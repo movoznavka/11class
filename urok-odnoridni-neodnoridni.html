@@ -394,7 +394,7 @@
 <div class="wrap">
   <div class="topbar">
     <div class="kicker">Синтаксис</div>
-    <div class="kicker tag">Кличний відмінок</div>
+    <div class="kicker tag">11 клас</div>
   </div>
 
   <h1><span class="hl">Однорідні</span> й неоднорідні означення</h1>
@@ -420,23 +420,24 @@
 
 const SECTIONS = [
   {
-    id: "oo-neodn", tab: "Неоднорідні означення", dot: "1", type: "cards",
-    title: "Неоднорідні означення",
-    intro: "Характеризують предмет з різних сторін (за різними ознаками) — кома між ними не ставиться.",
+    id: "oo-odn", tab: "Однорідні означення", dot: "1", type: "cards", static: true,
+    title: "Однорідні означення",
+    intro: "<b>Кома ставиться.</b>",
     cards: [
-      {rule: "З різних сторін", desc: "кома не ставиться", examples: [{word: "Низький дерев'яний будинок"}, {word: "Висока чорнява дівчина"}]}
+      {rule: "Один бік характеристики", desc: "описують близькі ознаки (наприклад, різні кольори або розміри), і між ними легко вставити сполучник <i>і</i>", examples: [{word: "Червоні, жовті, сині квіти."}]},
+      {rule: "Підсилення або уточнення", desc: "кожне наступне слово уточнює чи підсилює попереднє", examples: [{word: "Він мав важкий, нестерпний характер."}]},
+      {rule: "Художні епітети", desc: "образні означення в контексті (слова в переносному значенні)", examples: [{word: "Срібні, ніжні зорі."}]},
+      {rule: "Порядок «непоширене + поширене»", desc: "перше слово коротке, друге має залежні слова<br><b>Поширене означення — це дієприкметниковий зворот.</b>", examples: [{word: "Суворий, нахмурений до самого вечора день."}]}
     ]
   },
   {
-    id: "oo-odn", tab: "Однорідні означення", dot: "2", type: "cards",
-    title: "Однорідні означення",
-    intro: "Характеризують предмет за однією ознакою — кома ставиться.",
-    callout: "<b>Увага!</b> Непоширене означення + поширене — кома є. Поширене означення + непоширене — коми немає.",
+    id: "oo-neodn", tab: "Неоднорідні означення", dot: "2", type: "cards", static: true,
+    title: "Неоднорідні означення",
+    intro: "<b>Кома не ставиться.</b>",
     cards: [
-      {rule: "За однією ознакою", desc: "", examples: [{word: "На городі росли білі, жовті, рожеві мальви"}]},
-      {rule: "Кожне наступне підсилює попереднє", desc: "", examples: []},
-      {rule: "Художні епітети", desc: "означення вжиті в переносному значенні", examples: [{word: "Голубий, ласкавий, кучерявий дим"}]},
-      {rule: "Відокремлені означення", desc: "завжди однорідні", examples: []}
+      {rule: "Різні боки характеристики", desc: "одне слово вказує на матеріал чи призначення, а інше — на розмір, колір чи стан", examples: [{word: "Маленький дерев’яний стіл."}]},
+      {rule: "Поєднання різних розрядів", desc: "разом стоять займенник і прикметник, якісний і відносний або якісний і присвійний прикметники", examples: [{word: "Цей цікавий роман; гарне мамине пальто."}]},
+      {rule: "Порядок «поширене + непоширене»", desc: "спочатку йде означення із залежними словами, а потім — одиночне<br><b>Поширене означення — це дієприкметниковий зворот.</b>", examples: [{word: "Засипана снігом вузька стежка."}]}
     ]
   }
 ];
@@ -491,6 +492,14 @@ function renderContent(){
   let html = `<p class="section-title">${s.title}</p>${s.intro ? `<p class="section-intro">${s.intro}</p>` : ''}`;
   if(s.callout) html += `<div class="callout">${s.callout}</div>`;
 
+  if(s.type === "cards" && s.static){
+    html += `<div style="display:grid;gap:12px;">${s.cards.map(c=>`
+      <div style="background:var(--bg-soft);border-radius:20px;padding:16px 20px;">
+        <div class="flip-rule" style="font-size:18px;">${c.rule}</div>
+        ${c.desc?`<div class="flip-desc" style="font-size:14px;opacity:.85;">${c.desc}</div>`:''}
+        <div style="margin-top:12px;background:#fff;border-radius:14px;padding:11px 16px;box-shadow:0 6px 14px -10px rgba(19,33,59,.35);font-family:Manrope,sans-serif;font-weight:700;font-size:16px;line-height:1.5;color:var(--c1-b);">${c.examples.map(e=>e.word).join('<br>')}</div>
+      </div>`).join('')}</div>`;
+  } else
   if(s.type === "cards"){
     html += `<div class="cardgrid">${s.cards.map((c)=>`
       <div class="flip" data-kind="card">        <div class="flip-inner">
