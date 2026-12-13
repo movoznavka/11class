@@ -101,6 +101,8 @@
   .flip-rule{font-family:'Manrope',sans-serif;font-weight:800;font-size:15px;line-height:1.32;}
   .flip-desc{font-size:12.5px;margin-top:7px;opacity:.8;line-height:1.4;}
   .flip-example{font-size:13.5px;font-weight:700;margin-bottom:4px;line-height:1.3;}
+  .cardgrid[style] .flip-example{font-size:16px;margin-bottom:10px;}
+  .cardgrid[style] .flip-rule{font-size:20px;}
   .flip-example:last-child{margin-bottom:0;}
   .flip-note{font-size:10.5px;opacity:.75;font-weight:500;line-height:1.35;}
   .flip-hint{position:absolute;bottom:9px;right:14px;font-size:10px;font-weight:700;opacity:.4;}
@@ -394,11 +396,11 @@
 <div class="wrap">
   <div class="topbar">
     <div class="kicker">Синтаксис</div>
-    <div class="kicker tag">Кличний відмінок</div>
+    <div class="kicker tag">11 клас</div>
   </div>
 
   <h1><span class="hl">Однорідні</span> члени речення</h1>
-  <p class="sub">Сполучники, кома чи тире, та як розставити знаки при узагальнювальному слові.</p>
+  <p class="sub">Що таке однорідні члени, які розділові знаки між ними та як розставити знаки при узагальнювальному слові.</p>
 
   <div class="tabbar" id="subtabbar"></div>
 
@@ -420,25 +422,38 @@
 
 const SECTIONS = [
   {
-    id: "odn-ryady", tab: "Ряди й сполучники", dot: "1", type: "cards",
-    title: "Ряди однорідних членів і сполучники",
+    id: "odn-chleny", tab: "Однорідні члени речення", dot: "1", type: "cards",
+    title: "Однорідні члени речення",
     intro: "",
+    cards: [],
+    before: '<div style="background:var(--bg-soft);border-radius:20px;padding:20px 22px;font-family:Manrope,sans-serif;font-weight:800;font-size:17px;line-height:1.45;"><div style="margin-bottom:10px;"><span style="color:var(--c1-b);">1.</span> Відповідають на одне й те саме питання</div><div style="margin-bottom:10px;"><span style="color:var(--c1-b);">2.</span> Залежать від одного й того самого слова</div><div><span style="color:var(--c1-b);">3.</span> Виступають одним і тим самим членом речення</div></div>',
+    after: '<div class="callout" style="margin:20px 0 0;"><span class="arrowline" data-arrows="v>z;v>f;v>o;v>w;v>m" style="display:block;position:relative;padding-top:46px;white-space:nowrap;font-size:16px;font-weight:700;">На <span data-a="z">заводах</span> і <span data-a="f">фабриках</span> <span data-a="v">виготовляють</span> <span data-a="o">одяг</span>, <span data-a="w">взуття</span>, <span data-a="m">машини</span>.</span></div>'
+  },
+  {
+    id: "odn-znaky", tab: "Розділові знаки", dot: "2", type: "cards",
+    title: "Розділові знаки при однорідних членах",
+    intro: "",
+    static: true,
+    before: '<div class="callout" style="margin:0 0 16px;"><b>Умовне позначення:</b> О — однорідний член речення.</div>',
     cards: [
-      {rule: "Ряди однорідних членів", desc: "в одному реченні можуть бути кілька різних груп однорідних членів", examples: [{word: "На заводах і фабриках виготовляють одяг, взуття, машини"}]},
-      {rule: "Протиставні сполучники", desc: "", examples: [{word: "а"}, {word: "але"}, {word: "проте"}, {word: "зате"}, {word: "однак"}, {word: "та (= але)"}]},
-      {rule: "Кома чи ні?", desc: "", examples: [{word: "О, О, О", note: "без сполучника — кома"}, {word: "О і О", note: "один сполучник — без коми"}, {word: "і О, і О", note: "повторюваний сполучник — кома"}]},
-      {rule: "Виняток: стійкі вирази", desc: "фразеологізми з повторюваним сполучником — без коми", examples: [{word: "і туди і сюди"}, {word: "і сміх і гріх"}, {word: "ні в тих ні в сих"}, {word: "ні світ ні зоря"}, {word: "ні пуху ні пера"}]}
+      {rule: "<span style=\"font-size:28px;letter-spacing:.02em;\">О, О, О</span>", desc: "", examples: [{word: "Лунали пісні, сміх, музика"}]},
+      {rule: "<span style=\"font-size:28px;letter-spacing:.02em;\">О і О</span>", desc: "", examples: [{word: "Лунали пісні й сміх"}]},
+      {rule: "<span style=\"font-size:28px;letter-spacing:.02em;\">О, О і О</span>", desc: "", examples: [{word: "У саду ростуть яблуні, груші й сливи"}]},
+      {rule: "<span style=\"font-size:28px;letter-spacing:.02em;\">і О, і О</span>", desc: "", examples: [{word: "І співає, і танцює"}], exceptions: ["і туди і сюди","і сміх і гріх","ні в тих ні в сих","ні світ ні зоря","ні пуху ні пера"]},
+      {rule: "<span style=\"font-size:28px;letter-spacing:.02em;\">і О, і О, і О</span>", desc: "", examples: [{word: "І співає, і танцює, і сміється"}]},
+      {rule: "<span style=\"font-size:28px;letter-spacing:.02em;\">О — О</span>", desc: "", examples: [{word: "То не хмара — біла пташка хмарою спустилась"}]}
     ]
   },
   {
-    id: "odn-us", tab: "Узагальнювальне слово", dot: "2", type: "cards",
-    title: "Розділові знаки при узагальнювальному слові",
+    id: "odn-us", tab: "Узагальнювальне слово", dot: "3", type: "cards",
+    title: "Узагальнювальне слово при однорідних членах",
     intro: "",
+    static: true,
+    before: '<div class="callout" style="margin:0 0 12px;"><b>Умовні позначення:</b> О — однорідний член речення, Ус — узагальнювальне слово.</div><div style="background:var(--bg-soft);border-radius:20px;padding:16px 20px;margin-bottom:12px;"><div class="flip-rule" style="font-size:17px;">Узагальнювальне слово — слово, що називає одним поняттям усі однорідні члени</div><div style="margin-top:10px;font-family:Manrope,sans-serif;font-weight:700;font-size:15px;line-height:1.55;"><div><span style="color:var(--c1-b);">•</span> відповідає на те саме питання, що й однорідні члени</div><div><span style="color:var(--c1-b);">•</span> стосується того самого слова, що й однорідні члени</div></div><div style="margin-top:12px;font-family:Manrope,sans-serif;font-weight:700;font-size:15px;line-height:1.5;color:var(--c1-b);">У кошику лежали <u style="text-decoration-thickness:2px;text-underline-offset:3px;">овочі</u>: морква, цибуля, буряк</div></div>',
     cards: [
-      {rule: "Слово перед рядом", desc: "після узагальнювального слова ставимо двокрапку", examples: [{word: "Ус: О, О, О"}]},
-      {rule: "Слово після ряду", desc: "перед узагальнювальним словом ставимо тире", examples: [{word: "О, О, О — Ус"}]},
-      {rule: "Слово і перед, і після", desc: "двокрапка перед рядом і тире після нього, якщо речення продовжується", examples: [{word: "Усе: помідори, огірки, картопля — росло на нашому городі"}]},
-      {rule: "Тире між протиставними однорідними без сполучника", desc: "якщо друга частина заперечує першу (мовби прихована «а»)", examples: [{word: "То не хмара — біла пташка хмарою спустилась"}]}
+      {rule: "<span style=\"font-size:28px;letter-spacing:.02em;\">Ус: О, О, О</span>", desc: "", examples: [{word: "У саду росли фрукти: яблука, груші, сливи"}]},
+      {rule: "<span style=\"font-size:28px;letter-spacing:.02em;\">О, О, О — Ус</span>", desc: "", examples: [{word: "Яблука, груші, сливи — усе це росло в саду"}]},
+      {rule: "<span style=\"font-size:28px;letter-spacing:.02em;\">Ус: О, О, О — …</span>", desc: "", examples: [{word: "Усе: помідори, огірки, картопля — росло на нашому городі"}]}
     ]
   }
 ];
@@ -494,7 +509,17 @@ function renderContent(){
   if(s.callout) html += `<div class="callout">${s.callout}</div>`;
 
   if(s.type === "cards"){
-    html += `<div class="cardgrid">${s.cards.map((c)=>`
+    if(s.before) html += s.before;
+    if(s.static){
+      html += `<div style="display:grid;gap:12px;">${s.cards.map(c=>`
+        <div style="background:var(--bg-soft);border-radius:20px;padding:16px 20px;">
+          <div class="flip-rule" style="font-size:26px;letter-spacing:.02em;">${c.rule}</div>
+          ${c.desc?`<div class="flip-desc">${c.desc}</div>`:''}
+          <div style="margin-top:10px;font-family:Manrope,sans-serif;font-weight:700;font-size:15px;line-height:1.5;color:var(--c1-b);">${c.examples.map(e=>e.word).join('<br>')}</div>
+          ${c.exceptions?`<div style="margin-top:14px;font-family:Manrope,sans-serif;font-weight:800;font-size:13.5px;color:var(--ink-soft);">Винятки — фразеологізми, кома не ставиться:</div><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;">${c.exceptions.map(w=>`<span style="background:linear-gradient(155deg,var(--c1-a),var(--c1-b));color:#fff;font-family:Manrope,sans-serif;font-weight:800;font-size:14px;padding:10px 16px;border-radius:14px;box-shadow:0 8px 16px -8px var(--c1-sh);">${w}</span>`).join('')}</div>`:''}
+        </div>`).join('')}</div>`;
+    } else
+    html += `<div class="cardgrid" ${s.single?'style="grid-template-columns:1fr;"':''}>${s.cards.map((c)=>`
       <div class="flip" data-kind="card">        <div class="flip-inner">
           <div class="flip-face flip-front">
             <div class="flip-rule">${c.rule}</div>
@@ -507,6 +532,7 @@ function renderContent(){
           </div>
         </div>
       </div>`).join('')}</div>`;
+    if(s.after) html += s.after;
   }
 
   if(s.type === "exceptions"){
@@ -536,11 +562,74 @@ function renderContent(){
   }
 
   lessonArea.innerHTML = html;
+  drawArrows();
   lessonArea.querySelectorAll('[data-kind="card"], [data-kind="chip"]').forEach(el=>{
     el.onclick = ()=>{ el.classList.toggle('open'); };
   });
   syncCanvasAfterRender();
 }
+
+function drawArrows(){
+  document.querySelectorAll('.arrowline').forEach(box=>{
+    const old = box.querySelector('svg'); if(old) old.remove();
+    let fs=parseFloat(box.dataset.fs||getComputedStyle(box).fontSize); if(!box.dataset.fs) box.dataset.fs=fs; box.style.fontSize=fs+'px'; while(box.scrollWidth>box.clientWidth+1 && fs>9){ fs-=0.5; box.style.fontSize=fs+'px'; }
+    const spec = (box.dataset.arrows||'').split(';').filter(Boolean).map(t=>{
+      const crossed = t.endsWith('!'); t = t.replace('!','');
+      const [from,to] = t.split('>'); return {from,to,crossed};
+    });
+    const g = k => box.querySelector('[data-a="'+k+'"]');
+    const b = box.getBoundingClientRect();
+    const pt = el => { const r = el.getBoundingClientRect(); return {x:r.left-b.left+r.width/2, y:r.top-b.top-3}; };
+    const ns='http://www.w3.org/2000/svg';
+    const svg=document.createElementNS(ns,'svg');
+    svg.setAttribute('width',b.width); svg.setAttribute('height',b.height);
+    svg.style.cssText='position:absolute;left:0;top:0;pointer-events:none;overflow:visible;';
+    const col='#DD4466';
+    // ближча ціль — нижча лінія, дальша — вища
+    const items = spec.map(sp=>({sp, S:pt(g(sp.from)), T:pt(g(sp.to))}))
+                      .sort((m,n)=>Math.abs(m.T.x-m.S.x)-Math.abs(n.T.x-n.S.x));
+    let out = '';
+    items.forEach((it,i)=>{
+      const {S,T,sp} = it;
+      const dir = T.x < S.x ? -1 : 1;
+      const P0 = {x:S.x + dir*(2 + i*4), y:S.y};
+      const P2 = {x:T.x, y:T.y};                     // кінчик стрілки
+      const lift = 15 + i*9 + Math.min(12, Math.abs(T.x-P0.x)*0.06);
+      const P1 = {x:(P0.x+P2.x)/2, y:Math.min(P0.y,P2.y) - lift*1.6};
+      const q = (t,k)=>{ const u=1-t; return {x:u*u*P0.x+2*u*t*P1.x+t*t*P2.x, y:u*u*P0.y+2*u*t*P1.y+t*t*P2.y}; };
+      const tg = t=>{ const u=1-t; let dx=2*u*(P1.x-P0.x)+2*t*(P2.x-P1.x), dy=2*u*(P1.y-P0.y)+2*t*(P2.y-P1.y); const l=Math.hypot(dx,dy)||1; return {x:dx/l,y:dy/l}; };
+      // наконечник: довжина HL уздовж кривої, ширина HW
+      const HL = 10, HW = 5.5;
+      const curveLen = Math.hypot(P2.x-P0.x, P2.y-P0.y) + lift;
+      const tb = Math.max(0.55, 1 - HL/curveLen);    // де закінчується тіло
+      const N = 28, left=[], right=[];
+      for(let k=0;k<=N;k++){
+        const t = tb*k/N, c = q(t), d = tg(t);
+        const w = 0.25 + 1.25*Math.pow(k/N,1.2);     // півтовщина: від тонкого хвоста до ~1.5px
+        left.push((c.x - d.y*w).toFixed(2)+','+(c.y + d.x*w).toFixed(2));
+        right.push((c.x + d.y*w).toFixed(2)+','+(c.y - d.x*w).toFixed(2));
+      }
+      const cb = q(tb), dtip = tg(1);
+      const base = {x:P2.x - dtip.x*HL, y:P2.y - dtip.y*HL};
+      const head = [
+        (base.x - dtip.y*HW).toFixed(2)+','+(base.y + dtip.x*HW).toFixed(2),
+        P2.x.toFixed(2)+','+P2.y.toFixed(2),
+        (base.x + dtip.y*HW).toFixed(2)+','+(base.y - dtip.x*HW).toFixed(2)
+      ];
+      const op = sp.crossed ? ' opacity=".55"' : '';
+      out += '<polygon points="'+left.join(' ')+' '+right.reverse().join(' ')+'" fill="'+col+'"'+op+'/>'
+          +  '<polygon points="'+head.join(' ')+'" fill="'+col+'"'+op+'/>';
+      if(sp.crossed){
+        const m = q(0.5), mx=m.x, my=m.y;
+        out += '<circle cx="'+mx+'" cy="'+my+'" r="8" fill="#fff" stroke="'+col+'" stroke-width="1.6"/>'
+            +  '<path d="M'+(mx-3.5)+','+(my-3.5)+' L'+(mx+3.5)+','+(my+3.5)+' M'+(mx+3.5)+','+(my-3.5)+' L'+(mx-3.5)+','+(my+3.5)+'" stroke="'+col+'" stroke-width="2" stroke-linecap="round"/>';
+      }
+    });
+    svg.innerHTML = out;
+    box.appendChild(svg);
+  });
+}
+window.addEventListener('resize', drawArrows);
 
 function syncCanvasAfterRender(){
   if(window.resizeDrawCanvas){
