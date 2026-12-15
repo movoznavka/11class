@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лексикологія · Тренажер</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#D0E9FC;
+    --bg-soft:#E4F2FC;
+    --card:#FFFFFF;
+    --ink:#13213B;
+    --ink-soft:#6478A0;
+    --line: rgba(19,33,59,0.08);
+
+    --c1-a:#6C8CFF; --c1-b:#3355EE; --c1-sh: rgba(51,85,238,0.45);
+    --c3-a:#5FE0A8; --c3-b:#17A863; --c3-sh: rgba(23,168,99,0.4);
+    --c2-b:#E5484D;
+
+    --correct-bg:#E6F8EE;
+    --correct-ink:#128A54;
+    --wrong-bg:#FDECEC;
+    --wrong-ink:#D8393E;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    min-height:100vh;
+    padding:28px 16px 64px;
+    position:relative;
+  }
+  .wrap{max-width:720px;margin:0 auto;}
+
+  .topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-bottom:16px;
+    margin-bottom:22px;
+    border-bottom:1.5px solid rgba(19,33,59,0.14);
+  }
+  .kicker{
+    font-family:'Manrope',sans-serif;
+    font-weight:800;
+    font-size:12.5px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--ink);
+    opacity:.55;
+  }
+  .kicker.tag{opacity:.4;}
+
+  .review-banner{
+    display:none;
+    align-items:center;
+    gap:8px;
+    background:#FFF4E0;
+    color:#8A5A00;
+    font-family:'Manrope',sans-serif;
+    font-weight:700;
+    font-size:13px;
+    padding:10px 16px;
+    border-radius:14px;
+    margin-bottom:16px;
+  }
+  .review-banner.show{display:flex;}
+
+  h1{
+    font-family:'Manrope',sans-serif;
+    font-weight:800;
+    font-size:clamp(26px,6vw,38px);
+    line-height:1.05;
+    letter-spacing:-0.01em;
+    margin:0 0 8px;
+    text-transform:uppercase;
+  }
+  h1 .hl{color:var(--c1-b);}
+  .sub{color:var(--ink-soft);font-size:15px;max-width:50ch;margin:0 0 22px;font-weight:500;}
+
+  .card{
+    background:var(--card);
+    border-radius:28px;
+    padding:30px 26px;
+    box-shadow: 0 20px 44px -28px rgba(19,33,59,0.35);
+  }
+
+  .progress-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:16px;
+  }
+  .qnum{
+    font-family:'Manrope',sans-serif;
+    font-weight:700;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  .score{
+    font-family:'Manrope',sans-serif;
+    font-weight:800;
+    font-size:12.5px;
+    color:var(--c3-b);
+    background:var(--correct-bg);
+    padding:6px 13px;
+    border-radius:999px;
+  }
+
+  .segbar{display:flex;gap:3px;margin-bottom:22px;flex-wrap:wrap;}
+  .seg{
+    flex:1;
+    min-width:6px;
+    height:6px;
+    border-radius:999px;
+    background:var(--bg-soft);
+    cursor:pointer;
+  }
+  .seg.flagged{background:#F5B800;}
+  .seg.current.flagged{background:#F5B800;box-shadow:0 0 0 2px var(--c1-b);}
+  .seg.current{background:var(--c1-b);}
+  .seg.flagged{background:#F5B800;}
+  .seg.current.flagged{background:#F5B800;box-shadow:0 0 0 2px var(--c1-b);}
+  .seg.done-correct{background:var(--c3-b);}
+  .seg.done-wrong{background:var(--c2-b);}
+
+  .qtext{
+    font-family:'Manrope',sans-serif;
+    font-size:19px;
+    font-weight:700;
+    line-height:1.4;
+    margin:0 0 20px;
+    letter-spacing:-0.005em;
+  }
+  .qtext u{ text-decoration-thickness:2px; text-underline-offset:2px; }
+  .qtext .quote{
+    display:block;
+    font-weight:500;
+    font-style:italic;
+    line-height:1.55;
+    margin:10px 0 12px;
+  }
+
+  .options{display:flex;flex-direction:column;gap:10px;}
+  .opt{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    text-align:left;
+    width:100%;
+    padding:9px 14px 9px 9px;
+    border-radius:18px;
+    border:none;
+    background:var(--bg-soft);
+    cursor:pointer;
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    font-weight:500;
+    color:var(--ink);
+    transition:transform .12s ease, background .15s ease;
+  }
+  .opt:hover{transform:translateY(-1px);}
+  .opt[disabled]{cursor:default;}
+  .opt[disabled]:hover{transform:none;}
+  .opt u{ text-decoration-thickness:2px; text-underline-offset:2px; }
+
+  /* --- glass letter tile: uniform accent color, translucent, blurred, like iOS icons --- */
+  .tile{
+    position:relative;
+    width:32px;height:32px;min-width:32px;
+    border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Manrope',sans-serif;
+    font-weight:800;
+    font-size:13.5px;
+    color:var(--c1-b);
+    background: linear-gradient(150deg, rgba(255,255,255,0.75), rgba(108,140,255,0.22));
+    backdrop-filter: blur(6px) saturate(160%);
+    -webkit-backdrop-filter: blur(6px) saturate(160%);
+    border:1px solid rgba(255,255,255,0.7);
+    box-shadow: 0 4px 12px -7px var(--c1-sh), inset 0 1px 1px rgba(255,255,255,0.8);
+    overflow:visible;
+  }
+  .tile > span{position:relative;z-index:1;}
+
+  .badge{
+    position:absolute;
+    top:-5px;right:-5px;
+    width:16px;height:16px;
+    border-radius:50%;
+    border:2px solid var(--card);
+    display:flex;align-items:center;justify-content:center;
+    font-size:9.5px;
+    font-weight:800;
+    color:#fff;
+    z-index:2;
+  }
+  .badge.ok{background:var(--c3-b);}
+  .badge.no{background:var(--c2-b);}
+
+  .opt.correct{background:var(--correct-bg);}
+  .opt.wrong{background:var(--wrong-bg);}
+  .opt.dim{opacity:.5;}
+
+  .feedback{
+    margin-top:16px;
+    padding:13px 16px;
+    border-radius:16px;
+    font-size:14.5px;
+    font-weight:600;
+    display:none;
+    align-items:center;
+    gap:9px;
+  }
+  .feedback.show{display:flex;}
+  .feedback.ok{background:var(--correct-bg);color:var(--correct-ink);}
+  .feedback.bad{background:var(--wrong-bg);color:var(--wrong-ink);}
+  .feedback b{font-family:'Manrope',sans-serif;}
+
+  .nav-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:24px;
+  }
+  .btn{
+    font-family:'Manrope',sans-serif;
+    font-weight:800;
+    font-size:13px;
+    padding:12px 22px;
+    border-radius:999px;
+    border:none;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .btn.primary{
+    background:linear-gradient(155deg,var(--c1-a),var(--c1-b));
+    color:#fff;
+    box-shadow:0 10px 20px -8px var(--c1-sh);
+  }
+  .btn.ghost{background:transparent;color:var(--ink-soft);}
+  .btn:disabled{opacity:.3;cursor:default;box-shadow:none;}
+  .btn.small{
+    font-size:12px;
+    padding:8px 4px;
+    opacity:.55;
+    text-decoration:underline;
+    text-underline-offset:2px;
+  }
+  .btn.small:hover{opacity:.85;}
+  .reset-row{
+    text-align:center;
+    margin-top:6px;
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+
+  .done-screen{text-align:center;padding:16px 0;}
+  .done-screen .ring{
+    width:120px;height:120px;
+    margin:0 auto 18px;
+    border-radius:50%;
+    background:linear-gradient(155deg,var(--c1-a),var(--c1-b));
+    box-shadow:0 16px 30px -12px var(--c1-sh);
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+  }
+  .done-screen .ring::before{
+    content:'';
+    position:absolute;
+    top:6px;left:10px;right:10px;
+    height:46%;
+    border-radius:50% 50% 60% 60%;
+    background:linear-gradient(to bottom, rgba(255,255,255,0.5), rgba(255,255,255,0));
+  }
+  .done-screen .big{
+    font-family:'Manrope',sans-serif;
+    font-weight:800;
+    font-size:30px;
+    color:#fff;
+    position:relative;
+    z-index:1;
+  }
+  .done-screen .send-status{
+    font-size:13px;
+    font-weight:600;
+    color:var(--ink-soft);
+    margin-top:10px;
+    min-height:18px;
+  }
+  .done-screen .send-status.ok{color:var(--correct-ink);}
+  .done-screen .send-status.bad{color:var(--wrong-ink);}
+
+  .name-screen{padding:6px 0;}
+  .name-screen label{
+    display:block;
+    font-family:'Manrope',sans-serif;
+    font-weight:700;
+    font-size:14px;
+    margin-bottom:10px;
+    color:var(--ink);
+  }
+  .name-screen input{
+    width:100%;
+    padding:14px 16px;
+    border-radius:16px;
+    border:1.5px solid var(--line);
+    background:var(--bg-soft);
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    font-weight:500;
+    color:var(--ink);
+    outline:none;
+    margin-bottom:18px;
+  }
+  .name-screen input:focus{border-color:var(--c1-b);}
+
+  footer{
+    text-align:center;
+    margin-top:22px;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    font-weight:500;
+  }
+
+  /* ===================== MATCHING (Установіть відповідність) ===================== */
+  .mhead{
+    font-family:'Manrope',sans-serif;
+    font-weight:800;
+    font-size:12px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:2px 0 9px;
+  }
+  .mex-list{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
+  .mex{
+    display:flex;align-items:center;gap:13px;
+    padding:7px 14px 7px 9px;
+    border-radius:18px;
+    background:var(--bg-soft);
+    font-size:15px;font-weight:500;
+  }
+  .mgrid{display:flex;flex-direction:column;gap:10px;}
+  .mrow{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:10px 14px;flex-wrap:wrap;
+    padding:9px 12px 9px 16px;
+    border-radius:18px;
+    background:var(--bg-soft);
+  }
+  .mlab{font-size:15px;font-weight:500;flex:1 1 150px;}
+  .mlab b{font-family:'Manrope',sans-serif;font-weight:800;color:var(--c1-b);margin-right:9px;}
+  .mbtns{display:flex;gap:8px;}
+  .mbtn{
+    position:relative;
+    width:36px;height:36px;
+    border-radius:11px;
+    border:1px solid rgba(19,33,59,0.08);
+    background:#fff;
+    font-family:'Manrope',sans-serif;
+    font-weight:800;font-size:13.5px;
+    color:var(--c1-b);
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    padding:0;
+    transition:transform .12s ease, background .15s ease;
+  }
+  .mbtn:hover{transform:translateY(-1px);}
+  .mbtn[disabled]{cursor:default;}
+  .mbtn[disabled]:hover{transform:none;}
+  .mbtn.sel{background:linear-gradient(155deg,var(--c1-a),var(--c1-b));color:#fff;border-color:transparent;}
+  .mbtn.correct{background:var(--correct-bg);color:var(--correct-ink);border-color:var(--c3-b);}
+  .mbtn.wrong{background:var(--wrong-bg);color:var(--wrong-ink);border-color:var(--c2-b);}
+  @media (max-width:480px){
+    .mbtn{width:34px;height:34px;}
+    .mbtns{gap:6px;}
+  }
+
+  /* ===================== DRAWING / TEACHER MODE ===================== */
+  #drawCanvas{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:9998;
+    pointer-events:none;
+  }
+
+  #drawToggleBtn{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    width:58px;height:58px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,0.5);
+    background:
+      linear-gradient(150deg, rgba(255,255,255,0.35), rgba(255,255,255,0) 60%),
+      linear-gradient(155deg,var(--c1-a),var(--c1-b));
+    backdrop-filter: blur(10px) saturate(160%);
+    -webkit-backdrop-filter: blur(10px) saturate(160%);
+    box-shadow:
+      0 14px 28px -10px var(--c1-sh),
+      inset 0 1px 1px rgba(255,255,255,0.6),
+      inset 0 -6px 10px -4px rgba(0,0,0,0.15);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    z-index:9999;
+    transition:transform .18s cubic-bezier(.34,1.56,.64,1), background .2s ease, box-shadow .2s ease;
+  }
+  #drawToggleBtn svg{
+    width:24px;height:24px;
+    display:block;
+    transition:transform .25s ease, opacity .15s ease;
+  }
+  #drawToggleBtn:active{transform:scale(0.90);}
+  #drawToggleBtn.on{
+    background:
+      linear-gradient(150deg, rgba(255,255,255,0.35), rgba(255,255,255,0) 60%),
+      linear-gradient(155deg,#FF8A65,var(--c2-b));
+    box-shadow:
+      0 14px 28px -10px rgba(229,72,77,0.55),
+      inset 0 1px 1px rgba(255,255,255,0.6),
+      inset 0 -6px 10px -4px rgba(0,0,0,0.15);
+  }
+  #drawToggleBtn.on svg{ transform:rotate(90deg); }
+
+  #drawToolbar{
+    position:fixed;
+    left:50%;
+    bottom:22px;
+    transform:translateX(-50%) translateY(130%) scale(0.94);
+    opacity:0;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:
+      linear-gradient(150deg, rgba(255,255,255,0.6), rgba(255,255,255,0.15));
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border:1px solid rgba(255,255,255,0.7);
+    padding:9px 16px;
+    border-radius:999px;
+    box-shadow:
+      0 24px 48px -20px rgba(19,33,59,0.45),
+      inset 0 1px 1px rgba(255,255,255,0.9);
+    z-index:9999;
+    transition:transform .25s cubic-bezier(.34,1.56,.64,1), opacity .2s ease;
+    pointer-events:none;
+  }
+  #drawToolbar.show{
+    transform:translateX(-50%) translateY(0) scale(1);
+    opacity:1;
+    pointer-events:auto;
+  }
+  .swatch{
+    position:relative;
+    width:25px;height:25px;
+    border-radius:50%;
+    border:none;
+    box-shadow:
+      0 3px 8px -2px rgba(19,33,59,0.35),
+      inset 0 1px 1px rgba(255,255,255,0.5);
+    cursor:pointer;
+    padding:0;
+    transition:transform .15s cubic-bezier(.34,1.56,.64,1);
+  }
+  .swatch::after{
+    content:'';
+    position:absolute;
+    inset:-4px;
+    border-radius:50%;
+    border:2px solid var(--ink);
+    opacity:0;
+    transform:scale(0.7);
+    transition:opacity .15s ease, transform .15s cubic-bezier(.34,1.56,.64,1);
+  }
+  .swatch.selected{ transform:scale(1.08); }
+  .swatch.selected::after{ opacity:1; transform:scale(1); }
+  .tool-btn{
+    width:34px;height:34px;
+    border-radius:50%;
+    border:none;
+    background:rgba(255,255,255,0.5);
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:background .15s ease, color .15s ease, transform .15s cubic-bezier(.34,1.56,.64,1);
+  }
+  .tool-btn svg{ width:16px; height:16px; }
+  .tool-btn .dot{
+    border-radius:50%;
+    background:currentColor;
+  }
+  #thinBtn .dot{ width:6px; height:6px; }
+  #thickBtn .dot{ width:12px; height:12px; }
+  .tool-btn.selected{
+    background:var(--c1-b);
+    color:#fff;
+    transform:scale(1.06);
+  }
+  .tool-sep{
+    width:1px;
+    height:22px;
+    background:rgba(19,33,59,0.14);
+  }
+
+  @media (max-width:480px){
+    #drawToolbar{
+      max-width:94vw;
+      overflow-x:auto;
+      padding:8px 13px;
+      gap:9px;
+    }
+    .swatch{width:21px;height:21px;}
+    .tool-btn{width:30px;height:30px;}
+    .tool-btn svg{width:14px;height:14px;}
+  }
+
+/* ===== Відповідність (NMM): форма як у НМТ, кольори — як у тесті ===== */
+.nmm-wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin:10px 0 6px;}
+@media(max-width:760px){.nmm-wrap{grid-template-columns:minmax(0,1fr);}}
+.nmm-L,.nmm-R{min-width:0;box-sizing:border-box;}
+.nmm-L{background:var(--bg-soft,#E4F2FC);border-radius:20px;padding:14px 14px 6px;}
+.nmm-R{background:var(--bg-soft,#E4F2FC);border-radius:20px;padding:14px;min-height:120px;}
+.nmm-hd{font-family:'Manrope',sans-serif;font-size:12px;font-weight:800;color:var(--ink-soft,#6478A0);text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px;}
+.nmm-hd:empty{display:none;}
+.nmm-rw{margin-bottom:12px;}
+.nmm-row{display:flex;align-items:center;gap:10px;}
+.nmm-item{flex:1.15;min-width:0;background:#fff;border:1.5px solid var(--line,rgba(19,33,59,.08));border-radius:14px;padding:11px 14px;font-family:'Manrope',sans-serif;font-weight:700;font-size:14px;line-height:1.45;color:var(--ink,#13213B);}
+.nmm-item b{color:var(--c1-b,#3355EE);margin-right:4px;}
+.nmm-arr{color:var(--ink-soft,#6478A0);font-size:16px;flex:0 0 auto;}
+.nmm-slot{flex:1;min-width:0;min-height:64px;border:1.5px dashed var(--c1-a,#6C8CFF);border-radius:14px;background:rgba(255,255,255,.7);display:flex;align-items:stretch;}
+.nmm-slot.over{border-style:solid;border-color:var(--c1-b,#3355EE);background:#fff;}
+.nmm-slot.f{border-style:solid;border-color:var(--c1-b,#3355EE);background:#E1EEFF;}
+.nmm-card{position:relative;background:#fff;border:1.5px solid var(--line,rgba(19,33,59,.08));border-radius:14px;padding:11px 14px;font-family:'Manrope',sans-serif;font-weight:700;font-size:14px;line-height:1.45;color:var(--ink,#13213B);cursor:grab;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px;}
+.nmm-card b{color:var(--c1-b,#3355EE);}
+.nmm-slot .nmm-card{margin:0;flex:1;min-width:0;background:transparent;border-color:transparent;}
+.nmm-card .nmm-t{min-width:0;}
+.nmm-card.nmm-opt{cursor:pointer;}
+.nmm-card.nmm-opt:hover{border-color:var(--c1-a,#6C8CFF);}
+.nmm-card.sel{border-color:var(--c1-b,#3355EE);background:#E1EEFF;box-shadow:0 0 0 3px rgba(0,122,255,.16);}
+.nmm-slot .nmm-card.ok{background:var(--correct-bg,#E6F8EE);color:var(--correct-ink,#128A54);cursor:default;border-color:transparent;}
+.nmm-slot .nmm-card.no{background:var(--wrong-bg,#FDECEC);color:var(--wrong-ink,#D8393E);cursor:default;border-color:transparent;}
+.nmm-slot .nmm-card.ok b,.nmm-slot .nmm-card.no b{color:inherit;}
+.nmm-slot:has(.nmm-card.ok){border-color:var(--correct-ink,#128A54);background:var(--correct-bg,#E6F8EE);}
+.nmm-slot:has(.nmm-card.no){border-color:var(--wrong-ink,#D8393E);background:var(--wrong-bg,#FDECEC);}
+.nmm-card.ref{cursor:default;opacity:.9;}
+.nmm-x{flex:0 0 26px;height:26px;align-self:flex-end;background:#fff;border:1px solid var(--line,rgba(19,33,59,.12));border-radius:8px;text-align:center;line-height:24px;font-weight:700;color:var(--ink-soft,#6478A0);cursor:pointer;}
+.nmm-mark{flex:0 0 auto;font-weight:800;align-self:flex-start;}
+.nmm-mark.ok{color:var(--correct-ink,#128A54);}.nmm-mark.no{color:var(--wrong-ink,#D8393E);}
+.nmm-fix{margin:6px 0 0 0;padding:8px 12px;border-radius:12px;background:var(--correct-bg,#E6F8EE);color:var(--correct-ink,#128A54);font-family:'Manrope',sans-serif;font-weight:600;font-size:13.5px;line-height:1.4;}
+.nmm-hint{font-size:13px;color:var(--ink-soft,#6478A0);margin:6px 0 4px;}
+@media(max-width:560px){.nmm-row{flex-direction:column;align-items:stretch;gap:6px;}.nmm-arr{display:none;}.nmm-slot{min-height:56px;}.nmm-L{padding:12px 10px 4px;}.nmm-R{padding:12px 10px;}}
+
+
+  /* виділені слова в завданнях — жирним, а не курсивом */
+  .qtext i,.qtext em,.opt i,.opt em,.nmm-item i,.nmm-item em,.nmm-card i,.nmm-card em,.feedback i,.feedback em{font-style:italic;font-weight:800;color:inherit;}
+</style>
+<script src="page-theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="kicker">Лексикологія</div>
+    <div class="kicker tag" id="totalTag">24 завдання</div>
+  </div>
+
+  <div class="review-banner" id="reviewBanner">👀 Режим перегляду відповідей учня</div>
+
+  <h1>Тренажер <span class="hl">з лексикології</span></h1>
+  <p class="sub">Формат НМТ — обери правильний варіант, перевір відповідь одразу.</p>
+
+  <div class="card">
+    <div id="quizArea"></div>
+  </div>
+
+  <footer>@movoznavka</footer>
+</div>
+
+<script>
+/* ===== Відповідність у формі НМТ (NMM) ===== */
+window.NMM = (function(){
+  var NM = {sel:null, qid:null};
+  NM.render = function(c){
+    var L = c.letters || 'АБВГДЕЖ';
+    if(c.qid !== undefined && c.qid !== NM.qid){ NM.qid = c.qid; NM.sel = null; }
+    var view = c.mode === 'view';
+    var picks = c.picks.map(function(p){ return (p === null || p === undefined || p < 0) ? null : p; });
+    var rows = c.left.map(function(t,k){
+      var p = picks[k], inner = '', cls = 'nmm-slot';
+      if(p !== null){
+        var st = '';
+        if(view && c.key) st = (p === c.key[k]) ? ' ok' : ' no';
+        inner = '<div class="nmm-card'+st+'"'+(view?'':' draggable="true" data-l="'+p+'"')+'><span class="nmm-t"><b>'+L[p]+'.</b> '+c.opts[p]+'</span>'
+          + (view ? (st === ' ok' ? '<span class="nmm-mark ok">✓</span>' : '<span class="nmm-mark no">✕</span>')
+                  : '<span class="nmm-x" data-k="'+k+'" title="Прибрати відповідь">×</span>') + '</div>';
+        cls += ' f';
+      }
+      var fix = '';
+      if(view && c.key && p !== c.key[k]) fix = '<div class="nmm-fix">Правильно: <b>'+L[c.key[k]]+'.</b> '+c.opts[c.key[k]]+'</div>';
+      return '<div class="nmm-rw"><div class="nmm-row"><div class="nmm-item"><b>'+(k+1)+'.</b> '+t+'</div><span class="nmm-arr">→</span><div class="'+cls+'" data-k="'+k+'">'+inner+'</div></div>'+fix+'</div>';
+    }).join('');
+    var used = {}; picks.forEach(function(p){ if(p !== null) used[p] = 1; });
+    var right = c.opts.map(function(o,l){
+      if(view) return '<div class="nmm-card ref"><span class="nmm-t"><b>'+L[l]+'.</b> '+o+'</span></div>';
+      if(used[l]) return '';
+      return '<div class="nmm-card nmm-opt'+(NM.sel === l ? ' sel' : '')+'" draggable="true" data-l="'+l+'"><span class="nmm-t"><b>'+L[l]+'.</b> '+o+'</span></div>';
+    }).join('');
+    return '<div class="nmm-wrap"><div class="nmm-L"><div class="nmm-hd">'+(c.leftHead || '')+'</div>'+rows+'</div>'
+      + '<div class="nmm-R"><div class="nmm-hd">'+(c.optsHead || '')+'</div>'+right+'</div></div>'
+      + (view ? '' : '<div class="nmm-hint">Перетягніть відповідь з правої колонки в клітинку або торкніться відповіді, а потім клітинки. «×» повертає відповідь назад.</div>');
+  };
+  NM.bind = function(root, cb){
+    var drag = function(e, l){ try{ e.dataTransfer.setData('text/plain', String(l)); e.dataTransfer.effectAllowed = 'move'; }catch(_){} NM.sel = null; };
+    root.querySelectorAll('.nmm-opt').forEach(function(el){
+      var l = +el.dataset.l;
+      el.onclick = function(){ NM.sel = (NM.sel === l) ? null : l; cb.redraw(); };
+      el.ondragstart = function(e){ drag(e, l); };
+    });
+    root.querySelectorAll('.nmm-slot').forEach(function(sl){
+      var k = +sl.dataset.k;
+      sl.onclick = function(e){
+        if(e.target.classList.contains('nmm-x')) return;
+        if(NM.sel !== null){ var s = NM.sel; NM.sel = null; cb.place(k, s); }
+      };
+      sl.ondragover = function(e){ e.preventDefault(); sl.classList.add('over'); };
+      sl.ondragleave = function(){ sl.classList.remove('over'); };
+      sl.ondrop = function(e){
+        e.preventDefault(); sl.classList.remove('over');
+        var v = parseInt(e.dataTransfer.getData('text/plain'), 10);
+        if(!isNaN(v)){ NM.sel = null; cb.place(k, v); }
+      };
+      var card = sl.querySelector('.nmm-card[draggable]');
+      if(card){ var l2 = +card.dataset.l; card.ondragstart = function(e){ drag(e, l2); }; }
+    });
+    root.querySelectorAll('.nmm-x').forEach(function(x){
+      x.onclick = function(e){ e.stopPropagation(); NM.sel = null; cb.clear(+x.dataset.k); };
+    });
+  };
+  return NM;
+})();
+
+</script>
+<script>
+// Усі питання об'єднано в один суцільний список.
+// Слово в подвійних квадратних дужках, напр. [[а]] всередині опції, підкреслюється автоматично.
+const ALL_QUESTIONS = [
+  {q:"Лише однозначні слова записано у варіанті", opts:["міст, вікно, ключ", "мирний, цікавий, сивий", "палати, важити, сушити", "квітень, кольє, антонім"], a:3},
+  {q:"Обидва прикметники вжито в прямому значенні в рядку", opts:["теплі руки, теплі спогади", "чиста кімната, чиста душа", "залізні поручні, залізні нерви", "високий хлопець, високий паркан"], a:3},
+  {q:"Виділене слово вжито в переносному значенні в реченні", opts:["Прямо над нашою хатою <i>пролітають</i> лебеді.", "Художник <i>мислить</i> образами, він показує істину.", "В одному місці хором <i>співають</i>, а в другому не клеїться.", "На клумбі <i>горіли</i> маки, а ранні левкої тільки-но розпускалися."], a:3},
+  {q:"Виділене слово вжито в прямому значенні в реченні", opts:["Звір ухопив боярина у свої страшні <i>залізні</i> обійми.", "З туману почувся <i>м’який</i> тупіт коня.", "Де щока твоя гаряча, <i>теплий</i> голос і коса?", "Земля була мерзла й <i>тверда</i>, як бетон."], a:3},
+  {q:"Антоніми записано у варіанті", opts:["тендітний — дужий", "голкіпер — воротар", "бучний — гучний", "часто — густо"], a:0},
+  {q:"НЕМАЄ антонімів у реченні", opts:["Праця чоловіка годує, а лінь марнує.", "Вовка не вбив, а вже шкуру продає.", "Багатому життя, а бідному виття.", "М’яко стелить, та твердо спати."], a:1},
+  {q:"Лише синоніми записано в рядку", opts:["дружній, приязний, родинний", "великий, гігантський, огрядний", "веселий, потішний, емоційний", "ущипливий, дошкульний, уїдливий"], a:3},
+  {q:"НЕМАЄ синонімів у реченні", opts:["Бував у великому решеті й у малому ситі.", "Хитрого від лукавого іноді не відрізниш.", "Нічого переливати з пустого в порожнє.", "Де гірка праця, там солодкий відпочинок."], a:3},
+  {q:"НЕМАЄ омонімів у варіанті", opts:["житнє поле, футбольне поле", "джерельний ключ, залізний ключ", "металева балка, глибока балка", "водопровідний кран, баштовий кран"], a:0},
+  {q:"Явище омонімії наявне в усіх реченнях, ОКРІМ", opts:["У мене лишилися рідна Надія і хоч примарна, а все ж надія.", "Квіти злітають із яблуні, квіти вплітаю у вінок тобі.", "Погана та мати, що не хоче дітей мати.", "Три рази три — дірка вийде."], a:1},
+  {q:"Пароніми як художній засіб використано в реченні", opts:["Гаї димили під горою, вечірній обрій пломенів.", "Пахне в залі ялинка п’янко, завітала зима до нас.", "Багряний лист в гаю кружля, шумлять отави молодо.", "Любіть травинку, і тваринку, і сонце завтрашнього дня…"], a:3},
+  {q:"Лише власне українські слова наявні в реченні", opts:["Йому під силу велич опер, прочистий гімн чужих молитв.", "Нехай тендітні пальці етики торкнуть вам серце і вуста.", "Степи, лани мріють, між ярами над ставами верби зеленіють.", "І кожен фініш — це, по суті, старт, і наперед не треба ворожити…"], a:2},
+  {q:"Емоційно забарвлені слова записано в рядку", opts:["уникати, вода, людний", "уживати, ожина, безпечний", "гамселити, доця, благенький", "очікувати, вітер, обґрунтований"], a:2},
+  {q:"Емоційно забарвлені слова записано в рядку", opts:["розпізнавати, пізнання, свідомий", "возз’єднувати, перст, осоружний", "затримувати, книжка, похилений", "застопорити, зупинка, сміливий"], a:1},
+  {type:"match", q:"Увідповідніть групу лексики з прикладами.", left:["діалектизми", "архаїзми", "історизми", "неологізми"], opts:["чало, десниця", "легінь, маржина", "ретельно, спілка", "лаунж, біткойн", "половець, кріпак"], a:[1, 0, 4, 3], leftHead:"Група лексики", optsHead:"Приклади"},
+  {type:"match", q:"Увідповідніть групу лексики з прикладами.", left:["діалектизми", "архаїзми", "історизми", "неологізми"], opts:["осавул, шеляг", "вічко, чемність", "дзиґарі, ректи", "інсайдер, пілатес", "бараболя, бузько"], a:[4, 2, 0, 3], leftHead:"Група лексики", optsHead:"Приклади"},
+  {type:"match", q:"Увідповідніть іншомовне слово з його власне українським відповідником.", left:["нівелювати", "дистилювати", "асимілювати", "репродукувати"], opts:["вирівнювати", "відтворювати", "уподібнювати", "занепадати", "очищувати"], a:[0, 4, 2, 1], leftHead:"Іншомовне слово", optsHead:"Власне українське слово"},
+  {type:"match", q:"Увідповідніть іншомовне слово з його власне українським відповідником.", left:["абсолютний", "адекватний", "актуальний", "екстрений"], opts:["відповідний", "нагальний", "цілковитий", "нормативний", "невідкладний"], a:[2, 0, 1, 4], leftHead:"Іншомовне слово", optsHead:"Власне українське слово"},
+  {type:"match", q:"Увідповідніть іншомовне слово з його власне українським відповідником.", left:["індиферентність", "компенсація", "консолідація", "концентрація"], opts:["об’єднання", "байдужість", "свідомість", "відшкодування", "скупчення"], a:[1, 3, 0, 4], leftHead:"Іншомовне слово", optsHead:"Власне українське слово"},
+  {q:"Прочитайте речення з пропущеними словами.<br><i>Звичайно ж, ______ людина має почуття міри, її властивий ______ рівень культури.</i><br>Правильним є варіант послідовного заповнення пропусків у рядку", opts:["тактовна, великий", "тактовна, високий", "тактична, великий", "тактична, високий"], a:1},
+  {q:"Прочитайте речення з пропущеними словами.<br><i>Навчання в школі ______ важливу роль у житті ______ людини.</i><br>Правильним є варіант послідовного заповнення пропусків у рядку", opts:["грає, будь-якої", "грає, любої", "відіграє, будь-якої", "відіграє, любої"], a:2},
+  {q:"Прочитайте речення з пропущеними словами.<br><i>Я ______, що до мене добре ______ мої однокласники.</i><br>Правильним є варіант послідовного заповнення пропусків у рядку", opts:["вважаю, ставляться", "рахую, ставляться", "вважаю, відносяться", "рахую, відносяться"], a:0},
+  {q:"Прочитайте речення з пропущеними словами.<br><i>Наш колектив проводить рекламну ______ з метою популяризації здорового ______ життя.</i><br>Правильним є варіант послідовного заповнення пропусків у рядку", opts:["компанію, способу", "компанію, образу", "кампанію, способу", "кампанію, образу"], a:2},
+  {q:"Прочитайте речення з пропущеними словами.<br><i>Вихід актриси на сцену був дуже ______, її ______ дарувала тепло глядачам.</i><br>Правильним є варіант послідовного заповнення пропусків у рядку", opts:["ефектним, усмішка", "ефектним, посмішка", "ефективним, усмішка", "ефективним, посмішка"], a:0},
+];
+
+// ============================================================
+// ДЗ: підтримує і "одне число" (?hw=35 — почати з №35 і до кінця),
+// і "список/діапазон" (?hw=2-5,10-12 — показати ЛИШЕ ці завдання,
+// під їхніми справжніми номерами).
+// ============================================================
+function parseHwSpec_(raw){
+  if(!raw) return null;
+  raw = raw.trim()
+    .replace(/[\u2010-\u2015\u2212]/g, '-')
+    .replace(/[\u00A0\u202F]/g, ' ');
+  if(/^\d+$/.test(raw)){
+    return { type: 'from', start: parseInt(raw, 10) };
+  }
+  const set = new Set();
+  raw.split(',').forEach(function(part){
+    part = part.trim();
+    if(!part) return;
+    const m = part.match(/^(\d+)\s*-\s*(\d+)$/);
+    if(m){
+      let a = parseInt(m[1],10), b = parseInt(m[2],10);
+      if(a > b){ const t=a; a=b; b=t; }
+      for(let n=a; n<=b; n++) set.add(n);
+    } else {
+      const n = parseInt(part,10);
+      if(!isNaN(n)) set.add(n);
+    }
+  });
+  return set.size ? { type: 'subset', numbers: Array.from(set).sort(function(a,b){return a-b;}) } : null;
+}
+
+const _hwParam = new URLSearchParams(location.search).get('hw');
+const _hwSpec = parseHwSpec_(_hwParam);
+
+let QUESTIONS = ALL_QUESTIONS;
+let _hwStartIdx = 0;
+if(_hwSpec){
+  if(_hwSpec.type === 'subset'){
+    const filtered = _hwSpec.numbers
+      .map(function(n){ return ALL_QUESTIONS[n-1] ? Object.assign({origIndex: n-1}, ALL_QUESTIONS[n-1]) : null; })
+      .filter(Boolean);
+    if(filtered.length) QUESTIONS = filtered;
+  } else if(_hwSpec.type === 'from'){
+    if(_hwSpec.start >= 1 && _hwSpec.start <= ALL_QUESTIONS.length){
+      _hwStartIdx = _hwSpec.start - 1;
+    }
+  }
+}
+
+const LETTERS = ["А","Б","В","Г","Д"];
+
+// --- Telegram reporting config ---
+
+// Адреса вашого Apps Script веб-застосунку (закінчується на /exec).
+const LOG_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyDGcDVtwD0L8WW0zDIsXwYwwf6zp4XzmofzdI0wU-AhhfZIXbH2lOHquNSHI8cKRc7/exec";
+
+// Тихо надсилає результат у Google-таблицю (для кнопок-учнів у боті).
+// Якщо це не спрацює — на роботу тесту й на сповіщення вчителю це не вплине.
+function logToSheet(payload){
+  try{
+    return fetch(LOG_WEBAPP_URL, {
+      method: 'POST',
+      headers: {'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify(payload)
+    }).then(resp => resp.ok).catch(()=>false);
+  }catch(e){
+    return Promise.resolve(false);
+  }
+}
+
+let qIdx = 0;
+let answers = {};
+let flags = {}; // { questionIndex: true } — учень позначив питання як незрозуміле
+let studentName = "";
+let started = false;
+let reportSent = false;
+let finished = false;
+let matchDraft = {}; // { questionIndex: [picks] } — чернетка відповіді на завдання на відповідність
+let reviewMode = false; // true, коли сторінку відкрито за посиланням "розбір відповідей"
+
+// ============================================================
+// ЗБЕРЕЖЕННЯ ПРОГРЕСУ (щоб не пропадало, якщо зникне інтернет)
+// Ключ прив'язаний до сторінки й імені учня, тож прогрес з одного
+// тесту не змішається з іншим.
+// ============================================================
+function progressKey_(){
+  return 'quizProgress::' + location.pathname + '::' + studentName;
+}
+function saveProgress_(){
+  try{
+    localStorage.setItem(progressKey_(), JSON.stringify({
+      answers, flags, matchDraft, qIdx, finished, hwParam: _hwParam || '', ts: Date.now()
+    }));
+  }catch(e){ /* сховище недоступне (приватний режим тощо) — просто не збережеться */ }
+}
+function loadProgress_(){
+  try{
+    const raw = localStorage.getItem(progressKey_());
+    if(!raw) return null;
+    const data = JSON.parse(raw);
+    if((data.hwParam || '') !== (_hwParam || '')) return null; // інше завдання — не відновлюємо
+    return data;
+  }catch(e){ return null; }
+}
+function clearProgress_(){
+  try{ localStorage.removeItem(progressKey_()); }catch(e){}
+}
+
+const quizArea = document.getElementById('quizArea');
+document.getElementById('totalTag').textContent = QUESTIONS.length + " завдань";
+
+// [[текст]] у варіанті відповіді перетворюється на <u>текст</u>
+function renderOpt(o){
+  return o.replace(/\[\[([^\]]+)\]\]/g, '<u>$1</u>');
+}
+
+function scoreOverall(){
+  let correct = 0, answered = 0;
+  QUESTIONS.forEach((_,i)=>{
+    const rec = answers[i];
+    if(rec){ answered++; if(rec.correct) correct++; }
+  });
+  return {correct, answered, total: QUESTIONS.length};
+}
+
+async function getStoredName(){
+  try{
+    const result = await window.storage.get('student_name');
+    return result ? result.value : null;
+  }catch(e){
+    return null;
+  }
+}
+
+async function setStoredName(name){
+  try{
+    await window.storage.set('student_name', name);
+  }catch(e){
+    // сховище недоступне — ім'я просто не запам'ятається між сесіями
+  }
+}
+
+async function clearStoredName(){
+  try{
+    await window.storage.delete('student_name');
+  }catch(e){}
+}
+
+// ---- Посилання "розбір відповідей" ----
+// Кодує відповіді учня прямо в URL цієї ж сторінки: ?review=1&name=...&ans=0-0,2-1,5-3,...
+function buildReviewLink(){
+  const pairs = [];
+  QUESTIONS.forEach((_,i)=>{
+    const rec = answers[i];
+    if(rec) pairs.push(i + '-' + (rec.picks ? rec.picks.join('.') : rec.picked));
+  });
+  const ansStr = pairs.join(',');
+  const flagStr = Object.keys(flags).filter(i=>flags[i]).join(',');
+  const base = location.origin + location.pathname;
+  let url = `${base}?review=1&name=${encodeURIComponent(studentName)}&ans=${ansStr}`;
+  if(flagStr) url += `&flags=${flagStr}`;
+  if(_hwParam) url += `&hw=${encodeURIComponent(_hwParam)}`;
+  return url;
+}
+
+// Розпізнає посилання розбору й заповнює answers/studentName з нього
+function parseReviewParam(){
+  const params = new URLSearchParams(location.search);
+  if(params.get('review') !== '1') return false;
+  const name = params.get('name');
+  const ansParam = params.get('ans');
+  if(!ansParam) return false;
+
+  studentName = name || 'Учень';
+  answers = {};
+  ansParam.split(',').forEach(pair=>{
+    const [idxStr, valStr] = pair.split('-');
+    const i = Number(idxStr);
+    if(Number.isNaN(i) || i < 0 || i >= QUESTIONS.length || valStr === undefined) return;
+    const qq = QUESTIONS[i];
+    if(qq.type === 'match'){
+      const picks = valStr.split('.').map(Number);
+      if(picks.length === qq.a.length && picks.every(n=>!Number.isNaN(n))){
+        answers[i] = {picks, picked: valStr, correct: picks.every((pk,k)=>pk === qq.a[k])};
+      }
+    } else {
+      const picked = Number(valStr);
+      if(!Number.isNaN(picked)) answers[i] = {picked, correct: picked === qq.a};
+    }
+  });
+
+  flags = {};
+  const flagsParam = params.get('flags');
+  if(flagsParam){
+    flagsParam.split(',').forEach(s=>{
+      const i = Number(s);
+      if(!Number.isNaN(i)) flags[i] = true;
+    });
+  }
+
+  started = true;
+  reviewMode = true;
+  qIdx = 0;
+  return true;
+}
+
+function renderNameScreen(prefill){
+  quizArea.innerHTML = `
+    <div class="name-screen">
+      <label for="nameInput">Як тебе звати?</label>
+      <input type="text" id="nameInput" placeholder="Ім'я" autocomplete="off" value="${prefill ? prefill.replace(/"/g,'&quot;') : ''}">
+      <button class="btn primary" id="startBtn" style="width:100%;justify-content:center;">Почати тест</button>
+    </div>
+  `;
+  const input = document.getElementById('nameInput');
+  const startBtn = document.getElementById('startBtn');
+  input.focus();
+  const go = async ()=>{
+    const val = input.value.trim();
+    studentName = val || "Без імені";
+    await setStoredName(studentName);
+    started = true;
+    qIdx = 0;
+    renderQuiz();
+  };
+  startBtn.onclick = go;
+  input.addEventListener('keydown', (e)=>{ if(e.key==='Enter') go(); });
+}
+
+async function sendTelegramReport(){
+  const {correct, total, answered} = scoreOverall();
+  const wrongList = [];
+  const flaggedList = [];
+  QUESTIONS.forEach((_,i)=>{
+    const rec = answers[i];
+    const num = (QUESTIONS[i].origIndex !== undefined ? QUESTIONS[i].origIndex : i) + 1;
+    if(rec && !rec.correct) wrongList.push(num);
+    if(flags[i]) flaggedList.push(num);
+  });
+
+  const reviewLink = buildReviewLink();
+  const statusEl = document.getElementById('sendStatus');
+
+  const ok = await logToSheet({
+    type: "quiz_result",
+    student: studentName,
+    testName: "Лексикологія",
+    correct, answered, total,
+    wrongList,
+    flaggedList,
+    reviewLink
+  });
+
+  if(ok){
+    reportSent = true;
+    clearProgress_();
+    if(statusEl){ statusEl.textContent = 'Результат надіслано вчителю ✓'; statusEl.className = 'send-status ok'; }
+  } else if(statusEl){
+    statusEl.innerHTML = 'Не вдалося надіслати результат (перевірте інтернет). Прогрес збережено, спробуйте ще раз.<br><button class="btn ghost small" id="retrySendBtn" style="margin-top:8px;">Спробувати ще раз</button>';
+    statusEl.className = 'send-status bad';
+    const retryBtn = document.getElementById('retrySendBtn');
+    if(retryBtn) retryBtn.onclick = ()=>{
+      statusEl.textContent = 'Надсилаємо результат...';
+      statusEl.className = 'send-status';
+      sendTelegramReport();
+    };
+  }
+}
+
+function matchAnswerStr(q){
+  return q.a.map((x,i)=> (i+1) + '–' + LETTERS[x]).join(', ');
+}
+
+function renderMatchBody(q, rec){
+  const locked = !!rec || reviewMode;
+  const picks = rec ? rec.picks : (matchDraft[qIdx] || q.left.map(()=>-1));
+  const allPicked = picks.every(v=>v >= 0);
+  return NMM.render({
+    left: q.left, opts: q.opts.map(function(o){ return renderOpt(o); }),
+    picks: picks, key: q.a, mode: locked ? 'view' : 'edit', letters: LETTERS,
+    leftHead: q.leftHead || 'Група', optsHead: q.optsHead || 'Приклад', qid: qIdx
+  }) + (locked ? '' : `<button class="btn primary" id="checkBtn" style="margin-top:16px;" ${allPicked?'':'disabled'}>Перевірити</button>`);
+}
+
+function renderQuiz(){
+  document.getElementById('reviewBanner').classList.toggle('show', reviewMode);
+
+  if(!started){ renderNameScreen(); return; }
+
+  const total = QUESTIONS.length;
+
+  if(qIdx >= total || finished){
+    const {correct, answered} = scoreOverall();
+    quizArea.innerHTML = `
+      <div class="done-screen">
+        <div class="ring"><div class="big">${correct}/${answered}</div></div>
+        <p class="sub" style="margin:0 auto 4px;">${studentName} · Лексикологія · відповідано ${answered} з ${total}</p>
+        ${reviewMode ? '' : `<div class="send-status" id="sendStatus">Надсилаємо результат...</div>
+        <button class="btn primary" id="restartBtn" style="margin-top:14px;">Пройти ще раз</button>`}
+      </div>`;
+    if(!reviewMode){
+      document.getElementById('restartBtn').onclick = ()=>{
+        answers = {}; flags = {}; matchDraft = {};
+        qIdx = 0; reportSent = false; finished = false;
+        clearProgress_();
+        renderQuiz();
+      };
+      saveProgress_();
+      if(!reportSent){
+        sendTelegramReport();
+      }
+    }
+    return;
+  }
+
+  const q = QUESTIONS[qIdx];
+  const rec = answers[qIdx];
+  const {correct, answered} = scoreOverall();
+  const isFlagged = !!flags[qIdx];
+
+  let segs = '';
+  QUESTIONS.forEach((_,i)=>{
+    const r = answers[i];
+    let cls = i===qIdx ? 'current' : (r ? (r.correct?'done-correct':'done-wrong') : '');
+    if(flags[i]) cls += ' flagged';
+    segs += `<div class="seg ${cls}" data-i="${i}"></div>`;
+  });
+
+  const canGoNext = rec || reviewMode;
+  const isMatch = q.type === 'match';
+  const ansStr = isMatch ? matchAnswerStr(q) : LETTERS[q.a];
+  const optionsHtml = isMatch ? renderMatchBody(q, rec) : `<div class="options">
+      ${q.opts.map((o,i)=>`
+        <button class="opt" data-i="${i}" ${(rec||reviewMode)?'disabled':''}>
+          <span class="tile"><span>${LETTERS[i]}</span></span><span>${renderOpt(o)}</span>
+        </button>`).join('')}
+    </div>`;
+
+  quizArea.innerHTML = `
+    <div class="progress-row">
+      <div class="qnum">${studentName} · Питання ${qIdx+1} з ${total}</div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        ${!reviewMode ? `<button id="flagBtn" type="button" title="Позначити, якщо незрозуміло" style="background:${isFlagged?'#FFE27A':'none'};border:none;cursor:pointer;font-size:13px;line-height:1;padding:4px 7px;border-radius:8px;opacity:${isFlagged?'1':'0.3'};">❓</button>` : ''}
+        <div class="score">${correct}/${answered||0}</div>
+      </div>
+    </div>
+    ${reviewMode && isFlagged ? `<p class="sub" style="color:#B8860B;font-weight:700;margin:0 0 6px;">❓ Учень позначив це питання як незрозуміле</p>` : ''}
+    <div class="segbar">${segs}</div>
+    <p class="qtext">${q.q}</p>
+    ${optionsHtml}
+    <div class="feedback ${rec ? 'show '+(rec.correct?'ok':'bad') : (reviewMode ? 'show bad' : '')}" id="fb">
+      ${rec
+        ? (rec.correct ? `<span><b>Правильно.</b> Відповідь — ${ansStr}.</span>` : `<span>Правильна відповідь — ${ansStr}.</span>`)
+        : (reviewMode ? `<span>Учень не відповів. Правильна відповідь — ${ansStr}.</span>` : '')}
+    </div>
+    <div class="nav-row">
+      <button class="btn ghost" id="prevBtn" ${qIdx===0?'disabled':''}>← Назад</button>
+      <button class="btn primary" id="nextBtn" ${canGoNext?'':'disabled'}>${qIdx===total-1?'До результату':'Далі →'}</button>
+    </div>
+    ${reviewMode ? '' : `
+    <div class="reset-row">
+      <button class="btn ghost small" id="finishBtn">Завершити і надіслати результат</button>
+      <button class="btn ghost small" id="changeNameBtn">Змінити ім'я</button>
+    </div>`}
+  `;
+
+  if(rec){
+    quizArea.querySelectorAll('.opt').forEach((btn,i)=>{
+      const tile = btn.querySelector('.tile');
+      if(i===q.a){
+        btn.classList.add('correct');
+        tile.insertAdjacentHTML('beforeend', '<span class="badge ok">✓</span>');
+      } else if(i===rec.picked){
+        btn.classList.add('wrong');
+        tile.insertAdjacentHTML('beforeend', '<span class="badge no">✕</span>');
+      } else {
+        btn.classList.add('dim');
+      }
+    });
+  } else if(reviewMode){
+    quizArea.querySelectorAll('.opt').forEach((btn,i)=>{
+      const tile = btn.querySelector('.tile');
+      if(i===q.a){
+        btn.classList.add('correct');
+        tile.insertAdjacentHTML('beforeend', '<span class="badge ok">✓</span>');
+      } else {
+        btn.classList.add('dim');
+      }
+    });
+  }
+
+  quizArea.querySelectorAll('.opt').forEach(btn=>{
+    btn.onclick = ()=>{
+      if(reviewMode) return;
+      if(answers[qIdx]) return;
+      const picked = +btn.dataset.i;
+      answers[qIdx] = {picked, correct: picked===q.a};
+      saveProgress_();
+      renderQuiz();
+    };
+  });
+  if(isMatch && !rec && !reviewMode){
+    const mdraft = function(){ return (matchDraft[qIdx] || q.left.map(()=>-1)).slice(); };
+    NMM.bind(quizArea, {
+      place: function(k, l){ const cur = mdraft(); cur.forEach(function(v,i){ if(v === l) cur[i] = -1; }); cur[k] = l; matchDraft[qIdx] = cur; saveProgress_(); renderQuiz(); },
+      clear: function(k){ const cur = mdraft(); cur[k] = -1; matchDraft[qIdx] = cur; saveProgress_(); renderQuiz(); },
+      redraw: renderQuiz
+    });
+    const checkBtn = document.getElementById('checkBtn');
+    if(checkBtn) checkBtn.onclick = ()=>{
+      const picks = matchDraft[qIdx];
+      if(!picks || picks.some(v=>v<0)) return;
+      answers[qIdx] = {picks, picked: picks.join('.'), correct: picks.every((pk,k)=>pk === q.a[k])};
+      delete matchDraft[qIdx];
+      saveProgress_();
+      renderQuiz();
+    };
+  }
+  document.getElementById('prevBtn').onclick = ()=>{ qIdx--; saveProgress_(); renderQuiz(); };
+  document.getElementById('nextBtn').onclick = ()=>{ qIdx++; saveProgress_(); renderQuiz(); };
+  if(!reviewMode){
+    const flagBtn = document.getElementById('flagBtn');
+    if(flagBtn) flagBtn.onclick = ()=>{
+      flags[qIdx] = !flags[qIdx];
+      saveProgress_();
+      renderQuiz();
+    };
+    document.getElementById('finishBtn').onclick = ()=>{
+      const {answered} = scoreOverall();
+      const msg = answered===0
+        ? 'Ти ще не відповів на жодне питання. Завершити тест зараз?'
+        : `Завершити тест зараз і надіслати результат (відповідено на ${answered} із ${total})?`;
+      if(confirm(msg)){
+        finished = true;
+        saveProgress_();
+        renderQuiz();
+      }
+    };
+    document.getElementById('changeNameBtn').onclick = async ()=>{
+      await clearStoredName();
+      started = false;
+      renderNameScreen(studentName);
+    };
+  }
+  quizArea.querySelectorAll('.seg').forEach(d=>{
+    d.onclick = ()=>{ qIdx = +d.dataset.i; saveProgress_(); renderQuiz(); };
+  });
+}
+
+async function init(){
+  if(parseReviewParam()){
+    renderQuiz();
+    return;
+  }
+  const urlParams = new URLSearchParams(location.search);
+  const fromUrl = urlParams.get('student');
+  if(fromUrl){
+    studentName = fromUrl;
+    started = true;
+    const saved = loadProgress_();
+    if(saved){
+      answers = saved.answers || {};
+      flags = saved.flags || {};
+      matchDraft = saved.matchDraft || {};
+      qIdx = typeof saved.qIdx === 'number' ? saved.qIdx : _hwStartIdx;
+      finished = !!saved.finished;
+    } else {
+      qIdx = _hwStartIdx;
+    }
+    renderQuiz();
+    return;
+  }
+  const saved = await getStoredName();
+  if(saved){
+    studentName = saved;
+    started = true;
+  }
+  renderQuiz();
+}
+init();
+
+</script>
+<script src="memes.js"></script>
+<script src="pen.js"></script>
+<script id="hl-italic">
+/* Виділені слова в завданнях: жирні + курсив (великі «НЕ…», «ОКРІМ» та цифри лишаються просто жирними) */
+(function(){
+  function fix(root){
+    (root||document).querySelectorAll('b,strong').forEach(function(b){
+      if(b.dataset.hl) return; b.dataset.hl='1';
+      var t=b.textContent||'';
+      if(/[а-яіїєґa-z]/.test(t)) b.style.fontStyle='italic';
+    });
+  }
+  function start(){ fix(); try{ new MutationObserver(function(){ fix(); }).observe(document.body,{childList:true,subtree:true}); }catch(e){} }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+})();
+</script>
+</body>
+</html>
