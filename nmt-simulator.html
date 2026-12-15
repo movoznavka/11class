@@ -262,7 +262,7 @@ function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {'&':'&am
 function screenPick(){
   document.title='Симулятор НМТ · Українська мова';
   app.innerHTML = '<div class="card center"><h1>Симулятор НМТ</h1><p>Українська мова · пробне тестування</p><div class="vlist">' +
-    (window.NMT_LIST||[]).map(function(v){ return '<a href="?v='+v.id+(TEACHER?'&vchytel=1':'')+'">'+esc(v.title)+'</a>'; }).join('') + '</div></div>';
+    (window.NMT_LIST||[]).map(function(v){ return '<a href="?v='+v.id+(TEACHER?'&vchytel=1':'')+(URLP.get('student')?'&student='+encodeURIComponent(URLP.get('student')):'')+'">'+esc(v.title)+'</a>'; }).join('') + '</div></div>';
 }
 function screenName(){
   document.body.classList.add('plain');
@@ -675,6 +675,7 @@ function screenReview(){
 // -------- старт --------
 (function init(){
   if(REVIEW && VID){ loadVariant(VID,screenReview); return; }
+  if(AUTO && TEACHER){ screenPick(); return; }   // вчитель: сам обирає варіант
   if(AUTO){ screenName(); return; }
   loadVariant(VID,screenName);
 })();
