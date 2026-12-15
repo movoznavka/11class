@@ -744,6 +744,22 @@
   body[data-theme="halloween"] .kicker{ background:rgba(28,10,44,.6); }
   body[data-theme="independence"], body[data-theme="easter"], body[data-theme="women"],
   body[data-theme="vyshyvanka"], body[data-theme="school"]{ --glass:rgba(255,255,255,.74); }
+
+  /* --- Пілюлі в заголовку великого блока: «Відповідність» зліва, «Загальний тест» справа і яскравіший --- */
+  .block-pills{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-left:auto; }
+  .block-test-pill.match{ font-size:12px !important; padding:8px 14px !important; opacity:.92; }
+  .block-test-pill:not(.match).ready{
+    font-size:16px !important; font-weight:800 !important; letter-spacing:.02em;
+    padding:14px 28px !important;
+    outline:3px solid rgba(255,255,255,.7); outline-offset:2px;
+    box-shadow:0 12px 26px -10px rgba(19,33,59,.55), 0 0 0 6px rgba(255,255,255,.22) !important;
+    transform:scale(1);
+  }
+  .block-test-pill:not(.match).ready:hover{ transform:translateY(-3px) scale(1.03); box-shadow:0 16px 30px -10px rgba(19,33,59,.6), 0 0 0 8px rgba(255,255,255,.3) !important; }
+  @media (max-width:640px){
+    .block-pills{ width:100%; margin-left:0; justify-content:flex-start; }
+    .block-test-pill:not(.match).ready{ font-size:15px !important; padding:12px 22px !important; }
+  }
 </style>
 </head>
 <body>
@@ -1108,15 +1124,14 @@ function renderBlocks_(){
     <div class="block" data-blk="${BLK_KEY[block.name]||''}">
       <div class="block-header">
         <h2 class="block-title">${block.name}</h2>
-        ${generalTestPillHtml(block.generalTest)}
-        ${matchTestPillHtml(block.matchTest)}
+        <span class="block-pills">${matchTestPillHtml(block.matchTest)}${generalTestPillHtml(block.generalTest)}</span>
       </div>
       ${block.subgroups.map(sg => `
         <div class="subgroup">
           ${(sg.title || sg.generalTest || sg.matchTest) ? `
             <div class="subgroup-header">
               ${sg.title ? `<div class="subgroup-title">${sg.title}</div>` : '<span></span>'}
-              <span class="sg-pills">${subgroupTestPillHtml(sg.generalTest)}${subgroupMatchPillHtml(sg.matchTest)}</span>
+              <span class="sg-pills">${subgroupMatchPillHtml(sg.matchTest)}${subgroupTestPillHtml(sg.generalTest)}</span>
             </div>` : ''}
           <div class="grid">
             ${sg.items.map(it => `

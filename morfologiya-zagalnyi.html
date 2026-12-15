@@ -746,6 +746,8 @@ const BANK = [{"q": "Правильно написано всі прийменн
 const BLOCK_LESSONS = ["urok-chastka.html", "urok-chyslivnyk-chas.html", "urok-chyslivnyk-uzgodzhennya.html", "urok-chyslivnyk-vidminy.html", "urok-diyeprykmetnyk.html", "urok-diyeprysliv.html", "urok-diyeslovo-diyevidminy.html", "urok-diyeslovo-formy.html", "urok-diyeslovo-sposoby.html", "urok-imennyk-chyslo.html", "urok-imennyk-hrupy.html", "urok-imennyk-po-batkovi.html", "urok-imennyk-rid.html", "urok-imennyk-rodovyi.html", "urok-imennyk-vidminy.html", "urok-klychnyj-vidminok.html", "urok-pryimennyk.html", "urok-prykmetnyk-stupeni.html", "urok-prykmetnyk-sufiksy.html", "urok-prysliv.html", "urok-spoluchnyk.html", "urok-vyhuk.html", "urok-zaimennyk.html"];
 (function(){
   try{
+    const _q = new URLSearchParams(location.search);
+    if(_q.get('vchytel') === '1' || !_q.get('student')) return; // портал вчителя / без учня — усі теми
     const raw = localStorage.getItem('open_lessons'); if(!raw) return;
     const o = JSON.parse(raw); if(!o || !Array.isArray(o.list) || !o.list.length) return;
     const sp = new URLSearchParams(location.search).get('student');

@@ -783,6 +783,8 @@ const BANK = [{"type": "single", "q": "Лише словосполучення �
 const BLOCK_LESSONS = ["urok-chleny-druhoryadni.html", "urok-chleny-holovni.html", "urok-odnoridni-neodnoridni.html", "urok-odnoridni.html", "urok-odnoskladni.html", "urok-pryama-mova.html", "urok-skladne-bezspoluchnykovi.html", "urok-skladne-pidryadni.html", "urok-skladne-rizni-zvyazky.html", "urok-skladne-suryadni.html", "urok-slovospoluchennya.html", "urok-synonimiya-prosti-skladni.html", "urok-tyre-pidmet-prysudok.html", "urok-vidokremleni-dodatok.html", "urok-vidokremleni-obstavyna.html", "urok-vidokremleni-oznachennya.html", "urok-vidokremleni-porivnyalnyi-zvorot.html", "urok-vidokremleni-prykladka.html", "urok-vidokremleni-utochnennya.html", "urok-vstavni.html", "urok-vydy-rechennya.html", "urok-zvertannya.html"];
 (function(){
   try{
+    const _q = new URLSearchParams(location.search);
+    if(_q.get('vchytel') === '1' || !_q.get('student')) return; // портал вчителя / без учня — усі теми
     const raw = localStorage.getItem('open_lessons'); if(!raw) return;
     const o = JSON.parse(raw); if(!o || !Array.isArray(o.list) || !o.list.length) return;
     const sp = new URLSearchParams(location.search).get('student');

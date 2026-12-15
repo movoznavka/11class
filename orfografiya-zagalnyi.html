@@ -645,6 +645,8 @@ const BANK = [{"q": "Апостроф треба писати на місці п
 const BLOCK_LESSONS = ["urok-apostrof.html", "urok-cherguvannya-sk.html", "urok-cherguvannya-u-v.html", "urok-inshomovni-apostrof.html", "urok-inshomovni-myakyj-znak.html", "urok-inshomovni-podvoiennya.html", "urok-inshomovni-y-i.html", "urok-myakyj-znak.html", "urok-ne-z-chastynamy-movy.html", "urok-podvoiennya.html", "urok-prefiksy.html", "urok-skladni-imennyky.html", "urok-skladni-prykmetnyky.html", "urok-skladni-prysliv.html", "urok-sproshchennya.html", "urok-velyka-bukva.html"];
 (function(){
   try{
+    const _q = new URLSearchParams(location.search);
+    if(_q.get('vchytel') === '1' || !_q.get('student')) return; // портал вчителя / без учня — усі теми
     const raw = localStorage.getItem('open_lessons'); if(!raw) return;
     const o = JSON.parse(raw); if(!o || !Array.isArray(o.list) || !o.list.length) return;
     const sp = new URLSearchParams(location.search).get('student');
