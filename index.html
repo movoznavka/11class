@@ -757,12 +757,21 @@
     .block-pills{ width:100%; margin-left:0; justify-content:flex-start; }
     .block-test-pill:not(.match).ready{ font-size:14.5px !important; padding:11px 20px !important; }
   }
-.block[data-blk="nah"]{background:var(--card);border-radius:26px;padding:20px 20px 22px;box-shadow:0 18px 40px -26px rgba(19,33,59,.45);border:3px solid var(--c1-b);position:relative;margin-bottom:34px}
-.block[data-blk="nah"] .block-title::after{content:"щодня";display:inline-block;margin-left:10px;padding:3px 11px;border-radius:999px;background:var(--c1-b);color:#fff;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;vertical-align:middle}
-.nah-prog{margin:4px 0 14px;font-weight:700;font-size:15px}
-.nah-prog .bar{height:9px;border-radius:99px;background:rgba(0,0,0,.1);overflow:hidden;margin-top:7px}
-.nah-prog .bar i{display:block;height:100%;background:var(--c1-b);border-radius:99px}
-.nah-go{display:block;text-align:center;margin-top:12px;padding:15px 18px;border-radius:16px;background:var(--c1-b);color:#fff!important;font-weight:800;font-size:17px;text-decoration:none}
+/* Наголоси: вузька горизонтальна плашка, як «Тексти» */
+  .block[data-blk="nah"] .grid{ grid-template-columns:1fr; justify-items:center; }
+  .block[data-blk="nah"] .card-wrap{ width:100%; max-width:460px; }
+  .block[data-blk="nah"] .card{
+    display:grid; grid-template-columns:auto 1fr auto; grid-template-rows:auto auto;
+    column-gap:14px; row-gap:6px; align-items:center; padding:14px 20px;
+  }
+  .block[data-blk="nah"] .card-top{ display:contents; }
+  .block[data-blk="nah"] .tile{ grid-column:1; grid-row:1 / span 2; }
+  .block[data-blk="nah"] .card-title{ grid-column:2; grid-row:1; align-self:end; }
+  .block[data-blk="nah"] .card-sub{ grid-column:2; grid-row:2; align-self:start; }
+  .block[data-blk="nah"] .status{ grid-column:3; grid-row:1; justify-self:end; align-self:end; }
+  .block[data-blk="nah"] .nah-prog{grid-column:1 / -1;grid-row:3;margin:4px 0 0;font-weight:700;font-size:13px;color:var(--ink)}
+  .nah-prog .bar{height:7px;border-radius:99px;background:rgba(0,0,0,.12);overflow:hidden;margin-top:5px}
+  .nah-prog .bar i{display:block;height:100%;background:var(--c1-b);border-radius:99px}
 </style>
 </head>
 <body>
@@ -826,7 +835,7 @@ const BLOCKS = [
     name: "Наголоси",
     subgroups: [
       { title: null, items: [
-        {icon: "Н", status: "ready", title: "Наголоси", desc: "Вчи по кілька слів щодня й проходь тест — він повторює слова з помилками",
+        {icon: "Н", status: "ready", title: "Наголоси", desc: "Вчи слова щодня й проходь тест",
           href: "https://movoznavka.github.io/11class/naholosy-kartky.html",
           test: {status: "ready", href: "https://movoznavka.github.io/11class/naholosy-test.html"}}
       ]}
@@ -1395,15 +1404,11 @@ function appendStudentParam_(href, name){
 }
 
 function paintNah_(name){
-  const blk = document.querySelector('.block[data-blk="nah"]'); if(!blk) return;
+  const wrap = document.querySelector('.block[data-blk="nah"] .card-wrap'); if(!wrap) return;
   let n = 0; try{ const r = JSON.parse(localStorage.getItem('nh_state::'+(name||''))||'null'); if(r&&r.learned) n = Object.keys(r.learned).length; }catch(e){}
-  const old = blk.querySelector('.nah-prog'); if(old) old.remove();
-  const old2 = blk.querySelector('.nah-go'); if(old2) old2.remove();
   const pr = document.createElement('div'); pr.className='nah-prog';
   pr.innerHTML = 'Вивчено слів: '+n+' із 143<div class="bar"><i style="width:'+Math.round(n/143*100)+'%"></i></div>';
-  blk.querySelector('.block-header').after(pr);
-  const t = blk.querySelector('.test-pill');
-  if(t){ const g = document.createElement('a'); g.className='nah-go'; g.href=t.getAttribute('href'); g.textContent='📝 Пройти тест з наголосів'; blk.appendChild(g); t.style.display='none'; }
+  const card = wrap.querySelector('.card'); const o2 = card.querySelector('.nah-prog'); if(o2) o2.remove(); card.appendChild(pr);
 }
 const ALWAYS_OPEN = ["https://movoznavka.github.io/11class/naholosy-kartky.html","https://movoznavka.github.io/11class/naholosy-test.html"];
 function applyAccessAndRender_(studentCode, allowed, displayName){
