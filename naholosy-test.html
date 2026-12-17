@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Наголоси · Тест</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#D0E9FC;--bg-soft:#E4F2FC;--card:#FFFFFF;--ink:#13213B;--ink-soft:#6478A0;--line:rgba(19,33,59,0.08);
+--c1-a:#93C5FD;--c1-b:#1D4ED8;--c1-sh:rgba(29,78,216,0.45);--c3-a:#5FE0A8;--c3-b:#17A863;--c2-b:#E5484D;--c4-a:#FFB86C;--c4-b:#F5820D;
+--correct-bg:#E6F8EE;--correct-ink:#128A54;--wrong-bg:#FDECEC;--wrong-ink:#D8393E}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;min-height:100vh;padding:28px 16px 90px}
+.wrap{max-width:760px;margin:0 auto}
+.topbar{padding-bottom:16px;margin-bottom:22px;border-bottom:1.5px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.kicker{font-family:'Manrope',sans-serif;font-weight:800;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);opacity:.55}
+.kicker.tag{opacity:.4}
+h1{font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(24px,5.6vw,36px);line-height:1.08;margin:0 0 18px;text-transform:uppercase}
+h1 .hl{color:var(--c1-b)}
+.card{background:var(--card);border-radius:28px;padding:24px 22px;box-shadow:0 20px 44px -28px rgba(19,33,59,.35);margin-bottom:16px}
+.tabs{display:flex;gap:10px;margin-bottom:14px}
+.tabs button{flex:1;padding:14px;border-radius:20px;border:none;background:var(--card);font-family:'Manrope',sans-serif;font-weight:800;font-size:14.5px;color:var(--ink-soft);cursor:pointer;box-shadow:0 8px 18px -14px rgba(19,33,59,.3)}
+.tabs button.on{background:linear-gradient(155deg,var(--c1-a),var(--c1-b));color:#fff;box-shadow:0 10px 20px -10px var(--c1-sh)}
+.stat{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.stat b{font-family:'Manrope',sans-serif;font-weight:800;font-size:22px}
+.stat span{color:var(--ink-soft);font-size:13.5px}
+.bar{height:10px;border-radius:99px;background:var(--bg-soft);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c3-a),var(--c3-b));border-radius:99px;transition:width .3s}
+.hint{color:var(--ink-soft);font-size:14px;line-height:1.55;margin:0 0 14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.filters button{padding:8px 14px;border-radius:999px;border:none;background:var(--bg-soft);color:var(--ink-soft);font-weight:700;font-size:13px;cursor:pointer;font-family:'Manrope',sans-serif}
+.filters button.on{background:var(--c1-b);color:#fff}
+.letter{font-family:'Manrope',sans-serif;font-weight:800;font-size:15px;color:var(--c1-b);margin:18px 0 8px}
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.w{border:2px solid transparent;background:var(--bg-soft);border-radius:14px;padding:8px 13px;font-size:16px;font-weight:600;cursor:pointer;color:var(--ink);font-family:'Inter',sans-serif;transition:transform .1s;line-height:1.2}
+.w:active{transform:scale(.96)}
+.w .s{color:var(--c2-b);font-weight:800}
+.w small{display:block;font-size:11px;color:var(--ink-soft);font-weight:600;margin-top:2px}
+.w.ok{background:var(--correct-bg);border-color:var(--c3-b);color:var(--correct-ink)}
+.w.ok .s{color:var(--correct-ink)}
+.w.ok::after{content:" ✓";font-weight:800}
+.w.back{border-color:var(--c4-b);background:#FFF1E0}
+.w.back::before{content:"↩ ";color:var(--c4-b);font-weight:800}
+.empty{color:var(--ink-soft);font-size:14px;padding:10px 2px}
+.btn{display:inline-block;padding:15px 22px;border:none;border-radius:20px;background:linear-gradient(155deg,var(--c1-a),var(--c1-b));color:#fff;font-family:'Manrope',sans-serif;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 12px 22px -12px var(--c1-sh)}
+.btn[disabled]{opacity:.45;cursor:default;box-shadow:none}
+.btn.ghost{background:var(--bg-soft);color:var(--c1-b);box-shadow:none}
+.bottombar{position:sticky;bottom:12px;display:flex;justify-content:center;margin-top:18px}
+.q-count{font-family:'Manrope',sans-serif;font-weight:800;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px}
+.q-word{font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(28px,8vw,42px);margin:6px 0 4px}
+.q-note{color:var(--ink-soft);font-size:14px;margin-bottom:14px;min-height:1px}
+.q-ask{color:var(--ink-soft);font-size:14px;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{border:2px solid transparent;background:var(--bg-soft);border-radius:18px;padding:15px 18px;font-size:19px;font-weight:600;text-align:left;cursor:pointer;font-family:'Inter',sans-serif;color:var(--ink)}
+.opt .s{color:var(--c1-b);font-weight:800}
+.opt.right{background:var(--correct-bg);border-color:var(--c3-b);color:var(--correct-ink)}
+.opt.right .s{color:var(--correct-ink)}
+.opt.wrong{background:var(--wrong-bg);border-color:var(--c2-b);color:var(--wrong-ink)}
+.opt.wrong .s{color:var(--wrong-ink)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:14px;font-weight:700;min-height:22px}
+.fb.ok{color:var(--correct-ink)}.fb.bad{color:var(--wrong-ink)}
+.score{font-family:'Manrope',sans-serif;font-weight:800;font-size:34px;margin:4px 0 6px}
+.res-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.res-list .w{cursor:default}
+.send{font-size:13.5px;margin-top:12px;color:var(--ink-soft)}
+.send.ok{color:var(--correct-ink)}.send.bad{color:var(--wrong-ink)}
+.name-row{display:flex;gap:10px;flex-wrap:wrap}
+.name-row input{flex:1;min-width:180px;padding:14px 16px;border-radius:16px;border:2px solid var(--line);font-size:16px;font-family:inherit}
+footer{text-align:center;margin-top:22px;font-size:12.5px;color:var(--ink-soft);font-weight:500}
+</style>
+<script src="page-theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><div class="kicker">Фонетика · Наголоси</div><div class="kicker tag" id="whoTag"></div></div>
+  <h1>Наголоси: <span class="hl">тест</span></h1>
+  <div id="app"></div>
+  <footer>@movoznavka</footer>
+</div>
+<script>
+/* Словник наголосів. Велика літера = наголошений голосний. Дві великі літери — допустимі обидва наголоси.
+   Примітка в дужках: слово(примітка_через_підкреслення). Щоб додати слово — допиши в рядок літери. */
+const RAW = [["А", ["алфАвіт"]], ["Б", ["бЕшкет", "близькИй", "болотИстий", "борОдавка", "босОніж", "бОязнь", "бурштинОвий"]], ["В", ["вАги", "вантажІвка", "видАння", "вИзвольний", "вИпадок", "вирАзний", "вИсіти", "відвезтИ", "віднестИ", "вІрші", "вітчИм"]], ["Г", ["глядАч", "горошИна", "граблІ", "гуртОжиток"]], ["Д", ["данИна", "дАно", "децимЕтр", "джерелО", "діалОг", "добовИй", "добУток", "довезтИ", "довІдник", "дОнька", "дочкА", "дрОва"]], ["Е", ["експЕрт"]], ["Ж", ["жалюзІ"]], ["З", ["завдАння", "завезтИ", "зАгадка", "закінчИти", "залишИти", "занестИ", "заробІток", "зрУчний", "зубОжіння"]], ["І", ["індУстрія"]], ["К", ["кАмбала", "каталОг", "квартАл", "кИшка", "кіломЕтр", "кінчИти", "кОлія", "корИсний", "котрИй", "кропивА", "кулінАрія", "кУрятина"]], ["Л", ["лАте", "листопАд", "літОпис", "лЮстро"]], ["М", ["мАбУть", "мерЕжа", "металУргія", "мілімЕтр"]], ["Н", ["навчАння", "нанестИ", "напІй", "нАскрізний", "нАчинка", "ненАвидіти", "ненАвисть", "нестИ", "новИй"]], ["О", ["обіцЯнка", "обрУч", "одинАдцять", "одноразОвий", "ознАка", "Олень", "отАман", "Оцет"]], ["П", ["партЕр", "перевезтИ", "перевестИ", "перелЯк", "піалА", "пІдлітковий", "пізнАння", "пітнИй", "піцЕрія", "пОдруга", "пОмИлка", "понЯття", "порядкОвий", "посерЕдині", "промІжок", "псевдонІм"]], ["Р", ["рАзом", "рЕмінь", "рЕшето", "рИнковий", "рівнИна", "рукОпис", "руслО"]], ["С", ["сантимЕтр", "серЕдина", "симетрІя", "сільськогосподАрський", "сімдесЯт", "слИна", "соломИнка", "стовідсОтковий", "стрибАти"]], ["Т", ["текстовИй", "течІя", "тУлуб"]], ["У", ["украЇнський", "уподОбання", "урочИстий", "усерЕдині"]], ["Ф", ["фартУх", "фаховИй", "фенОмен", "фОльга", "фОрзац"]], ["Х", ["хАос(у_міфології:_стихія)", "хаОс(безлад)"]], ["Ц", ["цАрина", "цЕнтнер", "ціннИк"]], ["Ч", ["чарівнИй", "черговИй", "читАння", "чорнОзем", "чорнОслив", "чотирнАдцять"]], ["Ш", ["шовкОвий"]], ["Щ", ["щЕлепа", "щИпці"]], ["Я", ["ярмаркОвий"]]];
+const LOG_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyDGcDVtwD0L8WW0zDIsXwYwwf6zp4XzmofzdI0wU-AhhfZIXbH2lOHquNSHI8cKRc7/exec";
+const TEST_NAME = "Наголоси";
+const PAGE_CARDS = 'naholosy-kartky.html', PAGE_TEST = 'naholosy-test.html';
+const goto = (page)=>{ location.href = page + location.search; };
+const VOW = "аеєиіїоуюя", VOWU = "АЕЄИІЇОУЮЯ";
+const P = new URLSearchParams(location.search);
+const TEACHER = P.get('vchytel') === '1';
+let student = (P.get('student') || '').trim();
+if(!student && !TEACHER){ try{ student = localStorage.getItem('nh_student') || ''; }catch(e){} }
+
+// --- розбір слів ---
+const GROUPS = RAW.map(g=>({letter:g[0], words:g[1].map(t=>{
+  const m = t.match(/^([^(]+)(?:\((.*)\))?$/); const raw = m[1], note = m[2] ? m[2].replace(/_/g,' ') : '';
+  const acc = []; for(let i=0;i<raw.length;i++) if(VOWU.indexOf(raw[i])>-1) acc.push(i);
+  return {id: raw.toLowerCase() + (note?'|'+note:''), base: raw.toLowerCase(), acc, note};
+})}));
+const ALL = [].concat(...GROUPS.map(g=>g.words));
+const BYID = {}; ALL.forEach(w=>BYID[w.id]=w);
+
+// відображення слова з наголосом
+const withStress = (w, mode) => w.base.split('').map((c,i)=> w.acc.indexOf(i)>-1
+  ? (mode==='caps' ? `<span class="s">${c.toUpperCase()}</span>` : `<span class="s">${c}&#769;</span>`) : c).join('');
+const variant = (w, pos) => w.base.split('').map((c,i)=> i===pos ? `<span class="s">${c.toUpperCase()}</span>` : c).join('');
+
+// --- стан (зберігається в браузері, окремо для кожного учня) ---
+const KEY = () => 'nh_state::' + (student||'-');
+let S = {learned:{}, back:{}};
+function load(){ try{ const r = JSON.parse(localStorage.getItem(KEY())||'null'); if(r) S = {learned:r.learned||{}, back:r.back||{}}; }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY(), JSON.stringify(S)); }catch(e){} }
+
+
+let view = 'start', quiz = null;
+const $app = document.getElementById('app');
+const learnedCount = () => ALL.filter(w=>S.learned[w.id]).length;
+function stat(){
+  const n = learnedCount(), tot = ALL.length;
+  return `<div class="card"><div class="stat"><b>Вивчено ${n} із ${tot}</b><span>${tot-n} ще вчити</span></div><div class="bar"><i style="width:${Math.round(n/tot*100)}%"></i></div></div>`;
+}
+function renderStart(){
+  const n = learnedCount(), pool = n || (TEACHER ? ALL.length : 0);
+  $app.innerHTML = stat() + `<div class="card">`+
+   (pool ? `<p class="hint" style="font-size:15px;color:var(--ink)">У тесті — слова, які ти позначив(ла) як вивчені${n?'':' (режим вчителя: усі слова)'}. За один раз — до 20 слів. Слово з помилкою повернеться на вивчення до карток.</p><button class="btn" id="go">Почати тест (${Math.min(pool,20)} з ${pool})</button>`
+    : `<p class="hint" style="font-size:15px;color:var(--ink)">Поки немає вивчених слів. Спочатку вивчи слова на картках і познач ті, що знаєш.</p>`)+
+   `<button class="link" id="toCards">📖 До карток зі словами</button></div>`;
+  document.getElementById('toCards').onclick = ()=>goto(PAGE_CARDS);
+  const g=document.getElementById('go'); if(g) g.onclick=startQuiz;
+}
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function startQuiz(){
+  let pool = ALL.filter(w=>S.learned[w.id]); if(!pool.length && TEACHER) pool = ALL.slice();
+  if(!pool.length){ renderStart(); return; }
+  const picked = shuffle(pool).slice(0,20);
+  quiz = {list: picked.map(w=>{
+    const vs = []; for(let i=0;i<w.base.length;i++) if(VOW.indexOf(w.base[i])>-1) vs.push(i);
+    const wrong = shuffle(vs.filter(i=>w.acc.indexOf(i)<0)).slice(0,3);
+    const right = w.acc[Math.floor(Math.random()*w.acc.length)];
+    return {w, opts: shuffle([right].concat(wrong)), right};
+  }), i:0, res:[], sent:false};
+  view = 'quiz'; render();
+}
+function renderQuiz(){
+  const q = quiz.list[quiz.i], n = quiz.list.length;
+  $app.innerHTML = stat() + `<div class="card"><div class="q-count">Слово ${quiz.i+1} із ${n}</div>
+    <div class="q-word">${q.w.base}</div><div class="q-note">${q.w.note||''}</div>
+    <p class="q-ask">Обери, де правильно стоїть наголос (велика літера):</p>
+    <div class="opts">${q.opts.map((p,k)=>`<button class="opt" data-p="${p}">${variant(q.w,p)}</button>`).join('')}</div>
+    <div class="fb" id="fb"></div><div class="bottombar" id="nx" style="display:none"><button class="btn" id="next">${quiz.i+1<n?'Далі →':'Результат'}</button></div></div>`;
+  $app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const p = +b.dataset.p, ok = q.w.acc.indexOf(p)>-1;
+    $app.querySelectorAll('.opt').forEach(x=>{ x.disabled=true; const xp=+x.dataset.p; if(q.w.acc.indexOf(xp)>-1) x.classList.add('right'); else if(x===b) x.classList.add('wrong'); });
+    const fb = document.getElementById('fb');
+    fb.className = 'fb ' + (ok?'ok':'bad');
+    fb.innerHTML = ok ? 'Правильно! ✓' : 'Ні. Правильно: ' + withStress(q.w,'caps') + ' — слово повернеться на вивчення';
+    quiz.res.push({id:q.w.id, ok}); 
+    document.getElementById('nx').style.display = 'flex';
+    document.getElementById('next').onclick = ()=>{ if(quiz.i+1<n){ quiz.i++; renderQuiz(); } else finishQuiz(); };
+  });
+}
+function finishQuiz(){
+  quiz.res.forEach(r=>{ if(!r.ok){ delete S.learned[r.id]; S.back[r.id]=1; } });
+  save(); view = 'res'; render(); sendReport();
+}
+function renderRes(){
+  const n = quiz.res.length, good = quiz.res.filter(r=>r.ok).length, bad = quiz.res.filter(r=>!r.ok);
+  $app.innerHTML = stat() + `<div class="card"><div class="q-count">Результат</div><div class="score">${good} із ${n}</div>
+    ${bad.length ? `<p class="hint">Ці слова повернулись на вивчення (на картках вони йдуть першими, з позначкою ↩):</p><div class="res-list">${bad.map(r=>`<span class="w back">${withStress(BYID[r.id])}</span>`).join('')}</div>` : `<p class="hint">Усі слова зараховано — вони лишаються вивченими. 🎉</p>`}
+    <div class="send" id="sendStatus"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn" id="toLearn">${bad.length?'Вчити слова з помилками':'До карток'}</button><button class="btn ghost" id="again">Ще тест</button></div></div>`;
+  document.getElementById('toLearn').onclick = ()=>goto(PAGE_CARDS);
+  document.getElementById('again').onclick = startQuiz;
+  paintSend();
+}
+// --- надсилання вчителю ---
+function logToSheet(payload){
+  try{ return fetch(LOG_WEBAPP_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).then(r=>r.ok).catch(()=>false); }
+  catch(e){ return Promise.resolve(false); }
+}
+function paintSend(){
+  const el = document.getElementById('sendStatus'); if(!el) return;
+  if(TEACHER){ el.textContent = 'Режим вчителя: результат не надсилається.'; return; }
+  if(quiz.sent===true){ el.textContent='Результат надіслано вчителю ✓'; el.className='send ok'; }
+  else if(quiz.sent==='fail'){ el.innerHTML='Не вдалося надіслати результат. <button class="btn ghost" id="retry" style="padding:8px 14px;font-size:13px">Спробувати ще</button>'; el.className='send bad'; document.getElementById('retry').onclick=()=>{ quiz.sent=false; paintSend(); sendReport(); }; }
+  else el.textContent='Надсилаємо результат…';
+}
+async function sendReport(){
+  if(TEACHER) return;
+  const n = quiz.res.length, good = quiz.res.filter(r=>r.ok).length;
+  const wrongList = quiz.res.filter(r=>!r.ok).map(r=>BYID[r.id].base + (BYID[r.id].note?' ('+BYID[r.id].note+')':''));
+  paintSend();
+  const ok = await logToSheet({type:'quiz_result', student, testName:TEST_NAME, correct:good, answered:n, total:n, wrongList, flaggedList:[], reviewLink:''});
+  quiz.sent = ok ? true : 'fail'; paintSend();
+}
+
+
+function render(){ if(view==='quiz') renderQuiz(); else if(view==='res') renderRes(); else renderStart(); window.scrollTo(0,0); }
+function renderName(){
+  $app.innerHTML = `<div class="card"><p class="hint" style="font-size:16px;color:var(--ink)">Введи своє прізвище та ім’я — щоб вчитель бачив твої результати.</p>
+  <div class="name-row"><input id="nm" placeholder="Прізвище Ім’я" autocomplete="name"><button class="btn" id="go">Почати</button></div></div>`;
+  const go=()=>{ const v=document.getElementById('nm').value.trim(); if(!v) return; student=v; try{localStorage.setItem('nh_student',v);}catch(e){} init(); };
+  document.getElementById('go').onclick=go; document.getElementById('nm').addEventListener('keydown',e=>{ if(e.key==='Enter') go(); });
+}
+function init(){ load(); document.getElementById('whoTag').textContent = TEACHER ? 'Вчитель' : student; view='start'; render(); }
+if(!student && !TEACHER) renderName(); else init();
+</script>
+</body>
+</html>
