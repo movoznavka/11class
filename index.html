@@ -771,6 +771,7 @@
   .block[data-blk="nah"] .status{ grid-column:3; grid-row:1; justify-self:end; align-self:end; }
   .block[data-blk="nah"] .nah-prog{grid-column:1 / -1;grid-row:3;margin:4px 0 0;font-weight:700;font-size:13px;color:var(--ink)}
   .nah-prog .bar{height:7px;border-radius:99px;background:rgba(0,0,0,.12);overflow:hidden;margin-top:5px}
+  .block[data-blk="nah"] .test-pill{ animation: hwGlow 1.6s ease-in-out infinite; }
   .nah-prog .bar i{display:block;height:100%;background:var(--c1-b);border-radius:99px}
 </style>
 </head>
@@ -835,7 +836,7 @@ const BLOCKS = [
     name: "Наголоси",
     subgroups: [
       { title: null, items: [
-        {icon: "Н", status: "ready", title: "Наголоси", desc: "Вчи слова щодня й проходь тест",
+        {icon: "Н", status: "ready", title: "Наголоси", desc: "",
           href: "https://movoznavka.github.io/11class/naholosy-kartky.html",
           test: {status: "ready", href: "https://movoznavka.github.io/11class/naholosy-test.html"}}
       ]}
