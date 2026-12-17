@@ -771,7 +771,10 @@
   .block[data-blk="nah"] .status{ grid-column:3; grid-row:1; justify-self:end; align-self:end; }
   .block[data-blk="nah"] .nah-prog{grid-column:1 / -1;grid-row:3;margin:4px 0 0;font-weight:700;font-size:13px;color:var(--ink)}
   .nah-prog .bar{height:7px;border-radius:99px;background:rgba(0,0,0,.12);overflow:hidden;margin-top:5px}
-  .block[data-blk="nah"] .test-pill{ animation: hwGlow 1.6s ease-in-out infinite; }
+  .block[data-blk="nah"] .test-pill:not(.nah-done){ animation: hwGlow 1.6s ease-in-out infinite; }
+  .nah-day{margin-top:9px;padding:8px 12px;border-radius:12px;font-weight:800;font-size:13.5px;line-height:1.35}
+  .nah-day.todo{background:#FFE9B8;color:#7A3B00}
+  .nah-day.done{background:#DDF5E4;color:#17663A}
   .nah-prog .bar i{display:block;height:100%;background:var(--c1-b);border-radius:99px}
 </style>
 </head>
@@ -1407,9 +1410,20 @@ function appendStudentParam_(href, name){
 function paintNah_(name){
   const wrap = document.querySelector('.block[data-blk="nah"] .card-wrap'); if(!wrap) return;
   let n = 0; try{ const r = JSON.parse(localStorage.getItem('nh_state::'+(name||''))||'null'); if(r&&r.learned) n = Object.keys(r.learned).length; }catch(e){}
+  let days = []; try{ days = JSON.parse(localStorage.getItem('nh_days::'+(name||''))||'[]'); }catch(e){}
+  const f = function(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+  const today = new Date(), doneToday = days.indexOf(f(today)) > -1;
+  let streak = 0, d = new Date(today); if(!doneToday) d.setDate(d.getDate()-1);
+  while(days.indexOf(f(d)) > -1){ streak++; d.setDate(d.getDate()-1); }
+  const card = wrap.querySelector('.card');
+  const st = card.querySelector('.status'); if(st){ st.textContent = '🔥 щодня'; }
+  const o2 = card.querySelector('.nah-prog'); if(o2) o2.remove();
   const pr = document.createElement('div'); pr.className='nah-prog';
-  pr.innerHTML = 'Вивчено слів: '+n+' із 143<div class="bar"><i style="width:'+Math.round(n/143*100)+'%"></i></div>';
-  const card = wrap.querySelector('.card'); const o2 = card.querySelector('.nah-prog'); if(o2) o2.remove(); card.appendChild(pr);
+  pr.innerHTML = 'Вивчено слів: '+n+' із 143<div class="bar"><i style="width:'+Math.round(n/143*100)+'%"></i></div>'
+    + '<div class="nah-day '+(doneToday?'done':'todo')+'">'+(doneToday ? '✅ Сьогодні тест пройдено' : '⏰ Сьогодні тест ще не пройдено — пройди!')+(streak?' · серія '+streak+' дн.':'')+'</div>';
+  card.appendChild(pr);
+  const tp = wrap.querySelector('.test-pill');
+  if(tp){ tp.classList.toggle('nah-done', doneToday); tp.textContent = doneToday ? '📝 Пройти тест ще раз' : '📝 Пройти тест сьогодні'; }
 }
 const ALWAYS_OPEN = ["https://movoznavka.github.io/11class/naholosy-kartky.html","https://movoznavka.github.io/11class/naholosy-test.html"];
 function applyAccessAndRender_(studentCode, allowed, displayName){
