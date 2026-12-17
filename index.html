@@ -757,6 +757,12 @@
     .block-pills{ width:100%; margin-left:0; justify-content:flex-start; }
     .block-test-pill:not(.match).ready{ font-size:14.5px !important; padding:11px 20px !important; }
   }
+.block[data-blk="nah"]{background:var(--card);border-radius:26px;padding:20px 20px 22px;box-shadow:0 18px 40px -26px rgba(19,33,59,.45);border:3px solid var(--c1-b);position:relative;margin-bottom:34px}
+.block[data-blk="nah"] .block-title::after{content:"щодня";display:inline-block;margin-left:10px;padding:3px 11px;border-radius:999px;background:var(--c1-b);color:#fff;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;vertical-align:middle}
+.nah-prog{margin:4px 0 14px;font-weight:700;font-size:15px}
+.nah-prog .bar{height:9px;border-radius:99px;background:rgba(0,0,0,.1);overflow:hidden;margin-top:7px}
+.nah-prog .bar i{display:block;height:100%;background:var(--c1-b);border-radius:99px}
+.nah-go{display:block;text-align:center;margin-top:12px;padding:15px 18px;border-radius:16px;background:var(--c1-b);color:#fff!important;font-weight:800;font-size:17px;text-decoration:none}
 </style>
 </head>
 <body>
@@ -820,7 +826,7 @@ const BLOCKS = [
     name: "Наголоси",
     subgroups: [
       { title: null, items: [
-        {icon: "Н", status: "ready", title: "Наголоси", desc: "Картки зі словами; тест — з вивчених слів",
+        {icon: "Н", status: "ready", title: "Наголоси", desc: "Вчи по кілька слів щодня й проходь тест — він повторює слова з помилками",
           href: "https://movoznavka.github.io/11class/naholosy-kartky.html",
           test: {status: "ready", href: "https://movoznavka.github.io/11class/naholosy-test.html"}}
       ]}
@@ -1126,7 +1132,7 @@ function matchTestPillHtml(test){
 }
 
 function renderBlocks_(){
-  const BLK_KEY = {"Фонетика":"phon","Орфографія":"orf","Лексикологія":"lex","Морфологія":"morf","Синтаксис і пунктуація":"syn","Тексти":"txt","НМТ":"nmt"};
+  const BLK_KEY = {"Наголоси":"nah","Фонетика":"phon","Орфографія":"orf","Лексикологія":"lex","Морфологія":"morf","Синтаксис і пунктуація":"syn","Тексти":"txt","НМТ":"nmt"};
   blocksEl.innerHTML = BLOCKS.map(block => `
     <div class="block" data-blk="${BLK_KEY[block.name]||''}">
       <div class="block-header">
@@ -1388,7 +1394,20 @@ function appendStudentParam_(href, name){
   return href + sep + 'student=' + encodeURIComponent(name);
 }
 
+function paintNah_(name){
+  const blk = document.querySelector('.block[data-blk="nah"]'); if(!blk) return;
+  let n = 0; try{ const r = JSON.parse(localStorage.getItem('nh_state::'+(name||''))||'null'); if(r&&r.learned) n = Object.keys(r.learned).length; }catch(e){}
+  const old = blk.querySelector('.nah-prog'); if(old) old.remove();
+  const old2 = blk.querySelector('.nah-go'); if(old2) old2.remove();
+  const pr = document.createElement('div'); pr.className='nah-prog';
+  pr.innerHTML = 'Вивчено слів: '+n+' із 143<div class="bar"><i style="width:'+Math.round(n/143*100)+'%"></i></div>';
+  blk.querySelector('.block-header').after(pr);
+  const t = blk.querySelector('.test-pill');
+  if(t){ const g = document.createElement('a'); g.className='nah-go'; g.href=t.getAttribute('href'); g.textContent='📝 Пройти тест з наголосів'; blk.appendChild(g); t.style.display='none'; }
+}
+const ALWAYS_OPEN = ["https://movoznavka.github.io/11class/naholosy-kartky.html","https://movoznavka.github.io/11class/naholosy-test.html"];
 function applyAccessAndRender_(studentCode, allowed, displayName){
+  allowed = (allowed || []).concat(ALWAYS_OPEN.filter(function(h){ return (allowed||[]).indexOf(h) === -1; }));
   const desc = document.getElementById('subDesc');
   if (desc) desc.remove();
 
@@ -1418,6 +1437,7 @@ function applyAccessAndRender_(studentCode, allowed, displayName){
       a.setAttribute('href', appendStudentParam_(h, displayName));
     }
   });
+  paintNah_(displayName);
   refreshVisibility_();
   markRepeat_();   // значки «Повторити» на картках, що лишились
 
