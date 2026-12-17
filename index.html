@@ -1420,10 +1420,10 @@ function paintNah_(name){
   const o2 = card.querySelector('.nah-prog'); if(o2) o2.remove();
   const pr = document.createElement('div'); pr.className='nah-prog';
   pr.innerHTML = 'Вивчено слів: '+n+' із 143<div class="bar"><i style="width:'+Math.round(n/143*100)+'%"></i></div>'
-    + '<div class="nah-day '+(doneToday?'done':'todo')+'">'+(doneToday ? '✅ Сьогодні тест пройдено' : '⏰ Сьогодні тест ще не пройдено — пройди!')+(streak?' · серія '+streak+' дн.':'')+'</div>';
+    + (doneToday ? '<div class="nah-day done">✅ Сьогодні тест пройдено'+(streak>1?' · серія '+streak+' дн.':'')+'</div>' : '');
   card.appendChild(pr);
   const tp = wrap.querySelector('.test-pill');
-  if(tp){ tp.classList.toggle('nah-done', doneToday); tp.textContent = doneToday ? '📝 Пройти тест ще раз' : '📝 Пройти тест сьогодні'; }
+  if(tp){ tp.classList.toggle('nah-done', doneToday); }
 }
 const ALWAYS_OPEN = ["https://movoznavka.github.io/11class/naholosy-kartky.html","https://movoznavka.github.io/11class/naholosy-test.html"];
 function applyAccessAndRender_(studentCode, allowed, displayName){
@@ -1746,10 +1746,12 @@ function showNamePicker_(studentCode, allowed, members){
   } else {
     const desc = document.getElementById('subDesc');
     if (desc) desc.remove();
-    document.querySelectorAll('.block').forEach(function(b){ b.remove(); });
+    // «Наголоси» відкриті для всіх, у кого є посилання; решту ховаємо
+    document.querySelectorAll('.block').forEach(function(b){ if (b.getAttribute('data-blk') !== 'nah') b.remove(); });
+    try{ paintNah_(''); }catch(e){}
     const msg = document.createElement('p');
     msg.className = 'sub';
-    msg.textContent = 'Це посилання недійсне. Зверніться до вчительки за новим.';
+    msg.textContent = 'Інші теми відкриває вчителька — для них потрібне персональне посилання.';
     document.querySelector('.wrap').appendChild(msg);
   }
 })();
