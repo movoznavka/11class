@@ -1309,6 +1309,7 @@ function noticeMark_(key){ try{ const a = noticeSeen_(); if (a.indexOf(key)<0){ 
 function paintNotice_(){
   if (document.body.classList.contains('teacher-mode') || !_allowed) return;
   const old = document.getElementById('noticeBox'); if (old) old.remove();
+  if (window.__progWait) return;
   const seen = noticeSeen_(), items = [];
   document.querySelectorAll('[data-testkey].homework').forEach(function(el){
     if (!isShown_(el) || el.getAttribute('href') === '#') return;
@@ -1366,6 +1367,7 @@ function applyHomework(map){
     const hw = map[el.getAttribute('data-testkey')];
     if(!hw) return;
     if (hwSlugDone_(el.getAttribute('data-testkey'), el)) return;   // результат уже надіслано
+    if (window.__progWait) return;   // чекаємо результати, щоб не блимало
     el.classList.add('homework');
     if(!el.querySelector('.hw-badge')){
       const span = document.createElement('span');
@@ -1660,12 +1662,22 @@ function loadProgress_(studentCode, displayName){
     const m = tk.match(/([^\/?#]+?)\.html/);
     return { k: m ? m[1].toLowerCase() : '' };
   }).filter(function(x){ return x.k; });
+  // Поки не прийшли результати учня, не підсвічуємо ДЗ і не показуємо сповіщення —
+  // інакше вони спалахують, а потім зникають (коли ДЗ уже виконано)
+  window.__progWait = true;
+  const progDone_ = function(){
+    window.__progWait = false;
+    if (_lastHomeworkMap) applyHomework(_lastHomeworkMap);
+    try{ paintNotice_(); }catch(e){}
+  };
+  setTimeout(function(){ if (window.__progWait) progDone_(); }, 5000);
   window.applyProgress = function(list){
     window.__results = (list || []).map(function(x){
       if (typeof x === 'string') x = { t: x, l: '' };
       return { n: (x.t || '').toString().toLowerCase().replace(/\s+/g, ' ').trim(), l: (x.l || '').toString().toLowerCase() };
     });
     computeProgress_();
+    if (window.__progWait) progDone_();
   };
   const sep = HOMEWORK_API_URL.indexOf('?') > -1 ? '&' : '?';
   const sc = document.createElement('script');
