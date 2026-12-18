@@ -15,7 +15,7 @@
     --ink-soft:#6478A0;
     --line: rgba(19,33,59,0.08);
 
-    --c1-a:#34D399; --c1-b:#047857; --c1-sh: rgba(4,120,87,0.45);
+    --c1-a:#93C5FD; --c1-b:#1D4ED8; --c1-sh: rgba(29,78,216,0.45);
     --c3-a:#5FE0A8; --c3-b:#17A863; --c3-sh: rgba(23,168,99,0.4);
     --c2-b:#E5484D;
     --c4-a:#FFB86C; --c4-b:#F5820D;
@@ -65,7 +65,7 @@
     box-shadow: 0 8px 18px -14px rgba(19,33,59,0.3);
   }
   .tab .dot{
-    width:22px;height:22px;border-radius:8px;background:rgba(4,120,87,.1);color:var(--c1-b);
+    width:22px;height:22px;border-radius:8px;background:rgba(29,78,216,.1);color:var(--c1-b);
     display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;
   }
   .tab.active{
@@ -79,7 +79,7 @@
     box-shadow: 0 20px 44px -28px rgba(19,33,59,0.35);
   }
 
-  .section-title{font-family:'Manrope',sans-serif;font-weight:800;font-size:20px;letter-spacing:-0.005em;margin:0 0 8px;}
+  .section-title{font-family:'Manrope',sans-serif;font-weight:800;font-size:20px;letter-spacing:-0.005em;margin:0 0 14px;}
   .section-intro{color:var(--ink-soft);font-size:14.5px;line-height:1.6;margin:0 0 18px;}
   .section-intro b{color:var(--ink);}
 
@@ -92,6 +92,17 @@
   /* flip cards */
   .cardgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
   @media(max-width:640px){.cardgrid{grid-template-columns:1fr;}}
+  .cardgrid.three{grid-template-columns:repeat(3,1fr);gap:8px;}
+  @media(max-width:640px){
+    .cardgrid.three{grid-template-columns:repeat(3,1fr);}
+    .cardgrid.three .flip{height:230px;}
+    .cardgrid.three .flip-face{padding:12px 7px;}
+    .cardgrid.three .flip-rule{font-size:16px;line-height:1.25;}
+    .cardgrid.three .flip-desc{font-size:12px;}
+    .cardgrid.three .flip-example{font-size:13px;}
+    .cardgrid.three .flip-note{font-size:9.5px;}
+    .cardgrid.three .flip-hint{right:8px;font-size:9px;}
+  }
   .flip{perspective:1200px;height:200px;cursor:pointer;}
   .flip-inner{position:relative;width:100%;height:100%;transition:transform .5s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;}
   .flip.open .flip-inner{transform:rotateY(180deg);}
@@ -119,9 +130,9 @@
     gap:8px;
     padding:5px 14px 5px 12px;
     border-radius:999px;
-    background: rgba(4,120,87,0.10);
+    background: rgba(29,78,216,0.10);
   }
-  .group-title:first-child{margin-top:0;}
+  .group-title:first-child,.section-title + .group-title{margin-top:0;}
   .group-title::before{
     content:'';
     width:6px;height:6px;
@@ -136,6 +147,19 @@
   .chip.open .w{color:#fff;}
   .chip.open .ipa{display:block;}
 
+  .blk{background:var(--bg-soft);border-radius:20px;padding:16px 20px;}
+  .blk .flip-rule{font-size:16px;}
+  .blk .ex{margin-top:10px;font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;line-height:1.55;color:var(--c1-b);}
+  .blk .ex small{display:inline;font-weight:500;color:var(--ink-soft);font-size:12.5px;}
+  .hlc{background:#F5820D;color:#fff;border-radius:6px;padding:0 3px;}
+  .blk .ex .sub{display:inline;font-family:'Inter',sans-serif;font-weight:400;font-size:12px;line-height:1.4;color:var(--ink);opacity:.8;text-shadow:none;}
+  .blk.sq{padding:14px 12px;}
+  .blk.sq .ex{font-size:14px;}
+  .blk.sq .flip-note{color:var(--ink-soft);font-size:11px;line-height:1.4;}
+  .cardgrid.three{align-items:start;}
+  .cardgrid.stack{grid-template-columns:1fr;}
+  .chip.stat{cursor:default;}
+  .chip.stat .ipa{display:block;color:var(--c1-b);}
   /* mini quiz */
   .qtext{font-family:'Manrope',sans-serif;font-size:18px;font-weight:700;line-height:1.4;margin:0 0 18px;}
   .options{display:flex;flex-direction:column;gap:10px;}
@@ -152,7 +176,7 @@
     position:relative;width:30px;height:30px;min-width:30px;border-radius:10px;
     display:flex;align-items:center;justify-content:center;
     font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;color:var(--c1-b);
-    background: linear-gradient(150deg, rgba(255,255,255,0.75), rgba(52,211,153,0.22));
+    background: linear-gradient(150deg, rgba(255,255,255,0.75), rgba(147,197,253,0.3));
     backdrop-filter: blur(6px) saturate(160%);
     border:1px solid rgba(255,255,255,0.7);
     box-shadow: 0 4px 12px -7px var(--c1-sh), inset 0 1px 1px rgba(255,255,255,0.8);
@@ -420,29 +444,29 @@
 
 const SECTIONS = [
   {
-    id: "hrupy-try", tab: "Три групи", dot: "1", type: "cards",
-    title: "Тверда, мішана, м'яка групи",
-    intro: "Іменники 1-ї та 2-ї відміни поділяються на групи залежно від кінцевого приголосного основи.",
+    id: "hrupy-try", tab: "Групи", dot: "1", type: "cards",
+    title: "Тверда, м'яка, мішана групи",
+    intro: "",
     cards: [
-      {rule: "Тверда група", desc: "основа закінчується на твердий нешиплячий приголосний", examples: [{word: "дорога"}, {word: "друг"}, {word: "житло", note: "сер. р. на -о"}]},
-      {rule: "Мішана група", desc: "основа закінчується на шиплячий приголосний (ж, ч, ш, щ), крім сер. роду на -я", examples: [{word: "дощ"}, {word: "плащ"}]},
-      {rule: "М'яка група", desc: "основа закінчується на м'який приголосний; сюди ж сер. рід на -я та -е (крім шиплячої основи)", examples: [{word: "доля"}, {word: "учитель"}, {word: "уміння", note: "сер. р. на -я"}, {word: "поле", note: "сер. р. на -е"}]}
+      {rule: "Тверда група", desc: "(остання приголосна — тверда)", examples: [{word: "доро<span class=\"hlc\">г</span>а"}, {word: "дру<span class=\"hlc\">г</span>"}, {word: "жит<span class=\"hlc\">л</span>о"}]},
+      {rule: "М'яка група", desc: "(остання приголосна — м'яка)", examples: [{word: "до<span class=\"hlc\">ля</span>"}, {word: "учите<span class=\"hlc\">ль</span>"}, {word: "умі<span class=\"hlc\">ння</span>"}, {word: "<span class=\"sub\">(середній рід, що закінчується на -е)</span>"}, {word: "пол<span class=\"hlc\">е</span>"}]},
+      {rule: "Мішана група", desc: "(остання приголосна — шиплячий: ж, ч, ш, щ)", examples: [{word: "до<span class=\"hlc\">щ</span>"}, {word: "пла<span class=\"hlc\">щ</span>"}]}
     ]
   },
   {
-    id: "hrupy-r", tab: "Іменники на -р (2 відм.)", dot: "2", type: "cards",
-    title: "Іменники 2-ї відміни на -р",
-    intro: "Ці іменники розподіляються по групах за місцем наголосу.",
+    id: "hrupy-r", tab: "Групи іменників на -р", dot: "2", type: "cards",
+    title: "Іменники на -р",
+    intro: "",
     cards: [
-      {rule: "Тверда група", desc: "постійний наголос на суфіксі -ар, -яр, -ир", examples: [{word: "ювеляр → ювеляра"}, {word: "директор"}]},
-      {rule: "М'яка група", desc: "наголос в однині на корені, або переходить із суфікса на закінчення при відмінюванні", examples: [{word: "бондар"}, {word: "писар"}, {word: "буквар → букваря"}, {word: "лікар"}]},
-      {rule: "Мішана група", desc: "назва професії чи діяльності людини + наголошений суфікс -яр", examples: [{word: "школяр"}]}
+      {rule: "Тверда група", desc: "У родовому відмінку має закінчення <b>-а</b><div class=\"ex\">директор → директор<span class=\"hlc\">а</span></div><div style=\"margin-top:12px\">У називному і родовому відмінку постійний наголос на суфіксі -ар, -яр, -ир<div class=\"ex\">ювеля́р → ювеля́р<span class=\"hlc\">а</span></div></div>", examples: []},
+      {rule: "М'яка група", desc: "У родовому відмінку має закінчення <b>-я</b><div class=\"ex\">бондар → бондар<span class=\"hlc\">я</span><br>писар → писар<span class=\"hlc\">я</span><br>буквар → буквар<span class=\"hlc\">я</span><br>лікар → лікар<span class=\"hlc\">я</span></div>", examples: []},
+      {rule: "Мішана група", desc: "1. Назва професії чи діяльності людини<br>2. Мають суфікс -яр<br>3. Суфікс -яр наголошений, у родовому відмінку наголос зміщується на закінчення<div class=\"ex\">школя́р → школяра́</div>", examples: []}
     ]
   },
   {
     id: "hrupy-vynyatky", tab: "Винятки", dot: "3", type: "exceptions-groups",
     title: "Слова, які варто запам'ятати",
-    intro: "Торкнись слова, щоб побачити його групу.",
+    intro: "",
     groups: [
       { title: "Тверда група (виняток)", words: [
         {word: "комар", ipa: "тверда група"},
@@ -511,18 +535,12 @@ function renderContent(){
   if(s.callout) html += `<div class="callout">${s.callout}</div>`;
 
   if(s.type === "cards"){
-    html += `<div class="cardgrid">${s.cards.map((c)=>`
-      <div class="flip" data-kind="card">        <div class="flip-inner">
-          <div class="flip-face flip-front">
-            <div class="flip-rule">${c.rule}</div>
-            <div class="flip-desc">${c.desc||''}</div>
-            <div class="flip-hint">натисни →</div>
-          </div>
-          <div class="flip-face flip-back">
-            ${c.examples.map(e=>`<div class="flip-example">${e.word}${e.ipa?' '+e.ipa:''}</div>${e.note?`<div class="flip-note">${e.note}</div>`:''}`).join('')}
-            ${c.note?`<div class="flip-note" style="margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.25);">${c.note}</div>`:''}
-          </div>
-        </div>
+    html += `<div class="cardgrid${s.id==='hrupy-try'?' three':' stack'}">${s.cards.map((c)=>`
+      <div class="blk sq">
+        <div class="flip-rule">${c.rule}</div>
+        ${c.desc?`<div class="flip-desc">${c.desc}</div>`:''}
+        ${c.examples.length?`<div class="ex">${c.examples.map(e=>e.word+(e.note?` <small>(${e.note})</small>`:'')).join('<br>')}</div>`:''}
+        ${c.note?`<div class="flip-note" style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(19,33,59,0.15);">${c.note}</div>`:''}
       </div>`).join('')}</div>`;
   }
 
@@ -538,7 +556,7 @@ function renderContent(){
     html += s.groups.map(g => `
       <div class="group-title">${g.title}</div>
       <div class="chiprow">${g.words.map((w)=>`
-        <div class="chip" data-kind="chip">
+        <div class="chip stat">
           <div class="w">${w.word}</div>
           <div class="ipa">${w.ipa}</div>
         </div>`).join('')}</div>
