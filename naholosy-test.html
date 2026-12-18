@@ -85,7 +85,7 @@ footer{text-align:center;margin-top:22px;font-size:12.5px;color:var(--ink-soft);
 <script>
 /* Словник наголосів. Велика літера = наголошений голосний. Дві великі літери — допустимі обидва наголоси.
    Примітка в дужках: слово(примітка_через_підкреслення). Щоб додати слово — допиши в рядок літери. */
-const RAW = [["А", ["алфАвіт"]], ["Б", ["бЕшкет", "близькИй", "болотИстий", "борОдавка", "босОніж", "бОязнь", "бурштинОвий"]], ["В", ["вАги", "вантажІвка", "видАння", "вИзвольний", "вИпадок", "вирАзний", "вИсіти", "відвезтИ", "віднестИ", "вІрші", "вітчИм"]], ["Г", ["глядАч", "горошИна", "граблІ", "гуртОжиток"]], ["Д", ["данИна", "дАно", "децимЕтр", "джерелО", "діалОг", "добовИй", "добУток", "довезтИ", "довІдник", "дОнька", "дочкА", "дрОва"]], ["Е", ["експЕрт"]], ["Ж", ["жалюзІ"]], ["З", ["завдАння", "завезтИ", "зАгадка", "закінчИти", "залишИти", "занестИ", "заробІток", "зрУчний", "зубОжіння"]], ["І", ["індУстрія"]], ["К", ["кАмбала", "каталОг", "квартАл", "кИшка", "кіломЕтр", "кінчИти", "кОлія", "корИсний", "котрИй", "кропивА", "кулінАрія", "кУрятина"]], ["Л", ["лАте", "листопАд", "літОпис", "лЮстро"]], ["М", ["мАбУть", "мерЕжа", "металУргія", "мілімЕтр"]], ["Н", ["навчАння", "нанестИ", "напІй", "нАскрізний", "нАчинка", "ненАвидіти", "ненАвисть", "нестИ", "новИй"]], ["О", ["обіцЯнка", "обрУч", "одинАдцять", "одноразОвий", "ознАка", "Олень", "отАман", "Оцет"]], ["П", ["партЕр", "перевезтИ", "перевестИ", "перелЯк", "піалА", "пІдлітковий", "пізнАння", "пітнИй", "піцЕрія", "пОдруга", "пОмИлка", "понЯття", "порядкОвий", "посерЕдині", "промІжок", "псевдонІм"]], ["Р", ["рАзом", "рЕмінь", "рЕшето", "рИнковий", "рівнИна", "рукОпис", "руслО"]], ["С", ["сантимЕтр", "серЕдина", "симетрІя", "сільськогосподАрський", "сімдесЯт", "слИна", "соломИнка", "стовідсОтковий", "стрибАти"]], ["Т", ["текстовИй", "течІя", "тУлуб"]], ["У", ["украЇнський", "уподОбання", "урочИстий", "усерЕдині"]], ["Ф", ["фартУх", "фаховИй", "фенОмен", "фОльга", "фОрзац"]], ["Х", ["хАос(у_міфології:_стихія)", "хаОс(безлад)"]], ["Ц", ["цАрина", "цЕнтнер", "ціннИк"]], ["Ч", ["чарівнИй", "черговИй", "читАння", "чорнОзем", "чорнОслив", "чотирнАдцять"]], ["Ш", ["шовкОвий"]], ["Щ", ["щЕлепа", "щИпці"]], ["Я", ["ярмаркОвий"]]];
+const RAW = [["А", ["алфАвІт"]], ["Б", ["бЕшкет", "близькИй", "болотИстий", "борОдавка", "босОніж", "боЯзнь", "бурштинОвий"]], ["В", ["вАги", "вантажІвка", "видАння", "визвОльний", "вИпадок", "вирАзний", "вИсіти", "відвезтИ", "віднестИ", "вІрші", "вітчИм"]], ["Г", ["глядАч", "горошИна", "граблІ", "гуртОжиток"]], ["Д", ["данИна", "дАно", "децимЕтр", "джерелО", "діалОг", "добовИй", "добУток", "довезтИ", "довІдник", "дОнька", "дочкА", "дрОва"]], ["Е", ["експЕрт"]], ["Ж", ["жалюзІ"]], ["З", ["завдАння", "завезтИ", "зАгадка", "закінчИти", "залишИти", "занестИ", "заробІток", "зрУчний", "зубОжіння"]], ["І", ["індУстрія"]], ["К", ["кАмбала", "каталОг", "квартАл", "кИшка", "кіломЕтр", "кінчИти", "кОлія", "корИсний", "котрИй", "кропивА", "кулінАрія", "кУрятина"]], ["Л", ["лАте", "листопАд", "літОпис", "лЮстро"]], ["М", ["мАбУть", "мерЕжа", "металУргія", "мілімЕтр"]], ["Н", ["навчАння", "нанестИ", "напІй", "нАскрізний", "нАчинка", "ненАвидіти", "ненАвисть", "нестИ", "новИй"]], ["О", ["обіцЯнка", "обрУч", "одинАдцять", "одноразОвий", "ознАка", "Олень", "отАман", "Оцет"]], ["П", ["партЕр", "перевезтИ", "перевестИ", "перелЯк", "піалА", "пІдлітковий", "пізнАння", "пітнИй", "піцЕрія", "пОдруга", "пОмИлка", "понЯття", "порядкОвий", "посерЕдині", "промІжок", "псевдонІм"]], ["Р", ["рАзом", "рЕмінь", "рЕшето", "рИнковий", "рівнИна", "рукОпис", "руслО"]], ["С", ["сантимЕтр", "серЕдина", "симетрІя", "сільськогосподАрський", "сімдесЯт", "слИна", "соломИнка", "стовідсОтковий", "стрибАти"]], ["Т", ["текстовИй", "течіЯ", "тУлуб"]], ["У", ["украЇнський", "уподОбання", "урочИстий", "усерЕдині"]], ["Ф", ["фартУх", "фаховИй", "фенОмен", "фОльга", "фОрзац"]], ["Х", ["хАос(у_міфології:_стихія)", "хаОс(безлад)"]], ["Ц", ["цАрина", "цЕнтнер", "ціннИк"]], ["Ч", ["чарівнИй", "черговИй", "читАння", "чорнОзем", "чорнОслив", "чотирнАдцять"]], ["Ш", ["шовкОвий"]], ["Щ", ["щЕлепа", "щИпці"]], ["Я", ["ярмаркОвий"]]];
 const LOG_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyDGcDVtwD0L8WW0zDIsXwYwwf6zp4XzmofzdI0wU-AhhfZIXbH2lOHquNSHI8cKRc7/exec";
 const TEST_NAME = "Наголоси";
 const PAGE_CARDS = 'naholosy-kartky.html', PAGE_TEST = 'naholosy-test.html';
@@ -118,6 +118,12 @@ function save(){ try{ localStorage.setItem(KEY(), JSON.stringify(S)); }catch(e){
 
 
 let view = 'start', quiz = null;
+const QKEY = () => 'nh_quiz::' + (student||'-');
+function saveQuiz(){ try{ if(!quiz){ localStorage.removeItem(QKEY()); return; } localStorage.setItem(QKEY(), JSON.stringify({res:quiz.res, list:quiz.list.map(x=>x.kind==='f'?{k:'f',n:x.f.n}:{k:'w',id:x.w.id,opts:x.opts,right:x.right})})); }catch(e){} }
+function loadQuiz(){ try{ const r = JSON.parse(localStorage.getItem(QKEY())||'null'); if(!r||!r.list||!r.res) return null;
+  const list = r.list.map(x=>x.k==='f'?{kind:'f',f:FIXED.find(f=>f.n===x.n)}:{kind:'w',w:BYID[x.id],opts:x.opts,right:x.right});
+  if(list.some(x=>x.kind==='f'?!x.f:!x.w) || r.res.length>=list.length || !r.res.length) return null;
+  return {list, i:r.res.length, res:r.res, sent:false}; }catch(e){ return null; } }
 const $app = document.getElementById('app');
 const learnedCount = () => ALL.filter(w=>S.learned[w.id]).length;
 function stat(){
@@ -128,12 +134,15 @@ const FIXED = [{"n": 1, "q": "На перший склад падає нагол
 const LET = ['А','Б','В','Г'];
 function renderStart(){
   const n = learnedCount(), pool = n || (TEACHER ? ALL.length : 0), w = Math.min(pool,20), tot = w+FIXED.length;
+  const saved = loadQuiz();
   $app.innerHTML = stat() + `<div class="card"><div class="q-count">Тест з наголосів</div>
-   <p class="hint" style="font-size:15px;color:var(--ink)">В одному тесті разом: <b>${w ? w+' слів' : 'слів поки немає'}</b>${w?(n?' з вивчених':' (режим вчителя)'):' (познач вивчені на картках)'} і <b>${FIXED.length} завдань як на НМТ</b>. Питання перемішані. Слово з помилкою повернеться на вивчення до карток.</p>
-   <button class="btn" id="goMix" style="width:100%">Почати тест (${tot} питань)</button>
+   ${saved?`<button class="btn" id="goResume" style="width:100%;margin-bottom:10px">▶ Продовжити тест (питання ${saved.i+1} із ${saved.list.length})</button>`:''}
+   ${w?'':'<p class="hint">Познач вивчені слова на картках — вони з’являться в тесті.</p>'}
+   <button class="btn" id="goMix" style="width:100%">${saved?'Почати спочатку':'Почати тест'} (${tot} питань)</button>
    <button class="link" id="toCards">📖 До карток зі словами</button></div>`;
   document.getElementById('toCards').onclick = ()=>goto(PAGE_CARDS);
   document.getElementById('goMix').onclick = startQuiz;
+  const rb = document.getElementById('goResume'); if(rb) rb.onclick = ()=>{ quiz = saved; view='quiz'; render(); };
 }
 function renderFixedQ(){
   const q = quiz.list[quiz.i].f, n = quiz.list.length;
@@ -145,7 +154,7 @@ function renderFixedQ(){
     const k = +b.dataset.k, ok = k===q.a;
     $app.querySelectorAll('.opt').forEach(x=>{ x.disabled=true; if(+x.dataset.k===q.a) x.classList.add('right'); else if(x===b) x.classList.add('wrong'); });
     const fb = document.getElementById('fb'); fb.className='fb '+(ok?'ok':'bad'); fb.textContent = ok ? 'Правильно! ✓' : 'Ні. Правильна відповідь: '+LET[q.a];
-    quiz.res.push({kind:'f', n:q.n, ok});
+    quiz.res.push({kind:'f', n:q.n, ok}); saveQuiz();
     document.getElementById('nx').style.display='flex';
     document.getElementById('next').onclick=()=>{ if(quiz.i+1<n){ quiz.i++; renderQuiz(); window.scrollTo(0,0); } else finishQuiz(); };
   });
@@ -161,7 +170,7 @@ function startQuiz(){
   });
   const fixed = FIXED.map(f=>({kind:'f', f}));
   quiz = {list: shuffle(words.concat(fixed)), i:0, res:[], sent:false};
-  view = 'quiz'; render();
+  view = 'quiz'; saveQuiz(); render();
 }
 function renderQuiz(){
   if(quiz.list[quiz.i].kind==='f') return renderFixedQ();
@@ -177,7 +186,7 @@ function renderQuiz(){
     const fb = document.getElementById('fb');
     fb.className = 'fb ' + (ok?'ok':'bad');
     fb.innerHTML = ok ? 'Правильно! ✓' : 'Ні. Правильно: ' + withStress(q.w,'caps') + ' — слово повернеться на вивчення';
-    quiz.res.push({kind:'w', id:q.w.id, ok}); 
+    quiz.res.push({kind:'w', id:q.w.id, ok}); saveQuiz();
     document.getElementById('nx').style.display = 'flex';
     document.getElementById('next').onclick = ()=>{ if(quiz.i+1<n){ quiz.i++; renderQuiz(); window.scrollTo(0,0); } else finishQuiz(); };
   });
@@ -185,6 +194,7 @@ function renderQuiz(){
 function finishQuiz(){
   quiz.res.forEach(r=>{ if(r.kind==='w' && !r.ok){ delete S.learned[r.id]; S.back[r.id]=1; } }); save();
   try{ if(!TEACHER){ const d=new Date(), k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); const dk='nh_days::'+(student||'-'); const a=JSON.parse(localStorage.getItem(dk)||'[]'); if(a.indexOf(k)<0){ a.push(k); localStorage.setItem(dk, JSON.stringify(a.slice(-400))); } } }catch(e){}
+  try{ localStorage.removeItem(QKEY()); }catch(e){}
   view = 'res'; render(); sendReport();
 }
 function renderRes(){
