@@ -84,7 +84,14 @@ footer{text-align:center;margin-top:22px;font-size:12.5px;color:var(--ink-soft);
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .btn.no{background:var(--bg-soft);color:var(--c1-b);box-shadow:none}
 .btn.yes{background:linear-gradient(155deg,var(--c3-a),var(--c3-b));box-shadow:0 12px 22px -12px rgba(23,168,99,.5)}
-.link{display:block;text-align:center;margin-top:14px;color:var(--c1-b);font-weight:700;font-size:14px;cursor:pointer;background:none;border:none;font-family:inherit;width:100%}
+.go-test{display:block;width:100%;margin-top:16px;padding:17px 22px;font-size:16px}
+.link{display:block;margin:14px auto 0;padding:11px 20px;border-radius:999px;border:none;background:var(--card);color:var(--c1-b);font-weight:800;font-size:14px;font-family:'Manrope',sans-serif;cursor:pointer;box-shadow:0 8px 18px -12px rgba(19,33,59,.4)}
+.vlist{margin-top:6px}
+.vl-letter{font-weight:800;font-size:13px;letter-spacing:.08em;color:var(--c1-b,#1D4ED8);margin:14px 0 4px;opacity:.85}
+.vl-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid rgba(128,128,128,.22)}
+.vl-word{font-size:18px;font-weight:600}
+.vl-note{font-size:12px;font-weight:400;opacity:.7}
+.vl-un{border:0;background:rgba(128,128,128,.18);color:inherit;border-radius:10px;padding:5px 10px;font-size:15px;cursor:pointer}
 </style>
 <script src="page-theme.js"></script>
 </head>
@@ -140,8 +147,7 @@ function buildQueue(){
 }
 function stat(){
   const n = learnedCount(), tot = ALL.length;
-  return `<div class="card"><div class="stat"><b>Вивчено ${n} із ${tot}</b><span>${tot-n} ще вчити</span></div><div class="bar"><i style="width:${Math.round(n/tot*100)}%"></i></div></div>
-  <div class="tabs"><button data-m="learn" class="${mode==='learn'?'on':''}">📖 Вчити (${tot-n})</button><button data-m="done" class="${mode==='done'?'on':''}">✅ Вивчені (${n})</button></div>`;
+  return `<div class="card"><div class="stat"><b>Вивчено ${n} із ${tot}</b><span>${tot-n} ще вчити</span></div><div class="bar"><i style="width:${Math.round(n/tot*100)}%"></i></div></div>`;
 }
 function render(){
   let body;
@@ -149,16 +155,21 @@ function render(){
     body = mode==='learn'
       ? `<div class="card" style="text-align:center"><div class="score">🎉</div><p class="hint" style="font-size:16px;color:var(--ink)">Усі слова вивчено! Тепер перевір себе тестом.</p><button class="btn" id="toTest">Пройти тест</button></div>`
       : `<div class="card"><p class="hint">Тут з’являться слова, які ти позначиш як вивчені.</p></div>`;
+  } else if(mode==='done'){
+    const rows = GROUPS.map(g=>{ const ws=g.words.filter(w=>S.learned[w.id]); return ws.length ? `<div class="vl-letter">${g.letter}</div>`+ws.map(w=>`<div class="vl-row"><span class="vl-word">${withStress(w,'caps')}${w.note?` <small class="vl-note">${w.note}</small>`:''}</span><button class="vl-un" data-id="${w.id.replace(/"/g,'&quot;')}" title="Повернути до вивчення">↩</button></div>`).join('') : ''; }).join('');
+    body = `<div class="card"><div class="q-count">Вивчені слова: ${queue.length}</div><div class="vlist">${rows}</div></div>`;
   } else {
     const w = BYID[queue[0]];
     body = `<div class="card"><div class="q-count">Залишилось у колоді: ${queue.length}${S.back[w.id]&&mode==='learn'?' · ↩ повернуте після тесту':''}</div>
-      <div class="deck"><div class="fc"><div class="fc-face fc-front"><div class="fc-word">${withStress(w,'caps')}</div>${w.note?`<div class="fc-note">${w.note}</div>`:''}<div class="fc-hint">червона велика літера — наголос</div></div></div></div>
+      <div class="deck"><div class="fc"><div class="fc-face fc-front"><div class="fc-word">${withStress(w,'caps')}</div>${w.note?`<div class="fc-note">${w.note}</div>`:''}</div></div></div>
       <div class="acts">${mode==='learn'
         ? `<button class="btn no" id="again">Ще вчу</button><button class="btn yes" id="know">Вивчив ✓</button>`
         : `<button class="btn no" id="unlearn">Ще раз вчити</button><button class="btn" id="next">Далі →</button>`}</div></div>`;
   }
-  $app.innerHTML = stat() + body + `<button class="link" id="goTest">📝 Перейти до тесту</button>`;
-  $app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{ mode=b.dataset.m; buildQueue(); render(); });
+  $app.innerHTML = stat() + body + (mode==='learn' ? `<button class="btn go-test" id="toDone">✅ Вивчені (${learnedCount()})</button>` : `<button class="btn go-test" id="toLearn">← Повернутись до вивчення</button>`) + `<button class="link" id="goTest">📝 Перейти до тесту</button>`;
+  document.querySelectorAll('.vl-un').forEach(b=>b.onclick=()=>{ const id=b.getAttribute('data-id'); delete S.learned[id]; S.back[id]=1; save(); buildQueue(); render(); });
+  const sw=(id,m)=>{ const e=document.getElementById(id); if(e) e.onclick=()=>{ mode=m; buildQueue(); render(); }; };
+  sw('toDone','done'); sw('toLearn','learn');
   const on = (id,fn)=>{ const e=document.getElementById(id); if(e) e.onclick=fn; };
   const adv = ()=>{ flipped=false; render(); };
   on('know',()=>{ const id=queue.shift(); S.learned[id]=1; delete S.back[id]; save(); adv(); });
