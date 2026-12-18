@@ -1315,13 +1315,27 @@ function paintNotice_(){
     const t = wrap.querySelector('.card-title'); const hw = el.querySelector('.hw-badge');
     items.push({ ico:'📝', text:'ДЗ' + (hw ? hw.textContent.replace(/^\s*·\s*ДЗ/,'') : '') + ': ' + (t ? t.textContent : 'тест'), href: el.getAttribute('href'), key: null, hw: true });
   });
-  document.querySelectorAll('.card-wrap').forEach(function(wrap){
-    const c = wrap.querySelector('.card'); if (!c) return;
-    const key = c.getAttribute('data-key');
-    if (ALWAYS_OPEN.indexOf(key) > -1 || seen.indexOf(key) > -1 || c.getAttribute('href') === '#') return;
-    const t = wrap.querySelector('.card-title');
-    items.push({ ico:'🆕', text: t ? t.textContent : key, href: c.getAttribute('href'), key: key });
-  });
+  // Наголоси: щодня світиться, поки сьогодні тест не пройдено; після тесту зникає до завтра
+  const nt = document.querySelector('.block[data-blk="nah"] .test-pill');
+  if (nt && !nt.classList.contains('nah-done')) {
+    items.push({ ico:'🔥', text:'Наголоси: тест на сьогодні', href: nt.getAttribute('href'), key: null, hw: true });
+  }
+  if (window.__accessResolved) {
+    // перший захід на цьому пристрої: усе, що вже відкрито, вважаємо баченим — «нове» лише те, що відкриють пізніше
+    let base = false; try{ base = !!localStorage.getItem('nt_base::'+_noticeWho); }catch(e){}
+    if (!base) {
+      document.querySelectorAll('.card-wrap .card').forEach(function(c){ if (c.getAttribute('data-key')) noticeMark_(c.getAttribute('data-key')); });
+      try{ localStorage.setItem('nt_base::'+_noticeWho, '1'); }catch(e){}
+    }
+    const seen2 = noticeSeen_();
+    document.querySelectorAll('.card-wrap').forEach(function(wrap){
+      const c = wrap.querySelector('.card'); if (!c) return;
+      const key = c.getAttribute('data-key');
+      if (ALWAYS_OPEN.indexOf(key) > -1 || seen2.indexOf(key) > -1 || c.getAttribute('href') === '#') return;
+      const t = wrap.querySelector('.card-title');
+      items.push({ ico:'🆕', text: t ? t.textContent : key, href: c.getAttribute('href'), key: key });
+    });
+  }
   if (!items.length) return;
   const box = document.createElement('div'); box.id = 'noticeBox'; box.className = 'notice';
   const shown = items.slice(0, 6);
@@ -1669,7 +1683,7 @@ function finishStudentView_(studentCode, allowedStatic, displayName){
     document.querySelector('.wrap').insertBefore(loadingEl, blocksEl);
   }
 
-  if (!stillWaiting) return;
+  if (!stillWaiting) { window.__accessResolved = true; try{ paintNotice_(); }catch(e){} return; }
 
   let resolved = false;
   window.applyAccess = function(dynamicList){
@@ -1686,6 +1700,7 @@ function finishStudentView_(studentCode, allowedStatic, displayName){
       markRepeat_();
     }
 
+    window.__accessResolved = true; try{ paintNotice_(); }catch(e){}
     const loader = document.getElementById('accessLoading');
     if (loader) loader.remove();
 
