@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Відмінювання числівників · Для вивчення</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#D0E9FC;--bg-soft:#E4F2FC;--card:#FFFFFF;--ink:#13213B;--ink-soft:#6478A0;
+--c1-a:#93C5FD;--c1-b:#1D4ED8;--c1-sh:rgba(29,78,216,0.45);--g:#17A863;--o1:#FFB86C;--o2:#F5820D;--red:#E5484D}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;min-height:100vh;padding:28px 16px 64px;position:relative}
+.wrap{max-width:760px;margin:0 auto}
+.topbar{padding-bottom:16px;margin-bottom:22px;border-bottom:1.5px solid rgba(29,21,56,.14)}
+.kicker{font-family:'Manrope',sans-serif;font-weight:800;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.55}
+h1{font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(24px,5.6vw,36px);line-height:1.08;margin:0 0 22px;text-transform:uppercase}
+h1 .hl{color:var(--c1-b)}
+.topictoggle{display:flex;gap:10px;margin-bottom:14px}
+.topictoggle button{flex:1;padding:15px;border-radius:20px;border:none;background:var(--card);font-family:'Manrope',sans-serif;font-weight:800;font-size:14.5px;color:var(--ink-soft);cursor:pointer;box-shadow:0 8px 18px -14px rgba(29,21,56,.3)}
+.tabbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{padding:10px 15px 10px 10px;border-radius:999px;border:none;background:var(--card);color:var(--ink-soft);font-family:'Manrope',sans-serif;font-weight:800;font-size:12.5px;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 8px 18px -14px rgba(29,21,56,.3)}
+.tab .dot{width:22px;height:22px;border-radius:8px;background:rgba(29,78,216,.1);color:var(--c1-b);display:flex;align-items:center;justify-content:center;font-size:11px}
+.topictoggle button.active,.tab.active{background:linear-gradient(155deg,var(--c1-a),var(--c1-b));color:#fff;box-shadow:0 10px 20px -10px var(--c1-sh)}
+.tab.active .dot{background:rgba(255,255,255,.25);color:#fff}
+.card{background:var(--card);border-radius:28px;padding:28px 24px;box-shadow:0 20px 44px -28px rgba(29,21,56,.35)}
+.section-title{font-family:'Manrope',sans-serif;font-weight:800;font-size:20px;margin:0 0 8px}
+.section-intro{color:var(--ink-soft);font-size:14.5px;line-height:1.6;margin:0 0 18px}
+.section-intro b{color:var(--ink)}
+.cardgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.cardgrid{grid-template-columns:1fr}}
+.flip{perspective:1200px;height:158px;cursor:pointer;position:relative}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .5s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.flip.open .flip-inner{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;border-radius:20px;padding:16px 18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center}
+.flip-front{background:var(--bg-soft);visibility:visible;transition:visibility 0s linear .25s}
+.flip-back{background:linear-gradient(155deg,var(--c1-a),var(--c1-b));color:#fff;transform:rotateY(180deg);align-items:center;text-align:center;visibility:hidden;transition:visibility 0s linear .25s}
+.flip.open .flip-front{visibility:hidden}.flip.open .flip-back{visibility:visible}
+.flip-rule{font-family:'Manrope',sans-serif;font-weight:800;font-size:15px;line-height:1.32}
+.flip-desc{font-size:12.5px;margin-top:7px;opacity:.8;line-height:1.4}
+.flip-example{font-size:15px;font-weight:700;margin-bottom:4px}
+.flip-note{font-size:11.5px;opacity:.75;font-weight:500}
+.flip-hint{position:absolute;bottom:9px;right:14px;font-size:10px;font-weight:700;opacity:.4}
+.combo-table{display:flex;flex-direction:column;gap:8px}
+.combo-row{display:flex;align-items:center;gap:12px;background:var(--bg-soft);border-radius:16px;padding:12px 16px;cursor:pointer;flex-wrap:wrap}
+.combo-write{font-family:'Manrope',sans-serif;font-weight:800;font-size:14px;color:var(--c1-b);min-width:70px}
+.combo-say{font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;color:var(--ink-soft);min-width:64px}
+.combo-example{flex:1;font-size:14px;font-weight:600;min-width:130px}
+.combo-ipa{font-size:13px;font-weight:700;color:var(--g);opacity:0;transition:opacity .2s}
+.combo-row.open .combo-ipa{opacity:1}
+.zv{background:rgba(255,184,108,.45);color:var(--ink);border-radius:5px;padding:1px 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.combo-row{display:grid;grid-template-columns:1fr 1fr 2.2fr;gap:12px;align-items:center}
+.combo-write,.combo-say,.combo-example{min-width:0}
+@media(max-width:480px){.combo-row{grid-template-columns:1fr 1fr;row-gap:4px}.combo-example{grid-column:1/-1}}
+footer{text-align:center;margin-top:22px;font-size:12.5px;color:var(--ink-soft);font-weight:500}
+
+.bz{background:var(--bg-soft);border-radius:20px;padding:6px 6px;margin:0 0 20px}
+.bz table{width:100%;border-collapse:separate;border-spacing:0 6px}
+.bz th{font-family:'Manrope',sans-serif;font-weight:800;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);text-align:left;padding:6px 14px}
+.bz td{background:var(--card);padding:12px 14px;font-size:14.5px;line-height:1.45;font-weight:600;vertical-align:top}
+.bz td:first-child{border-radius:14px 0 0 14px;font-family:'Manrope',sans-serif;font-weight:800;color:var(--c1-b)}
+.bz td:last-child{border-radius:0 14px 14px 0}
+.bz td.one{border-radius:14px}
+.bz .rule{font-family:'Manrope',sans-serif;font-weight:800;font-size:15px;line-height:1.4}
+.back{display:inline-block;margin:0 0 18px;padding:10px 18px;border-radius:999px;background:var(--card);color:var(--c1-b);font-family:'Manrope',sans-serif;font-weight:800;font-size:13.5px;text-decoration:none;box-shadow:0 8px 18px -14px rgba(29,21,56,.35)}
+@media(max-width:480px){.bz td{font-size:13.5px;padding:10px}}
+.zv.x{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--red);color:var(--red)}
+.star{color:var(--c1-b);font-weight:800;font-size:18px;text-decoration:none;padding:0 6px;cursor:pointer}
+.starnote{display:none;margin:6px 0;padding:8px 10px;border-radius:10px;background:rgba(255,184,108,.35);font-size:12.5px;font-weight:600;line-height:1.4}
+.starnote.open{display:block}
+.bz tr.arr td{background:none!important;padding:0 0 0 18px;text-align:left;color:var(--c1-b);font-family:Manrope,sans-serif;font-weight:800;font-size:20px;line-height:1;border-radius:0}
+</style>
+<script src="page-theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><div class="kicker">Числівник · Для вивчення</div></div>
+  <h1>Відмінювання <span class="hl">числівників</span></h1>
+  <a class="back" id="backLink" href="chyslivnyk-vidminy.html">← До повної теми</a>
+  <div class="card">
+    <p class="section-title">Прості числівники</p>
+    <div class="bz"><table>
+      <tr><th>Числа</th><th>Правило</th><th>Приклад</th></tr>
+      <tr><td>4</td><td>У орудному відмінку немає <b>ь</b></td><td>чотирма (не чотир<span class="zv x">ь</span>ма / чотир<span class="zv x">ьо</span>ма)</td></tr>
+      <tr><td>5–20, 30</td><td>1. У всіх відмінках дві форми<br><br>2. В орудному відмінку закінчення <b>-ма</b>, <b>-ома</b></td><td>Р. в. — п'яти / п'ятьох<br>Д. в. — п'яти / п'ятьом<br>З. в. — п'ять / п'ятьох<br>О. в. — п'ят<span class="zv">ьма</span> / п'ят<span class="zv">ьома</span><br>М. в. — (на) п'яти / п'ятьох</td></tr>
+      <tr><td>7, 8</td><td>Чергування в основі</td><td>с<span class="zv">е</span>ми / с<span class="zv">і</span>мох<br>(не с<span class="zv">і</span>ми / с<span class="zv">е</span>мох)<br>в<span class="zv">о</span>сьми / в<span class="zv">і</span>сьмох<br>(не в<span class="zv">і</span>сьми / в<span class="zv">о</span>сьмох)</td></tr>
+      <tr><td>40, 90, 100</td><td>У всіх відмінках, крім називного і знахідного, закінчення <b>-а</b></td><td>сорок<span class="zv">а</span>, дев'яност<span class="zv">а</span>, ст<span class="zv">а</span></td></tr>
+      <tr><td>50, 60, 70, 80</td><td>Дві форми. У середині <b>немає</b> букви <b>-и-</b></td><td>п'ятдесяти<br>(не п'ят<span class="zv x">и</span>десяти)</td></tr>
+    </table></div>
+
+    <p class="section-title">Сотні (200–900)</p>
+    <div class="bz"><table>
+      <tr><th>№</th><th>Правило</th><th>Приклад</th></tr>
+      <tr><td>1</td><td>Закінчення <b>-ста</b> лише у 300 і 400 та лише в називному відмінку</td><td>три<span class="zv">ста</span>, чотири<span class="zv">ста</span></td></tr>
+      <tr><td>2</td><td>У 200, 300, 400, 500, 600, 700, 800, 900 відмінюються <b>обидві частини</b></td><td>Р. в.:<br>двох + сот → двохсот</td></tr>
+      <tr class="arr"><td colspan="3">↓</td></tr>
+      <tr><td>3</td><td>500–900: цифри 5, 6, 7, 8, 9 мають паралельні форми<a href="#" class="star" id="star">*</a>. У сотнях двох форм не вживаємо (крім орудного відмінка), тому вживаємо лише форму з буквою <b>-и-</b><span class="starnote" id="starnote">* згідно з правилом для 5–20, 30:<br>п'яти / п'ятьох, шести / шістьох, семи / сімох, восьми / вісьмох, дев'яти / дев'ятьох</span></td><td>п'ят<span class="zv">и</span>сот (не п'ят<span class="zv x">ьо</span>хсот),<br>шест<span class="zv">и</span>сот,<br>сем<span class="zv">и</span>сот,<br>восьм<span class="zv">и</span>сот,<br>дев'ят<span class="zv">и</span>сот</td></tr>
+      <tr class="arr"><td colspan="3">↓</td></tr>
+      <tr><td>4</td><td>Лише в орудному відмінку дві форми</td><td>п'ятьма / п'ятьома<br>шістьма / шістьома</td></tr>
+    </table></div>
+  </div>
+  <footer>@movoznavka</footer>
+</div>
+<script>try{var q=location.search;document.getElementById('backLink').href='chyslivnyk-vidminy.html'+q;}catch(e){}</script>
+<script>document.getElementById("star").onclick=function(e){e.preventDefault();document.getElementById("starnote").classList.toggle("open")}</script>
+</body>
+</html>
