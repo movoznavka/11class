@@ -1311,9 +1311,21 @@ function paintNotice_(){
   const old = document.getElementById('noticeBox'); if (old) old.remove();
   const seen = noticeSeen_(), items = [];
   document.querySelectorAll('[data-testkey].homework').forEach(function(el){
-    const wrap = el.closest('.card-wrap'); if (!wrap || !isShown_(el)) return;
-    const t = wrap.querySelector('.card-title'); const hw = el.querySelector('.hw-badge');
-    items.push({ ico:'📝', text:'ДЗ' + (hw ? hw.textContent.replace(/^\s*·\s*ДЗ/,'') : '') + ': ' + (t ? t.textContent : 'тест'), href: el.getAttribute('href'), key: null, hw: true });
+    if (!isShown_(el) || el.getAttribute('href') === '#') return;
+    const hw = el.querySelector('.hw-badge');
+    const num = hw ? hw.textContent.replace(/^\s*·\s*ДЗ/,'') : '';
+    let name = '';
+    const wrap = el.closest('.card-wrap');
+    if (wrap) { const t = wrap.querySelector('.card-title'); name = t ? t.textContent : 'тест'; }
+    else {
+      // загальний тест / тест на відповідність розділу чи підгрупи
+      const lab = el.textContent.replace(hw ? hw.textContent : '', '').replace(/^[^А-Яа-яІіЇїЄє]+/, '').trim();
+      const sg = el.closest('.subgroup'), bl = el.closest('.block');
+      const st = sg && sg.querySelector('.subgroup-title'), bt = bl && bl.querySelector('.block-title');
+      const where = (st && st.textContent.trim()) || (bt && bt.textContent.trim()) || '';
+      name = lab + (where ? ' · ' + where : '');
+    }
+    items.push({ ico:'📝', text:'ДЗ' + num + ': ' + name, href: el.getAttribute('href'), key: null, hw: true });
   });
   // Наголоси: щодня світиться, поки сьогодні тест не пройдено; після тесту зникає до завтра
   const nt = document.querySelector('.block[data-blk="nah"] .test-pill');
