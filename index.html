@@ -1427,7 +1427,9 @@ function paintNah_(name){
 }
 const ALWAYS_OPEN = ["https://movoznavka.github.io/11class/naholosy-kartky.html","https://movoznavka.github.io/11class/naholosy-test.html"];
 function applyAccessAndRender_(studentCode, allowed, displayName){
-  allowed = (allowed || []).concat(ALWAYS_OPEN.filter(function(h){ return (allowed||[]).indexOf(h) === -1; }));
+  // «!naholosy» у списку учня = вчителька закрила Наголоси кнопкою в боті
+  allowed = allowed || [];
+  if (allowed.indexOf('!naholosy') === -1) allowed = allowed.concat(ALWAYS_OPEN.filter(function(h){ return allowed.indexOf(h) === -1; }));
   const desc = document.getElementById('subDesc');
   if (desc) desc.remove();
 
