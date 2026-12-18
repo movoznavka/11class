@@ -1144,7 +1144,7 @@ function baseName_(href){
   return f ? 'baza-' + f.replace(/^urok8?-/,'') + '.html' : '';
 }
 function basePillHtml(it){
-  if (!it || it.status === 'soon' || !/\.html/.test(it.href || '') || /naholosy/.test(it.href)) return '';
+  if (!it || it.status === 'soon' || !/\.html/.test(it.href || '') || /naholosy|teksty|nmt-simulator/.test(it.href)) return '';
   return `<a class="base-pill soon" href="#" data-base="${baseName_(it.href)}" style="display:none">📋 Для вивчення</a>`;
 }
 function paintBase_(){
