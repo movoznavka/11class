@@ -1325,7 +1325,7 @@ function paintNotice_(){
   if (!items.length) return;
   const box = document.createElement('div'); box.id = 'noticeBox'; box.className = 'notice';
   const shown = items.slice(0, 6);
-  box.innerHTML = '<div class="notice-h">🔔 Для тебе' + (items.length>6 ? ' (ще ' + (items.length-6) + ' нижче)' : '') + '</div>' +
+  box.innerHTML = '<div class="notice-h">🔔 Для тебе</div>' +
     shown.map(function(it, i){ return '<a class="notice-i' + (it.hw?' hw':'') + '" href="' + it.href + '" data-i="' + i + '"><span>' + it.ico + '</span><b>' + it.text.replace(/</g,'&lt;') + '</b><em>›</em></a>'; }).join('');
   box.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ const it = shown[+a.dataset.i]; if (it.key) noticeMark_(it.key); }); });
   document.querySelector('.wrap').insertBefore(box, document.getElementById('blocks'));
@@ -1339,6 +1339,7 @@ function applyHomework(map){
   document.querySelectorAll('[data-testkey]').forEach(function(el){
     const hw = map[el.getAttribute('data-testkey')];
     if(!hw) return;
+    if (hwSlugDone_(el.getAttribute('data-testkey'), el)) return;   // результат уже надіслано
     el.classList.add('homework');
     if(!el.querySelector('.hw-badge')){
       const span = document.createElement('span');
@@ -1590,6 +1591,17 @@ const PROGRESS_ALIASES = {
  "відокремлені члени речення · загальний тест": "vidokremleni-zagalnyi",
  "складне речення · загальний тест": "skladne-zahalnyi"
 };
+function hwSlugDone_(testkey, el){
+  const m = (testkey || '').match(/([^\/?#]+?)\.html/);
+  if (m && window.__doneKeys && window.__doneKeys[m[1].toLowerCase()]) return true;
+  // запасний варіант: назва тесту у результаті збігається з назвою теми
+  if (el && window.__results) {
+    const w = el.closest('.card-wrap'), t = w && w.querySelector('.card-title');
+    const nm = t ? normName_(t.textContent) : '';
+    if (nm) return window.__results.some(function(r){ const x = normName_(r.n); return x === nm || x.slice(-(nm.length+3)) === ' · ' + nm || x.slice(-(nm.length+1)) === ' ' + nm; });
+  }
+  return false;
+}
 function computeProgress_(){
   const res = window.__results, all = window.__allTopics;
   if (!res || !all || !all.length) return;
@@ -1599,6 +1611,15 @@ function computeProgress_(){
     if (f) doneKeys[f] = true;
     (r.l.match(/[^\/?#=]+?\.html/g) || []).forEach(function(x){ doneKeys[x.replace(/\.html$/,'')] = true; });
   });
+  window.__doneKeys = doneKeys;
+  // ДЗ, за яким уже є результат учня, більше не світиться
+  document.querySelectorAll('[data-testkey].homework').forEach(function(el){
+    if (hwSlugDone_(el.getAttribute('data-testkey'), el)) {
+      el.classList.remove('homework');
+      const b = el.querySelector('.hw-badge'); if (b) b.remove();
+    }
+  });
+  try{ paintNotice_(); }catch(e){}
   let done = 0;
   all.forEach(function(tp){ if (tp.k && doneKeys[tp.k]) done++; });
   window.__progressPct = Math.round(done * 100 / all.length);
