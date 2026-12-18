@@ -775,6 +775,12 @@
   .nah-day{margin-top:9px;padding:8px 12px;border-radius:12px;font-weight:800;font-size:13.5px;line-height:1.35}
   .nah-day.todo{background:#FFE9B8;color:#7A3B00}
   .nah-day.done{background:#DDF5E4;color:#17663A}
+.notice{margin:6px 0 26px;padding:14px 14px 10px;border-radius:22px;background:var(--card);box-shadow:0 14px 34px -22px rgba(19,33,59,.5);border:2px solid var(--c1-b)}
+  .notice-h{font-weight:800;font-size:15px;margin:0 4px 8px;color:var(--ink)}
+  .notice-i{display:flex;align-items:center;gap:10px;padding:12px 12px;margin:0 0 6px;border-radius:14px;background:var(--bg-soft);color:var(--ink)!important;text-decoration:none;font-size:15px}
+  .notice-i b{flex:1;font-weight:700;line-height:1.3}.notice-i em{font-style:normal;font-weight:800;color:var(--c1-b);font-size:20px}
+  .notice-i.hw{background:linear-gradient(135deg,#FFE27A,#FF9A3D);color:#7A3B00!important;animation:hwGlow 1.6s ease-in-out infinite}
+  .notice-i.hw em{color:#7A3B00}
   .nah-prog .bar i{display:block;height:100%;background:var(--c1-b);border-radius:99px}
 </style>
 </head>
@@ -1294,7 +1300,39 @@ function refreshVisibility_(){
   if (hasAnyOpen_()){
     const m = document.getElementById('noTopicsMsg'); if (m) m.remove();
   }
+  try{ paintNotice_(); }catch(e){}
 }
+// ---- Сповіщення учню: ДЗ і нові теми одним списком, натиснув — і одразу на місці ----
+let _noticeWho = '';
+function noticeSeen_(){ try{ return JSON.parse(localStorage.getItem('nt_seen::'+_noticeWho)||'[]'); }catch(e){ return []; } }
+function noticeMark_(key){ try{ const a = noticeSeen_(); if (a.indexOf(key)<0){ a.push(key); localStorage.setItem('nt_seen::'+_noticeWho, JSON.stringify(a.slice(-300))); } }catch(e){} }
+function paintNotice_(){
+  if (document.body.classList.contains('teacher-mode') || !_allowed) return;
+  const old = document.getElementById('noticeBox'); if (old) old.remove();
+  const seen = noticeSeen_(), items = [];
+  document.querySelectorAll('[data-testkey].homework').forEach(function(el){
+    const wrap = el.closest('.card-wrap'); if (!wrap || !isShown_(el)) return;
+    const t = wrap.querySelector('.card-title'); const hw = el.querySelector('.hw-badge');
+    items.push({ ico:'📝', text:'ДЗ' + (hw ? hw.textContent.replace(/^\s*·\s*ДЗ/,'') : '') + ': ' + (t ? t.textContent : 'тест'), href: el.getAttribute('href'), key: null, hw: true });
+  });
+  document.querySelectorAll('.card-wrap').forEach(function(wrap){
+    const c = wrap.querySelector('.card'); if (!c) return;
+    const key = c.getAttribute('data-key');
+    if (ALWAYS_OPEN.indexOf(key) > -1 || seen.indexOf(key) > -1 || c.getAttribute('href') === '#') return;
+    const t = wrap.querySelector('.card-title');
+    items.push({ ico:'🆕', text: t ? t.textContent : key, href: c.getAttribute('href'), key: key });
+  });
+  if (!items.length) return;
+  const box = document.createElement('div'); box.id = 'noticeBox'; box.className = 'notice';
+  const shown = items.slice(0, 6);
+  box.innerHTML = '<div class="notice-h">🔔 Для тебе' + (items.length>6 ? ' (ще ' + (items.length-6) + ' нижче)' : '') + '</div>' +
+    shown.map(function(it, i){ return '<a class="notice-i' + (it.hw?' hw':'') + '" href="' + it.href + '" data-i="' + i + '"><span>' + it.ico + '</span><b>' + it.text.replace(/</g,'&lt;') + '</b><em>›</em></a>'; }).join('');
+  box.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ const it = shown[+a.dataset.i]; if (it.key) noticeMark_(it.key); }); });
+  document.querySelector('.wrap').insertBefore(box, document.getElementById('blocks'));
+}
+document.addEventListener('click', function(e){
+  const c = e.target.closest && e.target.closest('.card'); if (c && c.getAttribute('data-key') && !document.body.classList.contains('teacher-mode')) noticeMark_(c.getAttribute('data-key'));
+});
 function applyHomework(map){
   map = map || {};
   _lastHomeworkMap = map;
@@ -1459,6 +1497,7 @@ function applyAccessAndRender_(studentCode, allowed, displayName){
       a.setAttribute('href', appendStudentParam_(h, displayName));
     }
   });
+  _noticeWho = (displayName || studentCode || '').toString();
   paintNah_(displayName);
   refreshVisibility_();
   markRepeat_();   // значки «Повторити» на картках, що лишились
