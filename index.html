@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Уроки й тести · Навігація</title>
+<title>Уроки й тести · 5-9 клас</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -155,8 +155,6 @@
     border-radius:50%;
     background:var(--c1-b);
   }
-  .sg-pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;}
-  .subgroup-test-pill.match.ready{background:rgba(214,232,255,.95);color:#1f5fbf;}
   .subgroup-test-pill{
     display:inline-flex;
     align-items:center;
@@ -192,64 +190,6 @@
     display:grid;
     grid-template-columns:repeat(auto-fill, minmax(250px, 1fr));
     gap:14px;
-  }
-
-  /* НМТ: одна довга вузька плашка посередині */
-  .block[data-blk="nmt"] .grid{ grid-template-columns:1fr; justify-items:center; }
-  .block[data-blk="nmt"] .card-wrap{ width:100%; max-width:640px; }
-  .block[data-blk="nmt"] .card{
-    display:grid; grid-template-columns:auto 1fr auto; grid-template-rows:auto auto;
-    column-gap:16px; row-gap:8px; align-items:center; padding:14px 22px;
-  }
-  .block[data-blk="nmt"] .card-top{ display:contents; }
-  .block[data-blk="nmt"] .tile{ grid-column:1; grid-row:1 / span 2; }
-  .block[data-blk="nmt"] .card-title{ grid-column:2; grid-row:1; align-self:end; }
-  .block[data-blk="nmt"] .card-sub{ grid-column:2; grid-row:2; align-self:start; }
-  .block[data-blk="nmt"] .status{ grid-column:3; grid-row:1; justify-self:end; align-self:end; }
-  .block[data-blk="nmt"] .open-badge{ grid-column:3; grid-row:2; justify-self:end; align-self:start; }
-  /* НМТ: виділена «акцентна» плашка */
-  .block[data-blk="nmt"] .card{
-    background:linear-gradient(120deg,#2f6bff 0%,#6a5cff 55%,#9a5cff 100%) !important;
-    color:#fff; overflow:visible;
-    box-shadow:0 16px 34px -14px rgba(74,84,255,.65), 0 0 0 1px rgba(255,255,255,.35) inset;
-  }
-  .block[data-blk="nmt"] .card-title{ color:#fff; font-size:18px; }
-  .block[data-blk="nmt"] .card-sub{ color:rgba(255,255,255,.86); }
-  .block[data-blk="nmt"] .tile{ background:rgba(255,255,255,.95); color:#4a54ff; box-shadow:0 6px 14px -6px rgba(0,0,0,.35); }
-  .block[data-blk="nmt"] .status.ready{ background:rgba(255,255,255,.22); color:#fff; box-shadow:none; }
-  .block[data-blk="nmt"] .open-badge{ margin-top:0; white-space:nowrap; }
-  .block[data-blk="nmt"] .open-badge.open{ background:rgba(255,255,255,.95); color:#3a46d8; box-shadow:none; }
-  .block[data-blk="nmt"] .open-badge.closed{ background:rgba(255,255,255,.9); color:#c0392b; }
-  .block[data-blk="nmt"] .block-title::after{ content:" 🎯"; }
-  .block[data-blk="nmt"] .card:hover{ transform:translateY(-2px); box-shadow:0 20px 40px -14px rgba(74,84,255,.8), 0 0 0 1px rgba(255,255,255,.45) inset; }
-  .block[data-blk="nmt"] .card{ background-size:200% 100% !important; animation:nmtShift 9s ease-in-out infinite alternate; }
-  @keyframes nmtShift{ from{background-position:0% 50%;} to{background-position:100% 50%;} }
-  @media (prefers-reduced-motion: reduce){ .block[data-blk="nmt"] .card{ animation:none; } }
-  @media (max-width:520px){
-    .block[data-blk="nmt"] .card{ grid-template-columns:auto 1fr; }
-    .block[data-blk="nmt"] .status{ grid-column:2; grid-row:3; justify-self:start; }
-    .block[data-blk="nmt"] .open-badge{ grid-column:2; grid-row:4; justify-self:start; }
-    .block[data-blk="nmt"] .tile{ grid-row:1 / span 4; }
-  }
-
-  /* Тексти: довга широка плашка, кольори — як у звичайних тем */
-  .block[data-blk="txt"] .grid{ grid-template-columns:1fr; justify-items:center; }
-  .block[data-blk="txt"] .card-wrap{ width:100%; max-width:640px; }
-  .block[data-blk="txt"] .card{
-    display:grid; grid-template-columns:auto 1fr auto; grid-template-rows:auto auto;
-    column-gap:16px; row-gap:8px; align-items:center; padding:14px 22px;
-  }
-  .block[data-blk="txt"] .card-top{ display:contents; }
-  .block[data-blk="txt"] .tile{ grid-column:1; grid-row:1 / span 2; }
-  .block[data-blk="txt"] .card-title{ grid-column:2; grid-row:1; align-self:end; }
-  .block[data-blk="txt"] .card-sub{ grid-column:2; grid-row:2; align-self:start; }
-  .block[data-blk="txt"] .status{ grid-column:3; grid-row:1; justify-self:end; align-self:end; }
-  .block[data-blk="txt"] .open-badge{ grid-column:3; grid-row:2; justify-self:end; align-self:start; margin-top:0; white-space:nowrap; }
-  @media (max-width:520px){
-    .block[data-blk="txt"] .card{ grid-template-columns:auto 1fr; }
-    .block[data-blk="txt"] .status{ grid-column:2; grid-row:3; justify-self:start; }
-    .block[data-blk="txt"] .open-badge{ grid-column:2; grid-row:4; justify-self:start; }
-    .block[data-blk="txt"] .tile{ grid-row:1 / span 4; }
   }
 
   .card-wrap{
@@ -504,14 +444,25 @@
     --tile-tint:rgba(47,111,181,0.22); --accent-soft:rgba(47,111,181,0.12);
     --veil-bg:linear-gradient(90deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.22) 55%, rgba(255,255,255,0) 88%); --veil-m:none;
   }
-  body[data-theme="winter"] #scene{ background-image:url("bg/winter.jpg"); background-position:100% center; }
+  body[data-theme="winter"] #scene{ background-image:url("bg/winter-79.jpg"); background-position:100% center; }
+  body.cls56[data-theme="winter"] #scene{ background-image:url("bg/winter-56.jpg"); }
   @media (max-width:700px){ body[data-theme="winter"] #scene{ background-position:85% center; } }
   body[data-theme="newyear"]{
     --c1-a:#FFB067; --c1-b:#D4501A; --c1-sh:rgba(212,80,26,0.4);
     --tile-tint:rgba(212,80,26,0.22); --accent-soft:rgba(212,80,26,0.12);
     --veil-bg:linear-gradient(90deg, rgba(255,236,210,0.3) 0%, rgba(255,236,210,0.12) 55%, rgba(255,236,210,0) 88%); --veil-m:none;
   }
-  body[data-theme="newyear"] #scene{ background-image:url("bg/newyear.jpg"); background-position:100% center; }
+  body[data-theme="newyear"] #scene{ background-image:url("bg/newyear-79.jpg"); background-position:center center; }
+  body.cls56[data-theme="newyear"] #scene{ background-image:url("bg/newyear-56.jpg"); }
+  body[data-theme="newyear"]{ --veil-bg:none; --veil-m:none; }
+  /* Новорічне фото — яскраве, без білої вуалі; текст тримається на власних «скляних» підкладках */
+  body[data-theme="newyear"] h1, body[data-theme="newyear"] .sub, body[data-theme="newyear"] .block-title{
+    width:fit-content; border-radius:16px; background:rgba(255,250,242,.82);
+    -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); text-shadow:none; box-shadow:0 6px 18px -10px rgba(90,40,20,.35); }
+  body[data-theme="newyear"] h1{ padding:2px 16px; }
+  body[data-theme="newyear"] .sub{ padding:10px 16px; color:#3A2A22; }
+  body[data-theme="newyear"] .block-title{ padding:6px 14px; }
+  body[data-theme="newyear"] .subgroup-title{ background:rgba(255,248,238,.93); color:#B8202E; box-shadow:0 4px 14px -8px rgba(90,40,20,.4); }
   @media (max-width:700px){ body[data-theme="newyear"] #scene{ background-position:90% center; } }
   body[data-theme="love"]{
     --c1-a:#FF8DB0; --c1-b:#D6336C; --c1-sh:rgba(214,51,108,0.4);
@@ -631,7 +582,6 @@
     filter:drop-shadow(0 2px 2px rgba(95,125,170,.25));
   }
   body[data-theme="winter"] .card-wrap:nth-child(2n) .card::before{ transform:translateY(-38%) scaleX(-1); }
-  body[data-theme="winter"] .block[data-blk="nmt"] .card::before{ aspect-ratio:auto; height:46px; background-size:100% 100%; }
   body[data-theme="winter"] .test-pill::before, body[data-theme="winter"] .block-test-pill::before,
   body[data-theme="winter"] .subgroup-test-pill::before{
     left:-5px; right:-5px; aspect-ratio:11.27; background-image:var(--snow-pill); transform:translateY(-68%);
@@ -648,7 +598,7 @@
      на ::before (анімується лише opacity, тож плавно й без навантаження); ::after посилює світло при наведенні. */
   body[data-theme="newyear"] .card{
     position:relative; isolation:isolate;
-    background:rgba(255,250,238,.9);
+    background:rgba(255,251,242,.97);
     box-shadow:
       0 0 0 1px rgba(255,246,222,.95),
       0 0 10px 1px rgba(255,224,160,.5),
@@ -744,57 +694,101 @@
   body[data-theme="halloween"] .kicker{ background:rgba(28,10,44,.6); }
   body[data-theme="independence"], body[data-theme="easter"], body[data-theme="women"],
   body[data-theme="vyshyvanka"], body[data-theme="school"]{ --glass:rgba(255,255,255,.74); }
+  .pills{
+    display:flex;
+    gap:8px;
+  }
+  .pills .test-pill{ flex:1; }
 
-  /* --- Пілюлі в заголовку великого блока: «Відповідність» зліва, «Загальний тест» справа і яскравіший --- */
-  .block-pills{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-left:auto; }
-  .block-test-pill.match{ font-size:12px !important; padding:8px 14px !important; opacity:.92; }
-  .block-test-pill:not(.match).ready{
-    font-size:15px !important; font-weight:800 !important;
-    padding:12px 24px !important;
+  .test-pill.tasks.ready{
+    color:var(--c1-b);
+    background:rgba(168,138,237,0.15);
   }
-  .block-test-pill:not(.match).ready:hover{ transform:translateY(-2px); }
-  @media (max-width:640px){
-    .block-pills{ width:100%; margin-left:0; justify-content:flex-start; }
-    .block-test-pill:not(.match).ready{ font-size:14.5px !important; padding:11px 20px !important; }
+  .test-pill.tasks.ready:hover{
+    box-shadow: 0 10px 20px -14px var(--c1-sh);
   }
-/* Наголоси: вузька горизонтальна плашка, як «Тексти» */
-  .block[data-blk="nah"] .grid{ grid-template-columns:1fr; justify-items:center; }
-  .block[data-blk="nah"] .card-wrap{ width:100%; max-width:460px; }
-  .block[data-blk="nah"] .card{
-    display:grid; grid-template-columns:auto 1fr auto; grid-template-rows:auto auto;
-    column-gap:14px; row-gap:6px; align-items:center; padding:14px 20px;
+
+
+  .class-nav{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(84px, 1fr));
+    gap:12px;
+    margin-bottom:32px;
+    max-width:560px;
   }
-  .block[data-blk="nah"] .card-top{ display:contents; }
-  .block[data-blk="nah"] .tile{ grid-column:1; grid-row:1 / span 2; }
-  .block[data-blk="nah"] .card-title{ grid-column:2; grid-row:1; align-self:end; }
-  .block[data-blk="nah"] .card-sub{ grid-column:2; grid-row:2; align-self:start; }
-  .block[data-blk="nah"] .status{ grid-column:3; grid-row:1; justify-self:end; align-self:end; }
-  .block[data-blk="nah"] .nah-prog{grid-column:1 / -1;grid-row:3;margin:4px 0 0;font-weight:700;font-size:13px;color:var(--ink)}
-  .nah-prog .bar{height:7px;border-radius:99px;background:rgba(0,0,0,.12);overflow:hidden;margin-top:5px}
-  .block[data-blk="nah"] .test-pill:not(.nah-done){ animation: hwGlow 1.6s ease-in-out infinite; }
-  .nah-day{margin-top:9px;padding:8px 12px;border-radius:12px;font-weight:800;font-size:13.5px;line-height:1.35}
-  .nah-day.todo{background:#FFE9B8;color:#7A3B00}
-  .nah-day.done{background:#DDF5E4;color:#17663A}
-.notice{margin:6px 0 26px;padding:14px 14px 10px;border-radius:22px;background:var(--card);box-shadow:0 14px 34px -22px rgba(19,33,59,.5);border:2px solid var(--c1-b)}
-  .notice-h{font-weight:800;font-size:15px;margin:0 4px 8px;color:var(--ink)}
-  .notice-i{display:flex;align-items:center;gap:10px;padding:12px 12px;margin:0 0 6px;border-radius:14px;background:var(--bg-soft);color:var(--ink)!important;text-decoration:none;font-size:15px}
-  .notice-i b{flex:1;font-weight:700;line-height:1.3}.notice-i em{font-style:normal;font-weight:800;color:var(--c1-b);font-size:20px}
-  .notice-i.hw{background:linear-gradient(135deg,#FFE27A,#FF9A3D);color:#7A3B00!important;animation:hwGlow 1.6s ease-in-out infinite}
-  .notice-i.hw em{color:#7A3B00}
-  .nah-prog .bar i{display:block;height:100%;background:var(--c1-b);border-radius:99px}
+  .class-nav a{
+    text-decoration:none;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:2px;
+    padding:18px 10px;
+    border-radius:20px;
+    background:var(--card);
+    color:var(--ink);
+    box-shadow: 0 14px 26px -18px rgba(19,33,59,0.35);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .class-nav a .num{
+    font-family:'Manrope',sans-serif;
+    font-weight:800;
+    font-size:26px;
+    color:var(--c1-b);
+    line-height:1;
+  }
+  .class-nav a .lbl{
+    font-family:'Manrope',sans-serif;
+    font-weight:700;
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:.03em;
+    color:var(--ink-soft);
+  }
+  .class-nav a:hover{
+    transform:translateY(-3px);
+    box-shadow: 0 18px 30px -16px rgba(19,33,59,0.4);
+  }
+
+  /* --- Клас-пікер: у режимі вчителя теми ховаються, поки не обрано клас --- */
+  body.teacher-mode .block, body.tabs-mode .block{
+    display:none;
+  }
+  body.teacher-mode .block.active, body.tabs-mode .block.active{
+    display:block;
+  }
+  .class-nav a.active{
+    background: var(--c1-b);
+    box-shadow: 0 18px 30px -16px var(--c1-sh);
+  }
+  .class-nav a.active .num,
+  .class-nav a.active .lbl{
+    color:#fff;
+  }
+  /* Учень бачить під темою лише кнопки, задані як ДЗ («Тест до теми» / «Завдання»). */
+  body.student-view .card-wrap .pills .test-pill:not(.homework){ display:none !important; }
+  body.student-view .card-wrap .pills:not(:has(.homework)){ display:none !important; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="topbar">
-    <div class="kicker">Навігація</div>
+    <div class="kicker">Навігація · 5-9 клас</div>
     <div class="kicker tag">для вчителя</div>
   </div>
 
   <div class="teacher-banner">Режим вчителя — учні цього не бачать</div>
 
   <h1>Усі <span class="hl">теми</span></h1>
-  <p class="sub" id="subDesc">Кожному учню — своє посилання з кодом (…/index.html?u=Maryna). Він бачить лише ті теми, які ви йому відкрили — і урок, і тест до нього. Собі додайте в кінець ?vchytel=1 — побачите все і хто що має відкритим.</p>
+  <p class="sub" id="subDesc">Кожному учню — своє посилання з кодом (…/index.html?u=Ім'я). Він бачить лише ті теми, які ви йому відкрили — і урок, і тест до нього. Собі додайте в кінець ?vchytel=1 — побачите все і хто що має відкритим. Оберіть клас нижче, щоб побачити його теми.</p>
+
+  <div class="class-nav" id="classNav">
+    <a href="#klas-5"><span class="num">5</span><span class="lbl">клас</span></a>
+    <a href="#klas-6"><span class="num">6</span><span class="lbl">клас</span></a>
+    <a href="#klas-7"><span class="num">7</span><span class="lbl">клас</span></a>
+    <a href="#klas-8"><span class="num">8</span><span class="lbl">клас</span></a>
+    <a href="#klas-9"><span class="num">9</span><span class="lbl">клас</span></a>
+  </div>
 
   <div id="blocks"></div>
 
@@ -842,278 +836,868 @@
 
 const BLOCKS = [
   {
-    name: "Наголоси",
+    name: "5 клас",
     subgroups: [
-      { title: null, items: [
-        {icon: "Н", status: "ready", title: "Наголоси", desc: "",
-          href: "https://movoznavka.github.io/11class/naholosy-kartky.html",
-          test: {status: "ready", href: "https://movoznavka.github.io/11class/naholosy-test.html"}}
+      { title: "ЛЕКСИКОЛОГІЯ", items: [
+        {icon: "Л", status: "ready", title: "Лексичне значення слова. Однозначні та багатозначні слова", href: "urok5-leksychne-znachennya-slova-odnoznachni-ta-bahatoznachni-slova.html",
+          test: {status: "soon", href: "leksychne-znachennya-slova-odnoznachni-ta-bahatoznachni-slova5.html"},
+          tasks: {status: "soon", href: "zavdannya5-leksychne-znachennya-slova-odnoznachni-ta-bahatoznachni-slova.html"}},
+        {icon: "П", status: "ready", title: "Пряме і переносне значення слова", href: "urok5-pryame-i-perenosne-znachennya-slova.html",
+          test: {status: "soon", href: "pryame-i-perenosne-znachennya-slova5.html"},
+          tasks: {status: "soon", href: "zavdannya5-pryame-i-perenosne-znachennya-slova.html"}},
+        {icon: "С", status: "ready", title: "Синоніми", href: "urok5-synonimy.html",
+          test: {status: "soon", href: "synonimy5.html"},
+          tasks: {status: "soon", href: "zavdannya5-synonimy.html"}},
+        {icon: "А", status: "ready", title: "Антоніми", href: "urok5-antonimy.html",
+          test: {status: "soon", href: "antonimy5.html"},
+          tasks: {status: "soon", href: "zavdannya5-antonimy.html"}},
+        {icon: "О", status: "ready", title: "Омоніми", href: "urok5-omonimy.html",
+          test: {status: "soon", href: "omonimy5.html"},
+          tasks: {status: "soon", href: "zavdannya5-omonimy.html"}},
+        {icon: "П", status: "ready", title: "Пароніми", href: "urok5-paronimy.html",
+          test: {status: "soon", href: "paronimy5.html"},
+          tasks: {status: "soon", href: "zavdannya5-paronimy.html"}},
+        {icon: "П", status: "ready", title: "Правильне вживання слів", href: "urok5-pravylne-vzhyvannya-sliv.html",
+          test: {status: "soon", href: "pravylne-vzhyvannya-sliv5.html"},
+          tasks: {status: "soon", href: "zavdannya5-pravylne-vzhyvannya-sliv.html"}},
+        {icon: "У", status: "ready", title: "Узагальнення вивченого з розділу «Лексикологія»", href: "urok5-uzahalnennya-vyvchenoho-z-rozdilu-leksykolohiya.html",
+          test: {status: "soon", href: "uzahalnennya-vyvchenoho-z-rozdilu-leksykolohiya5.html"},
+          tasks: {status: "soon", href: "zavdannya5-uzahalnennya-vyvchenoho-z-rozdilu-leksykolohiya.html"}}
+      ]},
+      { title: "БУДОВА СЛОВА. ОРФОГРАФІЯ", items: [
+        {icon: "О", status: "ready", title: "Основа слова та закінчення. Змінні і незмінні слова", href: "urok5-osnova-slova-ta-zakinchennya-zminni-i-nezminni-slova.html",
+          test: {status: "soon", href: "osnova-slova-ta-zakinchennya-zminni-i-nezminni-slova5.html"},
+          tasks: {status: "soon", href: "zavdannya5-osnova-slova-ta-zakinchennya-zminni-i-nezminni-slova.html"}},
+        {icon: "К", status: "ready", title: "Корінь слова. Спільнокореневі слова та форми слова", href: "urok5-korin-slova-spilnokorenevi-slova-ta-formy-slova.html",
+          test: {status: "soon", href: "korin-slova-spilnokorenevi-slova-ta-formy-slova5.html"},
+          tasks: {status: "soon", href: "zavdannya5-korin-slova-spilnokorenevi-slova-ta-formy-slova.html"}},
+        {icon: "П", status: "ready", title: "Префікс", href: "urok5-prefiks.html",
+          test: {status: "soon", href: "prefiks5.html"},
+          tasks: {status: "soon", href: "zavdannya5-prefiks.html"}},
+        {icon: "С", status: "ready", title: "Суфікс", href: "urok5-sufiks.html",
+          test: {status: "soon", href: "sufiks5.html"},
+          tasks: {status: "soon", href: "zavdannya5-sufiks.html"}},
+        {icon: "П", status: "ready", title: "Правопис значущих частин слова (повторення). Орфограма", href: "urok5-pravopys-znachushchykh-chastyn-slova-povtorennya-orfohrama.html",
+          test: {status: "soon", href: "pravopys-znachushchykh-chastyn-slova-povtorennya-orfohrama5.html"},
+          tasks: {status: "soon", href: "zavdannya5-pravopys-znachushchykh-chastyn-slova-povtorennya-orfohrama.html"}},
+        {icon: "Н", status: "ready", title: "Написання префіксів пре-, при-, прі-", href: "urok5-napysannya-prefiksiv-pre-pry-pri.html",
+          test: {status: "soon", href: "napysannya-prefiksiv-pre-pry-pri5.html"},
+          tasks: {status: "soon", href: "zavdannya5-napysannya-prefiksiv-pre-pry-pri.html"}},
+        {icon: "У", status: "ready", title: "Узагальнення вивченого з розділу «Будова слова. Орфографія»", href: "urok5-uzahalnennya-vyvchenoho-z-rozdilu-budova-slova-orfohrafiya.html",
+          test: {status: "soon", href: "uzahalnennya-vyvchenoho-z-rozdilu-budova-slova-orfohrafiya5.html"},
+          tasks: {status: "soon", href: "zavdannya5-uzahalnennya-vyvchenoho-z-rozdilu-budova-slova-orfohrafiya.html"}}
+      ]},
+      { title: "ФОНЕТИКА. ГРАФІКА. ОРФОЕПІЯ. ОРФОГРАФІЯ", items: [
+        {icon: "З", status: "ready", title: "Звуки мови і звуки мовлення. Звуки голосні і приголосні", href: "urok5-zvuky-movy-i-zvuky-movlennya-zvuky-holosni-i-pryholosni.html",
+          test: {status: "soon", href: "zvuky-movy-i-zvuky-movlennya-zvuky-holosni-i-pryholosni5.html"},
+          tasks: {status: "soon", href: "zavdannya5-zvuky-movy-i-zvuky-movlennya-zvuky-holosni-i-pryholosni.html"}},
+        {icon: "П", status: "ready", title: "Приголосні тверді та м'які", href: "urok5-pryholosni-tverdi-ta-myaki.html",
+          test: {status: "soon", href: "pryholosni-tverdi-ta-myaki5.html"},
+          tasks: {status: "soon", href: "zavdannya5-pryholosni-tverdi-ta-myaki.html"}},
+        {icon: "П", status: "ready", title: "Приголосні дзвінкі та глухі", href: "urok5-pryholosni-dzvinki-ta-hlukhi.html",
+          test: {status: "soon", href: "pryholosni-dzvinki-ta-hlukhi5.html"},
+          tasks: {status: "soon", href: "zavdannya5-pryholosni-dzvinki-ta-hlukhi.html"}},
+        {icon: "П", status: "ready", title: "Позначення звуків на письмі. Алфавіт", href: "urok5-poznachennya-zvukiv-na-pysmi-alfavit.html",
+          test: {status: "soon", href: "poznachennya-zvukiv-na-pysmi-alfavit5.html"},
+          tasks: {status: "soon", href: "zavdannya5-poznachennya-zvukiv-na-pysmi-alfavit.html"}},
+        {icon: "С", status: "ready", title: "Склад. Правила переносу слова з рядка в рядок", href: "urok5-sklad-pravyla-perenosu-slova-z-ryadka-v-ryadok.html",
+          test: {status: "soon", href: "sklad-pravyla-perenosu-slova-z-ryadka-v-ryadok5.html"},
+          tasks: {status: "soon", href: "zavdannya5-sklad-pravyla-perenosu-slova-z-ryadka-v-ryadok.html"}},
+        {icon: "Н", status: "ready", title: "Наголос", href: "urok5-naholos.html",
+          test: {status: "soon", href: "naholos5.html"},
+          tasks: {status: "soon", href: "zavdannya5-naholos.html"}},
+        {icon: "В", status: "ready", title: "Вимова голосних. Позначення на письмі ненаголошених [е], [и] в коренях слів", href: "urok5-vymova-holosnykh-poznachennya-na-pysmi-nenaholoshenykh-e-y-v-korenyakh-sliv.html",
+          test: {status: "soon", href: "vymova-holosnykh-poznachennya-na-pysmi-nenaholoshenykh-e-y-v-korenyakh-sliv5.html"},
+          tasks: {status: "soon", href: "zavdannya5-vymova-holosnykh-poznachennya-na-pysmi-nenaholoshenykh-e-y-v-korenyakh-sliv.html"}},
+        {icon: "В", status: "ready", title: "Вимова приголосних звуків. Уподібнення приголосних", href: "urok5-vymova-pryholosnykh-zvukiv-upodibnennya-pryholosnykh.html",
+          test: {status: "soon", href: "vymova-pryholosnykh-zvukiv-upodibnennya-pryholosnykh5.html"},
+          tasks: {status: "soon", href: "zavdannya5-vymova-pryholosnykh-zvukiv-upodibnennya-pryholosnykh.html"}},
+        {icon: "П", status: "ready", title: "Правопис префіксів з- (с-, зі-), роз- (розі-), без-", href: "urok5-pravopys-prefiksiv-z-s-zi-roz-rozi-bez.html",
+          test: {status: "soon", href: "pravopys-prefiksiv-z-s-zi-roz-rozi-bez5.html"},
+          tasks: {status: "soon", href: "zavdannya5-pravopys-prefiksiv-z-s-zi-roz-rozi-bez.html"}},
+        {icon: "С", status: "ready", title: "Спрощення в групах приголосних", href: "urok5-sproshchennya-v-hrupakh-pryholosnykh.html",
+          test: {status: "soon", href: "sproshchennya-v-hrupakh-pryholosnykh5.html"},
+          tasks: {status: "soon", href: "zavdannya5-sproshchennya-v-hrupakh-pryholosnykh.html"}},
+        {icon: "Ч", status: "ready", title: "Чергування голосних звуків", href: "urok5-cherhuvannya-holosnykh-zvukiv.html",
+          test: {status: "soon", href: "cherhuvannya-holosnykh-zvukiv5.html"},
+          tasks: {status: "soon", href: "zavdannya5-cherhuvannya-holosnykh-zvukiv.html"}},
+        {icon: "Ч", status: "ready", title: "Чергування приголосних звуків", href: "urok5-cherhuvannya-pryholosnykh-zvukiv.html",
+          test: {status: "soon", href: "cherhuvannya-pryholosnykh-zvukiv5.html"},
+          tasks: {status: "soon", href: "zavdannya5-cherhuvannya-pryholosnykh-zvukiv.html"}},
+        {icon: "Ч", status: "ready", title: "Чергування [у] – [в], [і] – [й]", href: "urok5-cherhuvannya-u-v-i-y.html",
+          test: {status: "soon", href: "cherhuvannya-u-v-i-y5.html"},
+          tasks: {status: "soon", href: "zavdannya5-cherhuvannya-u-v-i-y.html"}},
+        {icon: "У", status: "ready", title: "Уживання прийменника з та його варіантів із, зі (зо)", href: "urok5-uzhyvannya-pryymennyka-z-ta-yoho-variantiv-iz-zi-zo.html",
+          test: {status: "soon", href: "uzhyvannya-pryymennyka-z-ta-yoho-variantiv-iz-zi-zo5.html"},
+          tasks: {status: "soon", href: "zavdannya5-uzhyvannya-pryymennyka-z-ta-yoho-variantiv-iz-zi-zo.html"}},
+        {icon: "П", status: "ready", title: "Позначення м'якості приголосних на письмі. Правила вживання м'якого знака", href: "urok5-poznachennya-myakosti-pryholosnykh-na-pysmi-pravyla-vzhyvannya-myakoho-znaka.html",
+          test: {status: "soon", href: "poznachennya-myakosti-pryholosnykh-na-pysmi-pravyla-vzhyvannya-myakoho-znaka5.html"},
+          tasks: {status: "soon", href: "zavdannya5-poznachennya-myakosti-pryholosnykh-na-pysmi-pravyla-vzhyvannya-myakoho-znaka.html"}},
+        {icon: "С", status: "ready", title: "Сполучення букв йо, ьо", href: "urok5-spoluchennya-bukv-yo-o.html",
+          test: {status: "soon", href: "spoluchennya-bukv-yo-o5.html"},
+          tasks: {status: "soon", href: "zavdannya5-spoluchennya-bukv-yo-o.html"}},
+        {icon: "У", status: "ready", title: "Уживання апострофа", href: "urok5-uzhyvannya-apostrofa.html",
+          test: {status: "soon", href: "uzhyvannya-apostrofa5.html"},
+          tasks: {status: "soon", href: "zavdannya5-uzhyvannya-apostrofa.html"}},
+        {icon: "П", status: "ready", title: "Подвоєння букв на позначення збігу однакових приголосних", href: "urok5-podvoyennya-bukv-na-poznachennya-zbihu-odnakovykh-pryholosnykh.html",
+          test: {status: "soon", href: "podvoyennya-bukv-na-poznachennya-zbihu-odnakovykh-pryholosnykh5.html"},
+          tasks: {status: "soon", href: "zavdannya5-podvoyennya-bukv-na-poznachennya-zbihu-odnakovykh-pryholosnykh.html"}},
+        {icon: "П", status: "ready", title: "Подвоєння букв на позначення подовжених приголосних", href: "urok5-podvoyennya-bukv-na-poznachennya-podovzhenykh-pryholosnykh.html",
+          test: {status: "soon", href: "podvoyennya-bukv-na-poznachennya-podovzhenykh-pryholosnykh5.html"},
+          tasks: {status: "soon", href: "zavdannya5-podvoyennya-bukv-na-poznachennya-podovzhenykh-pryholosnykh.html"}},
+        {icon: "У", status: "ready", title: "Узагальнення вивченого з розділу «Фонетика. Графіка. Орфоепія. Орфографія»", href: "urok5-uzahalnennya-vyvchenoho-z-rozdilu-fonetyka-hrafika-orfoepiya-orfohrafiya.html",
+          test: {status: "soon", href: "uzahalnennya-vyvchenoho-z-rozdilu-fonetyka-hrafika-orfoepiya-orfohrafiya5.html"},
+          tasks: {status: "soon", href: "zavdannya5-uzahalnennya-vyvchenoho-z-rozdilu-fonetyka-hrafika-orfoepiya-orfohrafiya.html"}}
+      ]},
+      { title: "ВІДОМОСТІ ІЗ СИНТАКСИСУ ТА ПУНКТУАЦІЇ", items: [
+        {icon: "С", status: "ready", title: "Словосполучення", href: "urok5-slovospoluchennya.html",
+          test: {status: "soon", href: "slovospoluchennya5.html"},
+          tasks: {status: "soon", href: "zavdannya5-slovospoluchennya.html"}},
+        {icon: "Г", status: "ready", title: "Граматична помилка у словосполученнях", href: "urok5-hramatychna-pomylka-u-slovospoluchennyakh.html",
+          test: {status: "soon", href: "hramatychna-pomylka-u-slovospoluchennyakh5.html"},
+          tasks: {status: "soon", href: "zavdannya5-hramatychna-pomylka-u-slovospoluchennyakh.html"}},
+        {icon: "Р", status: "ready", title: "Речення, його граматична основа", href: "urok5-rechennya-yoho-hramatychna-osnova.html",
+          test: {status: "soon", href: "rechennya-yoho-hramatychna-osnova5.html"},
+          tasks: {status: "soon", href: "zavdannya5-rechennya-yoho-hramatychna-osnova.html"}},
+        {icon: "В", status: "ready", title: "Види речень за метою висловлювання та емоційним забарвленням", href: "urok5-vydy-rechen-za-metoyu-vyslovlyuvannya-ta-emotsiynym-zabarvlennyam.html",
+          test: {status: "soon", href: "vydy-rechen-za-metoyu-vyslovlyuvannya-ta-emotsiynym-zabarvlennyam5.html"},
+          tasks: {status: "soon", href: "zavdannya5-vydy-rechen-za-metoyu-vyslovlyuvannya-ta-emotsiynym-zabarvlennyam.html"}},
+        {icon: "Д", status: "ready", title: "Додаток", href: "urok5-dodatok.html",
+          test: {status: "soon", href: "dodatok5.html"},
+          tasks: {status: "soon", href: "zavdannya5-dodatok.html"}},
+        {icon: "О", status: "ready", title: "Означення", href: "urok5-oznachennya.html",
+          test: {status: "soon", href: "oznachennya5.html"},
+          tasks: {status: "soon", href: "zavdannya5-oznachennya.html"}},
+        {icon: "О", status: "ready", title: "Обставина", href: "urok5-obstavyna.html",
+          test: {status: "soon", href: "obstavyna5.html"},
+          tasks: {status: "soon", href: "zavdannya5-obstavyna.html"}},
+        {icon: "Р", status: "ready", title: "Речення з однорідними членами", href: "urok5-rechennya-z-odnoridnymy-chlenamy.html",
+          test: {status: "soon", href: "rechennya-z-odnoridnymy-chlenamy5.html"},
+          tasks: {status: "soon", href: "zavdannya5-rechennya-z-odnoridnymy-chlenamy.html"}},
+        {icon: "У", status: "ready", title: "Узагальнювальне слово в реченнях з однорідними членами", href: "urok5-uzahalnyuvalne-slovo-v-rechennyakh-z-odnoridnymy-chlenamy.html",
+          test: {status: "soon", href: "uzahalnyuvalne-slovo-v-rechennyakh-z-odnoridnymy-chlenamy5.html"},
+          tasks: {status: "soon", href: "zavdannya5-uzahalnyuvalne-slovo-v-rechennyakh-z-odnoridnymy-chlenamy.html"}},
+        {icon: "З", status: "ready", title: "Звертання", href: "urok5-zvertannya.html",
+          test: {status: "soon", href: "zvertannya5.html"},
+          tasks: {status: "soon", href: "zavdannya5-zvertannya.html"}},
+        {icon: "Н", status: "ready", title: "Найбільш уживані вставні слова та сполучення слів", href: "urok5-naybilsh-uzhyvani-vstavni-slova-ta-spoluchennya-sliv.html",
+          test: {status: "soon", href: "naybilsh-uzhyvani-vstavni-slova-ta-spoluchennya-sliv5.html"},
+          tasks: {status: "soon", href: "zavdannya5-naybilsh-uzhyvani-vstavni-slova-ta-spoluchennya-sliv.html"}},
+        {icon: "С", status: "ready", title: "Складне речення", href: "urok5-skladne-rechennya.html",
+          test: {status: "soon", href: "skladne-rechennya5.html"},
+          tasks: {status: "soon", href: "zavdannya5-skladne-rechennya.html"}},
+        {icon: "К", status: "ready", title: "Кома між частинами складного речення", href: "urok5-koma-mizh-chastynamy-skladnoho-rechennya.html",
+          test: {status: "soon", href: "koma-mizh-chastynamy-skladnoho-rechennya5.html"},
+          tasks: {status: "soon", href: "zavdannya5-koma-mizh-chastynamy-skladnoho-rechennya.html"}},
+        {icon: "Р", status: "ready", title: "Речення з прямою мовою", href: "urok5-rechennya-z-pryamoyu-movoyu.html",
+          test: {status: "soon", href: "rechennya-z-pryamoyu-movoyu5.html"},
+          tasks: {status: "soon", href: "zavdannya5-rechennya-z-pryamoyu-movoyu.html"}},
+        {icon: "Д", status: "ready", title: "Діалог", href: "urok5-dialoh.html",
+          test: {status: "soon", href: "dialoh5.html"},
+          tasks: {status: "soon", href: "zavdannya5-dialoh.html"}},
+        {icon: "У", status: "ready", title: "Узагальнення вивченого з розділу «Відомості із синтаксису та пунктуації»", href: "urok5-uzahalnennya-vyvchenoho-z-rozdilu-vidomosti-iz-syntaksysu-ta-punktuatsiyi.html",
+          test: {status: "soon", href: "uzahalnennya-vyvchenoho-z-rozdilu-vidomosti-iz-syntaksysu-ta-punktuatsiyi5.html"},
+          tasks: {status: "soon", href: "zavdannya5-uzahalnennya-vyvchenoho-z-rozdilu-vidomosti-iz-syntaksysu-ta-punktuatsiyi.html"}}
       ]}
     ]
   },
   {
-    name: "Фонетика",
+    name: "6 клас",
     subgroups: [
-      { title: null, items: [
-        {icon: "Ф", status: "ready", title: "Фонетика", desc: "Інтерактивний конспект із картками",
-          href: "https://movoznavka.github.io/11class/urok-fonetyka.html",
-          test: {status: "ready", href: "https://movoznavka.github.io/11class/fonetyka.html"}}
+      { title: "ПОВТОРЕННЯ, УЗАГАЛЬНЕННЯ ТА ПОГЛИБЛЕННЯ ВИВЧЕНОГО", items: [
+        {icon: "С", status: "ready", title: "Словосполучення і речення. Головні й другорядні члени речення", href: "urok6-slovospoluchennya-i-rechennya-holovni-y-druhoryadni-chleny-rechennya.html",
+          test: {status: "ready", href: "slovospoluchennya-i-rechennya-holovni-y-druhoryadni-chleny-rechennya6.html"},
+          tasks: {status: "ready", href: "zavdannya6-slovospoluchennya-i-rechennya-holovni-y-druhoryadni-chleny-rechennya.html"}},
+        {icon: "О", status: "ready", title: "Однорідні члени речення. Звертання. Вставні слова", href: "urok6-odnoridni-chleny-rechennya-zvertannya-vstavni-slova.html",
+          test: {status: "ready", href: "odnoridni-chleny-rechennya-zvertannya-vstavni-slova6.html"},
+          tasks: {status: "ready", href: "zavdannya6-odnoridni-chleny-rechennya-zvertannya-vstavni-slova.html"}},
+        {icon: "С", status: "ready", title: "Складне речення. Пряма мова. Діалог", href: "urok6-skladne-rechennya-pryama-mova-dialoh.html",
+          test: {status: "ready", href: "skladne-rechennya-pryama-mova-dialoh6.html"},
+          tasks: {status: "ready", href: "zavdannya6-skladne-rechennya-pryama-mova-dialoh.html"}},
+        {icon: "О", status: "ready", title: "Основні орфограми", href: "urok6-osnovni-orfohramy.html",
+          test: {status: "soon", href: "osnovni-orfohramy6.html"},
+          tasks: {status: "ready", href: "zavdannya6-osnovni-orfohramy.html"}}
+      ]},
+      { title: "ЛЕКСИКОЛОГІЯ. ОРФОГРАФІЯ", items: [
+        {icon: "В", status: "ready", title: "Власне українські слова та слова іншомовного походження", href: "urok6-vlasne-ukrayinski-slova-ta-slova-inshomovnoho-pokhodzhennya.html",
+          test: {status: "ready", href: "vlasne-ukrayinski-slova-ta-slova-inshomovnoho-pokhodzhennya6.html"},
+          tasks: {status: "ready", href: "zavdannya6-vlasne-ukrayinski-slova-ta-slova-inshomovnoho-pokhodzhennya.html"}},
+        {icon: "И", status: "ready", title: "И та і в словах іншомовного походження", href: "urok6-y-ta-i-v-slovakh-inshomovnoho-pokhodzhennya.html",
+          test: {status: "ready", href: "y-ta-i-v-slovakh-inshomovnoho-pokhodzhennya6.html"},
+          tasks: {status: "ready", href: "zavdannya6-y-ta-i-v-slovakh-inshomovnoho-pokhodzhennya.html"}},
+        {icon: "П", status: "ready", title: "Подвоєні букви в словах іншомовного походження", href: "urok6-podvoyeni-bukvy-v-slovakh-inshomovnoho-pokhodzhennya.html",
+          test: {status: "ready", href: "podvoyeni-bukvy-v-slovakh-inshomovnoho-pokhodzhennya6.html"},
+          tasks: {status: "ready", href: "zavdannya6-podvoyeni-bukvy-v-slovakh-inshomovnoho-pokhodzhennya.html"}},
+        {icon: "А", status: "ready", title: "Апостроф у словах іншомовного походження", href: "urok6-apostrof-u-slovakh-inshomovnoho-pokhodzhennya.html",
+          test: {status: "soon", href: "apostrof-u-slovakh-inshomovnoho-pokhodzhennya6.html"},
+          tasks: {status: "soon", href: "zavdannya6-apostrof-u-slovakh-inshomovnoho-pokhodzhennya.html"}},
+        {icon: "М", status: "ready", title: "М'який знак у словах іншомовного походження", href: "urok6-myakyy-znak-u-slovakh-inshomovnoho-pokhodzhennya.html",
+          test: {status: "soon", href: "myakyy-znak-u-slovakh-inshomovnoho-pokhodzhennya6.html"},
+          tasks: {status: "soon", href: "zavdannya6-myakyy-znak-u-slovakh-inshomovnoho-pokhodzhennya.html"}},
+        {icon: "А", status: "ready", title: "Активна та пасивна лексика", href: "urok6-aktyvna-ta-pasyvna-leksyka.html",
+          test: {status: "soon", href: "aktyvna-ta-pasyvna-leksyka6.html"},
+          tasks: {status: "soon", href: "zavdannya6-aktyvna-ta-pasyvna-leksyka.html"}},
+        {icon: "З", status: "ready", title: "Загальновживані слова. Професійні слова й терміни", href: "urok6-zahalnovzhyvani-slova-profesiyni-slova-y-terminy.html",
+          test: {status: "soon", href: "zahalnovzhyvani-slova-profesiyni-slova-y-terminy6.html"},
+          tasks: {status: "soon", href: "zavdannya6-zahalnovzhyvani-slova-profesiyni-slova-y-terminy.html"}},
+        {icon: "Д", status: "ready", title: "Діалектні та просторічні слова", href: "urok6-dialektni-ta-prostorichni-slova.html",
+          test: {status: "soon", href: "dialektni-ta-prostorichni-slova6.html"},
+          tasks: {status: "soon", href: "zavdannya6-dialektni-ta-prostorichni-slova.html"}},
+        {icon: "С", status: "ready", title: "Стилістично забарвлені слова", href: "urok6-stylistychno-zabarvleni-slova.html",
+          test: {status: "soon", href: "stylistychno-zabarvleni-slova6.html"},
+          tasks: {status: "soon", href: "zavdannya6-stylistychno-zabarvleni-slova.html"}},
+        {icon: "П", status: "ready", title: "Правильне вживання слів", href: "urok6-pravylne-vzhyvannya-sliv.html",
+          test: {status: "soon", href: "pravylne-vzhyvannya-sliv6.html"},
+          tasks: {status: "soon", href: "zavdannya6-pravylne-vzhyvannya-sliv.html"}}
+      ]},
+      { title: "ФРАЗЕОЛОГІЯ", items: [
+        {icon: "Ф", status: "ready", title: "Фразеологізми", href: "urok6-frazeolohizmy.html",
+          test: {status: "soon", href: "frazeolohizmy6.html"},
+          tasks: {status: "soon", href: "zavdannya6-frazeolohizmy.html"}},
+        {icon: "Д", status: "ready", title: "Джерела фразеологізмів", href: "urok6-dzherela-frazeolohizmiv.html",
+          test: {status: "soon", href: "dzherela-frazeolohizmiv6.html"},
+          tasks: {status: "soon", href: "zavdannya6-dzherela-frazeolohizmiv.html"}},
+        {icon: "П", status: "ready", title: "Прислів'я, приказки, крилаті вислови, афоризми", href: "urok6-pryslivya-prykazky-krylati-vyslovy-aforyzmy.html",
+          test: {status: "soon", href: "pryslivya-prykazky-krylati-vyslovy-aforyzmy6.html"},
+          tasks: {status: "soon", href: "zavdannya6-pryslivya-prykazky-krylati-vyslovy-aforyzmy.html"}},
+        {icon: "У", status: "ready", title: "Узагальнення вивченого з розділів «Лексикологія. Орфографія» і «Фразеологія»", href: "urok6-uzahalnennya-vyvchenoho-z-rozdiliv-leksykolohiya-orfohrafiya-i-frazeolohiya.html",
+          test: {status: "soon", href: "uzahalnennya-vyvchenoho-z-rozdiliv-leksykolohiya-orfohrafiya-i-frazeolohiya6.html"},
+          tasks: {status: "soon", href: "zavdannya6-uzahalnennya-vyvchenoho-z-rozdiliv-leksykolohiya-orfohrafiya-i-frazeolohiya.html"}}
+      ]},
+      { title: "СЛОВОТВІР. ОРФОГРАФІЯ", items: [
+        {icon: "З", status: "ready", title: "Змінювання і творення слів. Похідні й непохідні слова", href: "urok6-zminyuvannya-i-tvorennya-sliv-pokhidni-y-nepokhidni-slova.html",
+          test: {status: "ready", href: "zminyuvannya-i-tvorennya-sliv-pokhidni-y-nepokhidni-slova6.html"},
+          tasks: {status: "ready", href: "zavdannya6-zminyuvannya-i-tvorennya-sliv-pokhidni-y-nepokhidni-slova.html"}},
+        {icon: "О", status: "ready", title: "Основні способи словотворення", href: "urok6-osnovni-sposoby-slovotvorennya.html",
+          test: {status: "ready", href: "osnovni-sposoby-slovotvorennya6.html"},
+          tasks: {status: "ready", href: "zavdannya6-osnovni-sposoby-slovotvorennya.html"}},
+        {icon: "З", status: "ready", title: "Зміни приголосних під час творення слів за допомогою суфіксів -ськ-, -ств-", href: "urok6-zminy-pryholosnykh-pid-chas-tvorennya-sliv-za-dopomohoyu-sufiksiv-sk-stv.html",
+          test: {status: "ready", href: "zminy-pryholosnykh-pid-chas-tvorennya-sliv-za-dopomohoyu-sufiksiv-sk-stv6.html"},
+          tasks: {status: "ready", href: "zavdannya6-zminy-pryholosnykh-pid-chas-tvorennya-sliv-za-dopomohoyu-sufiksiv-sk-stv.html"}},
+        {icon: "З", status: "ready", title: "Зміни приголосних під час творення іменників із суфіксом -ин-", href: "urok6-zminy-pryholosnykh-pid-chas-tvorennya-imennykiv-iz-sufiksom-yn.html",
+          test: {status: "soon", href: "zminy-pryholosnykh-pid-chas-tvorennya-imennykiv-iz-sufiksom-yn6.html"},
+          tasks: {status: "ready", href: "zavdannya6-zminy-pryholosnykh-pid-chas-tvorennya-imennykiv-iz-sufiksom-yn.html"}},
+        {icon: "С", status: "ready", title: "Складні слова. Сполучні голосні звуки в складних словах", href: "urok6-skladni-slova-spoluchni-holosni-zvuky-v-skladnykh-slovakh.html",
+          test: {status: "ready", href: "skladni-slova-spoluchni-holosni-zvuky-v-skladnykh-slovakh6.html"},
+          tasks: {status: "ready", href: "zavdannya6-skladni-slova-spoluchni-holosni-zvuky-v-skladnykh-slovakh.html"}},
+        {icon: "П", status: "ready", title: "Правопис складних слів разом і з дефісом (загальні правила)", href: "urok6-pravopys-skladnykh-sliv-razom-i-z-defisom-zahalni-pravyla.html",
+          test: {status: "ready", href: "pravopys-skladnykh-sliv-razom-i-z-defisom-zahalni-pravyla6.html"},
+          tasks: {status: "ready", href: "zavdannya6-pravopys-skladnykh-sliv-razom-i-z-defisom-zahalni-pravyla.html"}},
+        {icon: "Т", status: "ready", title: "Творення і правопис складноскорочених слів", href: "urok6-tvorennya-i-pravopys-skladnoskorochenykh-sliv.html",
+          test: {status: "soon", href: "tvorennya-i-pravopys-skladnoskorochenykh-sliv6.html"},
+          tasks: {status: "ready", href: "zavdannya6-tvorennya-i-pravopys-skladnoskorochenykh-sliv.html"}},
+        {icon: "Н", status: "ready", title: "Написання слів з пів-, напів-, полу-", href: "urok6-napysannya-sliv-z-piv-napiv-polu.html",
+          test: {status: "soon", href: "napysannya-sliv-z-piv-napiv-polu6.html"},
+          tasks: {status: "soon", href: "zavdannya6-napysannya-sliv-z-piv-napiv-polu.html"}},
+        {icon: "У", status: "ready", title: "Узагальнення вивченого з розділу «Словотвір. Орфографія»", href: "urok6-uzahalnennya-vyvchenoho-z-rozdilu-slovotvir-orfohrafiya.html",
+          test: {status: "soon", href: "uzahalnennya-vyvchenoho-z-rozdilu-slovotvir-orfohrafiya6.html"},
+          tasks: {status: "soon", href: "zavdannya6-uzahalnennya-vyvchenoho-z-rozdilu-slovotvir-orfohrafiya.html"}}
+      ]},
+      { title: "ІМЕННИК", items: [
+        {icon: "З", status: "ready", title: "Загальна характеристика частин мови", href: "urok6-zahalna-kharakterystyka-chastyn-movy.html",
+          test: {status: "soon", href: "zahalna-kharakterystyka-chastyn-movy6.html"},
+          tasks: {status: "soon", href: "zavdannya6-zahalna-kharakterystyka-chastyn-movy.html"}},
+        {icon: "І", status: "ready", title: "Іменник як частина мови", href: "urok6-imennyk-yak-chastyna-movy.html",
+          test: {status: "soon", href: "imennyk-yak-chastyna-movy6.html"},
+          tasks: {status: "soon", href: "zavdannya6-imennyk-yak-chastyna-movy.html"}},
+        {icon: "З", status: "ready", title: "Загальні та власні назви. Велика буква у власних назвах", href: "urok6-zahalni-ta-vlasni-nazvy-velyka-bukva-u-vlasnykh-nazvakh.html",
+          test: {status: "soon", href: "zahalni-ta-vlasni-nazvy-velyka-bukva-u-vlasnykh-nazvakh6.html"},
+          tasks: {status: "soon", href: "zavdannya6-zahalni-ta-vlasni-nazvy-velyka-bukva-u-vlasnykh-nazvakh.html"}},
+        {icon: "Л", status: "ready", title: "Лапки у власних назвах", href: "urok6-lapky-u-vlasnykh-nazvakh.html",
+          test: {status: "soon", href: "lapky-u-vlasnykh-nazvakh6.html"},
+          tasks: {status: "soon", href: "zavdannya6-lapky-u-vlasnykh-nazvakh.html"}},
+        {icon: "Р", status: "ready", title: "Рід іменників", href: "urok6-rid-imennykiv.html",
+          test: {status: "soon", href: "rid-imennykiv6.html"},
+          tasks: {status: "soon", href: "zavdannya6-rid-imennykiv.html"}},
+        {icon: "Р", status: "ready", title: "Рід незмінюваних іменників", href: "urok6-rid-nezminyuvanykh-imennykiv.html",
+          test: {status: "soon", href: "rid-nezminyuvanykh-imennykiv6.html"},
+          tasks: {status: "soon", href: "zavdannya6-rid-nezminyuvanykh-imennykiv.html"}},
+        {icon: "Ч", status: "ready", title: "Число іменників", href: "urok6-chyslo-imennykiv.html",
+          test: {status: "soon", href: "chyslo-imennykiv6.html"},
+          tasks: {status: "soon", href: "zavdannya6-chyslo-imennykiv.html"}},
+        {icon: "В", status: "ready", title: "Відмінки іменників. Відмінювання іменників", href: "urok6-vidminky-imennykiv-vidminyuvannya-imennykiv.html",
+          test: {status: "soon", href: "vidminky-imennykiv-vidminyuvannya-imennykiv6.html"},
+          tasks: {status: "soon", href: "zavdannya6-vidminky-imennykiv-vidminyuvannya-imennykiv.html"}},
+        {icon: "В", status: "ready", title: "Відміни й групи іменників", href: "urok6-vidminy-y-hrupy-imennykiv.html",
+          test: {status: "soon", href: "vidminy-y-hrupy-imennykiv6.html"},
+          tasks: {status: "soon", href: "zavdannya6-vidminy-y-hrupy-imennykiv.html"}},
+        {icon: "В", status: "ready", title: "Відмінювання іменників I відміни", href: "urok6-vidminyuvannya-imennykiv-i-vidminy.html",
+          test: {status: "soon", href: "vidminyuvannya-imennykiv-i-vidminy6.html"},
+          tasks: {status: "soon", href: "zavdannya6-vidminyuvannya-imennykiv-i-vidminy.html"}},
+        {icon: "В", status: "ready", title: "Відмінювання іменників II відміни", href: "urok6-vidminyuvannya-imennykiv-ii-vidminy.html",
+          test: {status: "soon", href: "vidminyuvannya-imennykiv-ii-vidminy6.html"},
+          tasks: {status: "soon", href: "zavdannya6-vidminyuvannya-imennykiv-ii-vidminy.html"}},
+        {icon: "З", status: "ready", title: "Закінчення іменників чоловічого роду в родовому відмінку однини", href: "urok6-zakinchennya-imennykiv-cholovichoho-rodu-v-rodovomu-vidminku-odnyny.html",
+          test: {status: "soon", href: "zakinchennya-imennykiv-cholovichoho-rodu-v-rodovomu-vidminku-odnyny6.html"},
+          tasks: {status: "soon", href: "zavdannya6-zakinchennya-imennykiv-cholovichoho-rodu-v-rodovomu-vidminku-odnyny.html"}},
+        {icon: "В", status: "ready", title: "Відмінювання іменників III відміни", href: "urok6-vidminyuvannya-imennykiv-iii-vidminy.html",
+          test: {status: "soon", href: "vidminyuvannya-imennykiv-iii-vidminy6.html"},
+          tasks: {status: "soon", href: "zavdannya6-vidminyuvannya-imennykiv-iii-vidminy.html"}},
+        {icon: "В", status: "ready", title: "Відмінювання іменників IV відміни", href: "urok6-vidminyuvannya-imennykiv-iv-vidminy.html",
+          test: {status: "soon", href: "vidminyuvannya-imennykiv-iv-vidminy6.html"},
+          tasks: {status: "soon", href: "zavdannya6-vidminyuvannya-imennykiv-iv-vidminy.html"}},
+        {icon: "У", status: "ready", title: "Уживання іменників у кличному відмінку однини (узагальнення вивченого)", href: "urok6-uzhyvannya-imennykiv-u-klychnomu-vidminku-odnyny-uzahalnennya-vyvchenoho.html",
+          test: {status: "soon", href: "uzhyvannya-imennykiv-u-klychnomu-vidminku-odnyny-uzahalnennya-vyvchenoho6.html"},
+          tasks: {status: "soon", href: "zavdannya6-uzhyvannya-imennykiv-u-klychnomu-vidminku-odnyny-uzahalnennya-vyvchenoho.html"}},
+        {icon: "В", status: "ready", title: "Відмінювання іменників, що мають форму тільки множини", href: "urok6-vidminyuvannya-imennykiv-shcho-mayut-formu-tilky-mnozhyny.html",
+          test: {status: "soon", href: "vidminyuvannya-imennykiv-shcho-mayut-formu-tilky-mnozhyny6.html"},
+          tasks: {status: "soon", href: "zavdannya6-vidminyuvannya-imennykiv-shcho-mayut-formu-tilky-mnozhyny.html"}},
+        {icon: "Н", status: "ready", title: "Написання та відмінювання імен по батькові й прізвищ", href: "urok6-napysannya-ta-vidminyuvannya-imen-po-batkovi-y-prizvyshch.html",
+          test: {status: "soon", href: "napysannya-ta-vidminyuvannya-imen-po-batkovi-y-prizvyshch6.html"},
+          tasks: {status: "soon", href: "zavdannya6-napysannya-ta-vidminyuvannya-imen-po-batkovi-y-prizvyshch.html"}},
+        {icon: "Б", status: "ready", title: "Букви е, и, і в суфіксах іменників", href: "urok6-bukvy-e-y-i-v-sufiksakh-imennykiv.html",
+          test: {status: "soon", href: "bukvy-e-y-i-v-sufiksakh-imennykiv6.html"},
+          tasks: {status: "soon", href: "zavdannya6-bukvy-e-y-i-v-sufiksakh-imennykiv.html"}},
+        {icon: "Н", status: "ready", title: "Написання не з іменниками", href: "urok6-napysannya-ne-z-imennykamy.html",
+          test: {status: "soon", href: "napysannya-ne-z-imennykamy6.html"},
+          tasks: {status: "soon", href: "zavdannya6-napysannya-ne-z-imennykamy.html"}},
+        {icon: "П", status: "ready", title: "Правопис складних іменників", href: "urok6-pravopys-skladnykh-imennykiv.html",
+          test: {status: "soon", href: "pravopys-skladnykh-imennykiv6.html"},
+          tasks: {status: "soon", href: "zavdannya6-pravopys-skladnykh-imennykiv.html"}},
+        {icon: "У", status: "ready", title: "Узагальнення вивченого з теми «Іменник»", href: "urok6-uzahalnennya-vyvchenoho-z-temy-imennyk.html",
+          test: {status: "soon", href: "uzahalnennya-vyvchenoho-z-temy-imennyk6.html"},
+          tasks: {status: "soon", href: "zavdannya6-uzahalnennya-vyvchenoho-z-temy-imennyk.html"}}
+      ]},
+      { title: "ПРИКМЕТНИК", items: [
+        {icon: "П", status: "ready", title: "Прикметник як частина мови", href: "urok6-prykmetnyk-yak-chastyna-movy.html",
+          test: {status: "soon", href: "prykmetnyk-yak-chastyna-movy6.html"},
+          tasks: {status: "soon", href: "zavdannya6-prykmetnyk-yak-chastyna-movy.html"}},
+        {icon: "Г", status: "ready", title: "Групи прикметників за значенням", href: "urok6-hrupy-prykmetnykiv-za-znachennyam.html",
+          test: {status: "soon", href: "hrupy-prykmetnykiv-za-znachennyam6.html"},
+          tasks: {status: "soon", href: "zavdannya6-hrupy-prykmetnykiv-za-znachennyam.html"}},
+        {icon: "С", status: "ready", title: "Ступені порівняння якісних прикметників", href: "urok6-stupeni-porivnyannya-yakisnykh-prykmetnykiv.html",
+          test: {status: "soon", href: "stupeni-porivnyannya-yakisnykh-prykmetnykiv6.html"},
+          tasks: {status: "soon", href: "zavdannya6-stupeni-porivnyannya-yakisnykh-prykmetnykiv.html"}},
+        {icon: "П", status: "ready", title: "Повні й короткі форми прикметників", href: "urok6-povni-y-korotki-formy-prykmetnykiv.html",
+          test: {status: "soon", href: "povni-y-korotki-formy-prykmetnykiv6.html"},
+          tasks: {status: "soon", href: "zavdannya6-povni-y-korotki-formy-prykmetnykiv.html"}},
+        {icon: "В", status: "ready", title: "Відмінювання прикметників", href: "urok6-vidminyuvannya-prykmetnykiv.html",
+          test: {status: "soon", href: "vidminyuvannya-prykmetnykiv6.html"},
+          tasks: {status: "soon", href: "zavdannya6-vidminyuvannya-prykmetnykiv.html"}},
+        {icon: "Т", status: "ready", title: "Творення прикметників. Написання прикметникових суфіксів", href: "urok6-tvorennya-prykmetnykiv-napysannya-prykmetnykovykh-sufiksiv.html",
+          test: {status: "soon", href: "tvorennya-prykmetnykiv-napysannya-prykmetnykovykh-sufiksiv6.html"},
+          tasks: {status: "soon", href: "zavdannya6-tvorennya-prykmetnykiv-napysannya-prykmetnykovykh-sufiksiv.html"}},
+        {icon: "Н", status: "ready", title: "Написання не з прикметниками", href: "urok6-napysannya-ne-z-prykmetnykamy.html",
+          test: {status: "soon", href: "napysannya-ne-z-prykmetnykamy6.html"},
+          tasks: {status: "soon", href: "zavdannya6-napysannya-ne-z-prykmetnykamy.html"}},
+        {icon: "Н", status: "ready", title: "Написання н і нн у прикметниках", href: "urok6-napysannya-n-i-nn-u-prykmetnykakh.html",
+          test: {status: "soon", href: "napysannya-n-i-nn-u-prykmetnykakh6.html"},
+          tasks: {status: "soon", href: "zavdannya6-napysannya-n-i-nn-u-prykmetnykakh.html"}},
+        {icon: "Н", status: "ready", title: "Написання складних прикметників разом і з дефісом", href: "urok6-napysannya-skladnykh-prykmetnykiv-razom-i-z-defisom.html",
+          test: {status: "soon", href: "napysannya-skladnykh-prykmetnykiv-razom-i-z-defisom6.html"},
+          tasks: {status: "soon", href: "zavdannya6-napysannya-skladnykh-prykmetnykiv-razom-i-z-defisom.html"}},
+        {icon: "У", status: "ready", title: "Узагальнення вивченого з теми «Прикметник»", href: "urok6-uzahalnennya-vyvchenoho-z-temy-prykmetnyk.html",
+          test: {status: "soon", href: "uzahalnennya-vyvchenoho-z-temy-prykmetnyk6.html"},
+          tasks: {status: "soon", href: "zavdannya6-uzahalnennya-vyvchenoho-z-temy-prykmetnyk.html"}}
+      ]},
+      { title: "ЧИСЛІВНИК", items: [
+        {icon: "Ч", status: "ready", title: "Числівник як частина мови", href: "urok6-chyslivnyk-yak-chastyna-movy.html",
+          test: {status: "soon", href: "chyslivnyk-yak-chastyna-movy6.html"},
+          tasks: {status: "soon", href: "zavdannya6-chyslivnyk-yak-chastyna-movy.html"}},
+        {icon: "Г", status: "ready", title: "Групи числівників", href: "urok6-hrupy-chyslivnykiv.html",
+          test: {status: "soon", href: "hrupy-chyslivnykiv6.html"},
+          tasks: {status: "soon", href: "zavdannya6-hrupy-chyslivnykiv.html"}},
+        {icon: "Р", status: "ready", title: "Розряди кількісних числівників", href: "urok6-rozryady-kilkisnykh-chyslivnykiv.html",
+          test: {status: "soon", href: "rozryady-kilkisnykh-chyslivnykiv6.html"},
+          tasks: {status: "soon", href: "zavdannya6-rozryady-kilkisnykh-chyslivnykiv.html"}},
+        {icon: "В", status: "ready", title: "Відмінювання кількісних числівників, що означають цілі числа", href: "urok6-vidminyuvannya-kilkisnykh-chyslivnykiv-shcho-oznachayut-tsili-chysla.html",
+          test: {status: "soon", href: "vidminyuvannya-kilkisnykh-chyslivnykiv-shcho-oznachayut-tsili-chysla6.html"},
+          tasks: {status: "soon", href: "zavdannya6-vidminyuvannya-kilkisnykh-chyslivnykiv-shcho-oznachayut-tsili-chysla.html"}},
+        {icon: "В", status: "ready", title: "Відмінювання дробових і збірних числівників", href: "urok6-vidminyuvannya-drobovykh-i-zbirnykh-chyslivnykiv.html",
+          test: {status: "soon", href: "vidminyuvannya-drobovykh-i-zbirnykh-chyslivnykiv6.html"},
+          tasks: {status: "soon", href: "zavdannya6-vidminyuvannya-drobovykh-i-zbirnykh-chyslivnykiv.html"}},
+        {icon: "В", status: "ready", title: "Відмінювання та написання порядкових числівників", href: "urok6-vidminyuvannya-ta-napysannya-poryadkovykh-chyslivnykiv.html",
+          test: {status: "soon", href: "vidminyuvannya-ta-napysannya-poryadkovykh-chyslivnykiv6.html"},
+          tasks: {status: "soon", href: "zavdannya6-vidminyuvannya-ta-napysannya-poryadkovykh-chyslivnykiv.html"}},
+        {icon: "У", status: "ready", title: "Узгодження кількісних числівників з іменниками", href: "urok6-uzhodzhennya-kilkisnykh-chyslivnykiv-z-imennykamy.html",
+          test: {status: "soon", href: "uzhodzhennya-kilkisnykh-chyslivnykiv-z-imennykamy6.html"},
+          tasks: {status: "soon", href: "zavdannya6-uzhodzhennya-kilkisnykh-chyslivnykiv-z-imennykamy.html"}},
+        {icon: "П", status: "ready", title: "Правильне вживання числівників на позначення часу й дат", href: "urok6-pravylne-vzhyvannya-chyslivnykiv-na-poznachennya-chasu-y-dat.html",
+          test: {status: "soon", href: "pravylne-vzhyvannya-chyslivnykiv-na-poznachennya-chasu-y-dat6.html"},
+          tasks: {status: "soon", href: "zavdannya6-pravylne-vzhyvannya-chyslivnykiv-na-poznachennya-chasu-y-dat.html"}},
+        {icon: "У", status: "ready", title: "Узагальнення вивченого з теми «Числівник»", href: "urok6-uzahalnennya-vyvchenoho-z-temy-chyslivnyk.html",
+          test: {status: "soon", href: "uzahalnennya-vyvchenoho-z-temy-chyslivnyk6.html"},
+          tasks: {status: "soon", href: "zavdannya6-uzahalnennya-vyvchenoho-z-temy-chyslivnyk.html"}}
+      ]},
+      { title: "ЗАЙМЕННИК", items: [
+        {icon: "З", status: "ready", title: "Займенник як частина мови", href: "urok6-zaymennyk-yak-chastyna-movy.html",
+          test: {status: "soon", href: "zaymennyk-yak-chastyna-movy6.html"},
+          tasks: {status: "soon", href: "zavdannya6-zaymennyk-yak-chastyna-movy.html"}},
+        {icon: "О", status: "ready", title: "Особові та зворотний займенники", href: "urok6-osobovi-ta-zvorotnyy-zaymennyky.html",
+          test: {status: "soon", href: "osobovi-ta-zvorotnyy-zaymennyky6.html"},
+          tasks: {status: "soon", href: "zavdannya6-osobovi-ta-zvorotnyy-zaymennyky.html"}},
+        {icon: "П", status: "ready", title: "Питальні й відносні займенники", href: "urok6-pytalni-y-vidnosni-zaymennyky.html",
+          test: {status: "soon", href: "pytalni-y-vidnosni-zaymennyky6.html"},
+          tasks: {status: "soon", href: "zavdannya6-pytalni-y-vidnosni-zaymennyky.html"}},
+        {icon: "З", status: "ready", title: "Заперечні й неозначені займенники", href: "urok6-zaperechni-y-neoznacheni-zaymennyky.html",
+          test: {status: "soon", href: "zaperechni-y-neoznacheni-zaymennyky6.html"},
+          tasks: {status: "soon", href: "zavdannya6-zaperechni-y-neoznacheni-zaymennyky.html"}},
+        {icon: "П", status: "ready", title: "Присвійні займенники", href: "urok6-prysviyni-zaymennyky.html",
+          test: {status: "soon", href: "prysviyni-zaymennyky6.html"},
+          tasks: {status: "soon", href: "zavdannya6-prysviyni-zaymennyky.html"}},
+        {icon: "В", status: "ready", title: "Вказівні й означальні займенники", href: "urok6-vkazivni-y-oznachalni-zaymennyky.html",
+          test: {status: "soon", href: "vkazivni-y-oznachalni-zaymennyky6.html"},
+          tasks: {status: "soon", href: "zavdannya6-vkazivni-y-oznachalni-zaymennyky.html"}},
+        {icon: "У", status: "ready", title: "Узагальнення вивченого з теми «Займенник»", href: "urok6-uzahalnennya-vyvchenoho-z-temy-zaymennyk.html",
+          test: {status: "soon", href: "uzahalnennya-vyvchenoho-z-temy-zaymennyk6.html"},
+          tasks: {status: "soon", href: "zavdannya6-uzahalnennya-vyvchenoho-z-temy-zaymennyk.html"}}
+      ]},
+      { title: "ПОВТОРЕННЯ ТА УЗАГАЛЬНЕННЯ ВИВЧЕНОГО В КІНЦІ РОКУ", items: [
+        {icon: "П", status: "ready", title: "Повторення та узагальнення вивченого в кінці року", href: "urok6-povtorennya-ta-uzahalnennya-vyvchenoho-v-kintsi-roku.html",
+          test: {status: "soon", href: "povtorennya-ta-uzahalnennya-vyvchenoho-v-kintsi-roku6.html"},
+          tasks: {status: "soon", href: "zavdannya6-povtorennya-ta-uzahalnennya-vyvchenoho-v-kintsi-roku.html"}}
       ]}
     ]
   },
   {
-    name: "Орфографія",
-    generalTest: {status: "ready", href: "orfografiya-zagalnyi.html"},
+    name: "7 клас",
     subgroups: [
-      { title: null, items: [
-        {icon: "С", status: "ready", title: "Спрощення в групах приголосних",
-          href: "https://movoznavka.github.io/11class/urok-sproshchennya.html",
-          test: {status: "ready", href: "https://movoznavka.github.io/11class/sproshchennya.html"}},
-        {icon: "Ч", status: "ready", title: "Чергування суфіксів при додаванні -ськ-",
-          href: "https://movoznavka.github.io/11class/urok-cherguvannya-sk.html",
-          test: {status: "ready", href: "https://movoznavka.github.io/11class/sufiksy-vsi.html"}},
-        {icon: "Ч", status: "ready", title: "Чергування у-в та і-й",
-          href: "https://movoznavka.github.io/11class/urok-cherguvannya-u-v.html",
-          test: {status: "ready", href: "https://movoznavka.github.io/11class/cherguvannya-u-v.html"}},
-        {icon: "П", status: "ready", title: "Правопис префіксів",
-          href: "https://movoznavka.github.io/11class/urok-prefiksy.html",
-          test: {status: "ready", href: "https://movoznavka.github.io/11class/prefiksy.html"}},
-        {icon: "М", status: "ready", title: "М'який знак",
-          href: "https://movoznavka.github.io/11class/urok-myakyj-znak.html",
-          test: {status: "ready", href: "https://movoznavka.github.io/11class/myakyj-znak.html"}},
-        {icon: "А", status: "ready", title: "Апостроф",
-          href: "https://movoznavka.github.io/11class/urok-apostrof.html",
-          test: {status: "ready", href: "apostrof.html"}},
-        {icon: "П", status: "ready", title: "Подвоєння букв",
-          href: "https://movoznavka.github.io/11class/urok-podvoiennya.html",
-          test: {status: "ready", href: "https://movoznavka.github.io/11class/podvoiennya.html"}},
-        {icon: "Н", status: "ready", title: "Правопис НЕ з різними частинами мови", desc: "Разом і окремо за частинами мови",
-          href: "https://movoznavka.github.io/11class/urok-ne-z-chastynamy-movy.html",
-          test: {status: "ready", href: "https://movoznavka.github.io/11class/ne-z-chastynamy-movy.html"}},
-        {icon: "В", status: "ready", title: "Велика буква й лапки у власних назвах",
-          href: "https://movoznavka.github.io/11class/urok-velyka-bukva.html",
-          test: {status: "ready", href: "velyka-bukva.html"}}
+      { title: "ПОВТОРЕННЯ ТА УЗАГАЛЬНЕННЯ ВИВЧЕНОГО", items: [
+        {icon: "С", status: "ready", title: "Словотвір", href: "urok7-slovotvir.html",
+          test: {status: "soon", href: "slovotvir7.html"},
+          tasks: {status: "soon", href: "zavdannya7-slovotvir.html"}},
+        {icon: "Л", status: "ready", title: "Лексикологія. Фразеологія", href: "urok7-leksykolohiya-frazeolohiya.html",
+          test: {status: "soon", href: "leksykolohiya-frazeolohiya7.html"},
+          tasks: {status: "soon", href: "zavdannya7-leksykolohiya-frazeolohiya.html"}},
+        {icon: "П", status: "ready", title: "Правильне вживання слів і фразеологізмів", href: "urok7-pravylne-vzhyvannya-sliv-i-frazeolohizmiv.html",
+          test: {status: "soon", href: "pravylne-vzhyvannya-sliv-i-frazeolohizmiv7.html"},
+          tasks: {status: "soon", href: "zavdannya7-pravylne-vzhyvannya-sliv-i-frazeolohizmiv.html"}},
+        {icon: "М", status: "ready", title: "Морфологія (іменник, прикметник)", href: "urok7-morfolohiya-imennyk-prykmetnyk.html",
+          test: {status: "soon", href: "morfolohiya-imennyk-prykmetnyk7.html"},
+          tasks: {status: "soon", href: "zavdannya7-morfolohiya-imennyk-prykmetnyk.html"}},
+        {icon: "М", status: "ready", title: "Морфологія (числівник, займенник)", href: "urok7-morfolohiya-chyslivnyk-zaymennyk.html",
+          test: {status: "soon", href: "morfolohiya-chyslivnyk-zaymennyk7.html"},
+          tasks: {status: "soon", href: "zavdannya7-morfolohiya-chyslivnyk-zaymennyk.html"}},
+        {icon: "З", status: "ready", title: "Засоби масової інформації (медіа). Джерела інформації. Неправдива інформація", href: "urok7-zasoby-masovoyi-informatsiyi-media-dzherela-informatsiyi-nepravdyva-informatsiya.html",
+          test: {status: "soon", href: "zasoby-masovoyi-informatsiyi-media-dzherela-informatsiyi-nepravdyva-informatsiya7.html"},
+          tasks: {status: "soon", href: "zavdannya7-zasoby-masovoyi-informatsiyi-media-dzherela-informatsiyi-nepravdyva-informatsiya.html"}},
+        {icon: "М", status: "ready", title: "Медіатекст. Новини", href: "urok7-mediatekst-novyny.html",
+          test: {status: "soon", href: "mediatekst-novyny7.html"},
+          tasks: {status: "soon", href: "zavdannya7-mediatekst-novyny.html"}}
       ]},
-      { title: "Написання іншомовних слів", items: [
-        {icon: "И", status: "ready", title: "Букви и, і",
-          href: "https://movoznavka.github.io/11class/urok-inshomovni-y-i.html",
-          test: {status: "ready", href: "inshomovni-y-i.html"}},
-        {icon: "П", status: "ready", title: "Подвоєні букви",
-          href: "https://movoznavka.github.io/11class/urok-inshomovni-podvoiennya.html",
-          test: {status: "ready", href: "inshomovni-podvoiennya.html"}},
-        {icon: "М", status: "ready", title: "М'який знак",
-          href: "https://movoznavka.github.io/11class/urok-inshomovni-myakyj-znak.html",
-          test: {status: "ready", href: "inshomovni-myakyj-znak.html"}},
-        {icon: "А", status: "ready", title: "Апостроф",
-          href: "https://movoznavka.github.io/11class/urok-inshomovni-apostrof.html",
-          test: {status: "ready", href: "inshomovni-apostrof.html"}}
+      { title: "ОРФОГРАФІЧНИЙ ПРАКТИКУМ", items: [
+        {icon: "Б", status: "ready", title: "Букви е, и на позначення ненаголошених голосних у корені слова. Букви и, і в словах іншомовного походження. Правопис префіксів", href: "urok7-bukvy-e-y-na-poznachennya-nenaholoshenykh-holosnykh-u-koreni-slova-bukvy-y-i-v-slovakh-inshomovnoho-pokhodzhennya-pravopys-prefiksiv.html",
+          test: {status: "soon", href: "bukvy-e-y-na-poznachennya-nenaholoshenykh-holosnykh-u-koreni-slova-bukvy-y-i-v-slovakh-inshomovnoho-pokhodzhennya-pravopys-prefiksiv7.html"},
+          tasks: {status: "soon", href: "zavdannya7-bukvy-e-y-na-poznachennya-nenaholoshenykh-holosnykh-u-koreni-slova-bukvy-y-i-v-slovakh-inshomovnoho-pokhodzhennya-pravopys-prefiksiv.html"}},
+        {icon: "В", status: "ready", title: "Велика буква та лапки у власних назвах", href: "urok7-velyka-bukva-ta-lapky-u-vlasnykh-nazvakh.html",
+          test: {status: "soon", href: "velyka-bukva-ta-lapky-u-vlasnykh-nazvakh7.html"},
+          tasks: {status: "soon", href: "zavdannya7-velyka-bukva-ta-lapky-u-vlasnykh-nazvakh.html"}},
+        {icon: "П", status: "ready", title: "Подвоєні букви", href: "urok7-podvoyeni-bukvy.html",
+          test: {status: "soon", href: "podvoyeni-bukvy7.html"},
+          tasks: {status: "soon", href: "zavdannya7-podvoyeni-bukvy.html"}},
+        {icon: "П", status: "ready", title: "Правопис складних слів разом і з дефісом. Зміни приголосних під час творення слів за допомогою суфіксів -ськ-, -ств-", href: "urok7-pravopys-skladnykh-sliv-razom-i-z-defisom-zminy-pryholosnykh-pid-chas-tvorennya-sliv-za-dopomohoyu-sufiksiv-sk-stv.html",
+          test: {status: "soon", href: "pravopys-skladnykh-sliv-razom-i-z-defisom-zminy-pryholosnykh-pid-chas-tvorennya-sliv-za-dopomohoyu-sufiksiv-sk-stv7.html"},
+          tasks: {status: "soon", href: "zavdannya7-pravopys-skladnykh-sliv-razom-i-z-defisom-zminy-pryholosnykh-pid-chas-tvorennya-sliv-za-dopomohoyu-sufiksiv-sk-stv.html"}},
+        {icon: "А", status: "ready", title: "Апостроф. М'який знак", href: "urok7-apostrof-myakyy-znak.html",
+          test: {status: "soon", href: "apostrof-myakyy-znak7.html"},
+          tasks: {status: "soon", href: "zavdannya7-apostrof-myakyy-znak.html"}}
       ]},
-      { title: "Складні слова", generalTest: {status: "ready", href: "skladni-slova-zagalnyi.html"}, items: [
-        {icon: "С", status: "ready", title: "Складні іменники",
-          href: "https://movoznavka.github.io/11class/urok-skladni-imennyky.html",
-          test: {status: "ready", href: "skladni-imennyky.html"}},
-        {icon: "С", status: "ready", title: "Складні прикметники",
-          href: "https://movoznavka.github.io/11class/urok-skladni-prykmetnyky.html",
-          test: {status: "ready", href: "skladni-prykmetnyky.html"}},
-        {icon: "С", status: "ready", title: "Складний прислівник",
-          href: "https://movoznavka.github.io/11class/urok-skladni-prysliv.html",
-          test: {status: "ready", href: "skladni-prysliv.html"}}
+      { title: "ДІЄСЛОВО", items: [
+        {icon: "Д", status: "ready", title: "Дієслово як частина мови. Форми дієслова", href: "urok7-diyeslovo-yak-chastyna-movy-formy-diyeslova.html",
+          test: {status: "soon", href: "diyeslovo-yak-chastyna-movy-formy-diyeslova7.html"},
+          tasks: {status: "soon", href: "zavdannya7-diyeslovo-yak-chastyna-movy-formy-diyeslova.html"}},
+        {icon: "Н", status: "ready", title: "Неозначена форма дієслова. Особова форма дієслова", href: "urok7-neoznachena-forma-diyeslova-osobova-forma-diyeslova.html",
+          test: {status: "soon", href: "neoznachena-forma-diyeslova-osobova-forma-diyeslova7.html"},
+          tasks: {status: "soon", href: "zavdannya7-neoznachena-forma-diyeslova-osobova-forma-diyeslova.html"}},
+        {icon: "В", status: "ready", title: "Вид дієслова", href: "urok7-vyd-diyeslova.html",
+          test: {status: "soon", href: "vyd-diyeslova7.html"},
+          tasks: {status: "soon", href: "zavdannya7-vyd-diyeslova.html"}},
+        {icon: "Ч", status: "ready", title: "Часи дієслова. Теперішній час дієслів", href: "urok7-chasy-diyeslova-teperishniy-chas-diyesliv.html",
+          test: {status: "soon", href: "chasy-diyeslova-teperishniy-chas-diyesliv7.html"},
+          tasks: {status: "soon", href: "zavdannya7-chasy-diyeslova-teperishniy-chas-diyesliv.html"}},
+        {icon: "М", status: "ready", title: "Минулий час дієслів", href: "urok7-mynulyy-chas-diyesliv.html",
+          test: {status: "soon", href: "mynulyy-chas-diyesliv7.html"},
+          tasks: {status: "soon", href: "zavdannya7-mynulyy-chas-diyesliv.html"}},
+        {icon: "М", status: "ready", title: "Майбутній час дієслів", href: "urok7-maybutniy-chas-diyesliv.html",
+          test: {status: "soon", href: "maybutniy-chas-diyesliv7.html"},
+          tasks: {status: "soon", href: "zavdannya7-maybutniy-chas-diyesliv.html"}},
+        {icon: "Д", status: "ready", title: "Дієслова I та II дієвідмін", href: "urok7-diyeslova-i-ta-ii-diyevidmin.html",
+          test: {status: "soon", href: "diyeslova-i-ta-ii-diyevidmin7.html"},
+          tasks: {status: "soon", href: "zavdannya7-diyeslova-i-ta-ii-diyevidmin.html"}},
+        {icon: "С", status: "ready", title: "Способи дієслів", href: "urok7-sposoby-diyesliv.html",
+          test: {status: "soon", href: "sposoby-diyesliv7.html"},
+          tasks: {status: "soon", href: "zavdannya7-sposoby-diyesliv.html"}},
+        {icon: "Б", status: "ready", title: "Безособові дієслова", href: "urok7-bezosobovi-diyeslova.html",
+          test: {status: "soon", href: "bezosobovi-diyeslova7.html"},
+          tasks: {status: "soon", href: "zavdannya7-bezosobovi-diyeslova.html"}},
+        {icon: "Н", status: "ready", title: "Не з дієсловами", href: "urok7-ne-z-diyeslovamy.html",
+          test: {status: "soon", href: "ne-z-diyeslovamy7.html"},
+          tasks: {status: "soon", href: "zavdannya7-ne-z-diyeslovamy.html"}},
+        {icon: "У", status: "ready", title: "Узагальнення вивченого з теми «Дієслово»", href: "urok7-uzahalnennya-vyvchenoho-z-temy-diyeslovo.html",
+          test: {status: "soon", href: "uzahalnennya-vyvchenoho-z-temy-diyeslovo7.html"},
+          tasks: {status: "soon", href: "zavdannya7-uzahalnennya-vyvchenoho-z-temy-diyeslovo.html"}}
+      ]},
+      { title: "ДІЄПРИКМЕТНИК. ДІЄСЛІВНІ ФОРМИ НА -НО, -ТО", items: [
+        {icon: "Д", status: "ready", title: "Дієприкметник як форма дієслова", href: "urok7-diyeprykmetnyk-yak-forma-diyeslova.html",
+          test: {status: "soon", href: "diyeprykmetnyk-yak-forma-diyeslova7.html"},
+          tasks: {status: "soon", href: "zavdannya7-diyeprykmetnyk-yak-forma-diyeslova.html"}},
+        {icon: "Т", status: "ready", title: "Творення та відмінювання активних дієприкметників", href: "urok7-tvorennya-ta-vidminyuvannya-aktyvnykh-diyeprykmetnykiv.html",
+          test: {status: "soon", href: "tvorennya-ta-vidminyuvannya-aktyvnykh-diyeprykmetnykiv7.html"},
+          tasks: {status: "soon", href: "zavdannya7-tvorennya-ta-vidminyuvannya-aktyvnykh-diyeprykmetnykiv.html"}},
+        {icon: "Т", status: "ready", title: "Творення та відмінювання пасивних дієприкметників", href: "urok7-tvorennya-ta-vidminyuvannya-pasyvnykh-diyeprykmetnykiv.html",
+          test: {status: "soon", href: "tvorennya-ta-vidminyuvannya-pasyvnykh-diyeprykmetnykiv7.html"},
+          tasks: {status: "soon", href: "zavdannya7-tvorennya-ta-vidminyuvannya-pasyvnykh-diyeprykmetnykiv.html"}},
+        {icon: "Д", status: "ready", title: "Дієприкметниковий зворот", href: "urok7-diyeprykmetnykovyy-zvorot.html",
+          test: {status: "soon", href: "diyeprykmetnykovyy-zvorot7.html"},
+          tasks: {status: "soon", href: "zavdannya7-diyeprykmetnykovyy-zvorot.html"}},
+        {icon: "Н", status: "ready", title: "Н та нн у дієприкметниках і прикметниках дієприкметникового походження", href: "urok7-n-ta-nn-u-diyeprykmetnykakh-i-prykmetnykakh-diyeprykmetnykovoho-pokhodzhennya.html",
+          test: {status: "soon", href: "n-ta-nn-u-diyeprykmetnykakh-i-prykmetnykakh-diyeprykmetnykovoho-pokhodzhennya7.html"},
+          tasks: {status: "soon", href: "zavdannya7-n-ta-nn-u-diyeprykmetnykakh-i-prykmetnykakh-diyeprykmetnykovoho-pokhodzhennya.html"}},
+        {icon: "Н", status: "ready", title: "Написання не з дієприкметниками", href: "urok7-napysannya-ne-z-diyeprykmetnykamy.html",
+          test: {status: "soon", href: "napysannya-ne-z-diyeprykmetnykamy7.html"},
+          tasks: {status: "soon", href: "zavdannya7-napysannya-ne-z-diyeprykmetnykamy.html"}},
+        {icon: "Д", status: "ready", title: "Дієслівні форми на -но, -то", href: "urok7-diyeslivni-formy-na-no-to.html",
+          test: {status: "soon", href: "diyeslivni-formy-na-no-to7.html"},
+          tasks: {status: "soon", href: "zavdannya7-diyeslivni-formy-na-no-to.html"}}
+      ]},
+      { title: "ДІЄПРИСЛІВНИК", items: [
+        {icon: "Д", status: "ready", title: "Дієприслівник як форма дієслова", href: "urok7-diyepryslivnyk-yak-forma-diyeslova.html",
+          test: {status: "soon", href: "diyepryslivnyk-yak-forma-diyeslova7.html"},
+          tasks: {status: "soon", href: "zavdannya7-diyepryslivnyk-yak-forma-diyeslova.html"}},
+        {icon: "Д", status: "ready", title: "Дієприслівниковий зворот", href: "urok7-diyepryslivnykovyy-zvorot.html",
+          test: {status: "soon", href: "diyepryslivnykovyy-zvorot7.html"},
+          tasks: {status: "soon", href: "zavdannya7-diyepryslivnykovyy-zvorot.html"}},
+        {icon: "Д", status: "ready", title: "Дієприслівники недоконаного й доконаного виду. Час дієприслівників", href: "urok7-diyepryslivnyky-nedokonanoho-y-dokonanoho-vydu-chas-diyepryslivnykiv.html",
+          test: {status: "soon", href: "diyepryslivnyky-nedokonanoho-y-dokonanoho-vydu-chas-diyepryslivnykiv7.html"},
+          tasks: {status: "soon", href: "zavdannya7-diyepryslivnyky-nedokonanoho-y-dokonanoho-vydu-chas-diyepryslivnykiv.html"}},
+        {icon: "Н", status: "ready", title: "Не з дієприслівниками", href: "urok7-ne-z-diyepryslivnykamy.html",
+          test: {status: "soon", href: "ne-z-diyepryslivnykamy7.html"},
+          tasks: {status: "soon", href: "zavdannya7-ne-z-diyepryslivnykamy.html"}},
+        {icon: "У", status: "ready", title: "Узагальнення вивченого з тем «Дієприкметник. Дієслівні форми на -но, -то» та «Дієприслівник»", href: "urok7-uzahalnennya-vyvchenoho-z-tem-diyeprykmetnyk-diyeslivni-formy-na-no-to-ta-diyepryslivnyk.html",
+          test: {status: "soon", href: "uzahalnennya-vyvchenoho-z-tem-diyeprykmetnyk-diyeslivni-formy-na-no-to-ta-diyepryslivnyk9.html"},
+          tasks: {status: "soon", href: "zavdannya7-uzahalnennya-vyvchenoho-z-tem-diyeprykmetnyk-diyeslivni-formy-na-no-to-ta-diyepryslivnyk.html"}}
+      ]},
+      { title: "ПРИСЛІВНИК", items: [
+        {icon: "П", status: "ready", title: "Прислівник як частина мови", href: "urok7-pryslivnyk-yak-chastyna-movy.html",
+          test: {status: "soon", href: "pryslivnyk-yak-chastyna-movy7.html"},
+          tasks: {status: "soon", href: "zavdannya7-pryslivnyk-yak-chastyna-movy.html"}},
+        {icon: "Т", status: "ready", title: "Творення прислівників", href: "urok7-tvorennya-pryslivnykiv.html",
+          test: {status: "soon", href: "tvorennya-pryslivnykiv7.html"},
+          tasks: {status: "soon", href: "zavdannya7-tvorennya-pryslivnykiv.html"}},
+        {icon: "С", status: "ready", title: "Ступені порівняння прислівників", href: "urok7-stupeni-porivnyannya-pryslivnykiv.html",
+          test: {status: "soon", href: "stupeni-porivnyannya-pryslivnykiv7.html"},
+          tasks: {status: "soon", href: "zavdannya7-stupeni-porivnyannya-pryslivnykiv.html"}},
+        {icon: "Б", status: "ready", title: "Букви н та нн у прислівниках", href: "urok7-bukvy-n-ta-nn-u-pryslivnykakh.html",
+          test: {status: "soon", href: "bukvy-n-ta-nn-u-pryslivnykakh7.html"},
+          tasks: {status: "soon", href: "zavdannya7-bukvy-n-ta-nn-u-pryslivnykakh.html"}},
+        {icon: "Б", status: "ready", title: "Букви и та і в кінці прислівників", href: "urok7-bukvy-y-ta-i-v-kintsi-pryslivnykiv.html",
+          test: {status: "soon", href: "bukvy-y-ta-i-v-kintsi-pryslivnykiv7.html"},
+          tasks: {status: "soon", href: "zavdannya7-bukvy-y-ta-i-v-kintsi-pryslivnykiv.html"}},
+        {icon: "Н", status: "ready", title: "Написання прислівників разом і з дефісом", href: "urok7-napysannya-pryslivnykiv-razom-i-z-defisom.html",
+          test: {status: "soon", href: "napysannya-pryslivnykiv-razom-i-z-defisom7.html"},
+          tasks: {status: "soon", href: "zavdannya7-napysannya-pryslivnykiv-razom-i-z-defisom.html"}},
+        {icon: "Н", status: "ready", title: "Написання прислівникових сполук", href: "urok7-napysannya-pryslivnykovykh-spoluk.html",
+          test: {status: "soon", href: "napysannya-pryslivnykovykh-spoluk7.html"},
+          tasks: {status: "soon", href: "zavdannya7-napysannya-pryslivnykovykh-spoluk.html"}},
+        {icon: "Н", status: "ready", title: "Написання не та ні з прислівниками", href: "urok7-napysannya-ne-ta-ni-z-pryslivnykamy.html",
+          test: {status: "soon", href: "napysannya-ne-ta-ni-z-pryslivnykamy7.html"},
+          tasks: {status: "soon", href: "zavdannya7-napysannya-ne-ta-ni-z-pryslivnykamy.html"}},
+        {icon: "У", status: "ready", title: "Узагальнення вивченого з теми «Прислівник»", href: "urok7-uzahalnennya-vyvchenoho-z-temy-pryslivnyk.html",
+          test: {status: "soon", href: "uzahalnennya-vyvchenoho-z-temy-pryslivnyk7.html"},
+          tasks: {status: "soon", href: "zavdannya7-uzahalnennya-vyvchenoho-z-temy-pryslivnyk.html"}}
+      ]},
+      { title: "СЛУЖБОВІ ЧАСТИНИ МОВИ. ВИГУК", items: [
+        {icon: "П", status: "ready", title: "Прийменник як службова частина мови", href: "urok7-pryymennyk-yak-sluzhbova-chastyna-movy.html",
+          test: {status: "soon", href: "pryymennyk-yak-sluzhbova-chastyna-movy7.html"},
+          tasks: {status: "soon", href: "zavdannya7-pryymennyk-yak-sluzhbova-chastyna-movy.html"}},
+        {icon: "Н", status: "ready", title: "Написання прийменників", href: "urok7-napysannya-pryymennykiv.html",
+          test: {status: "soon", href: "napysannya-pryymennykiv7.html"},
+          tasks: {status: "soon", href: "zavdannya7-napysannya-pryymennykiv.html"}},
+        {icon: "О", status: "ready", title: "Особливості вживання прийменників", href: "urok7-osoblyvosti-vzhyvannya-pryymennykiv.html",
+          test: {status: "soon", href: "osoblyvosti-vzhyvannya-pryymennykiv7.html"},
+          tasks: {status: "soon", href: "zavdannya7-osoblyvosti-vzhyvannya-pryymennykiv.html"}},
+        {icon: "С", status: "ready", title: "Сполучник як службова частина мови", href: "urok7-spoluchnyk-yak-sluzhbova-chastyna-movy.html",
+          test: {status: "soon", href: "spoluchnyk-yak-sluzhbova-chastyna-movy7.html"},
+          tasks: {status: "soon", href: "zavdannya7-spoluchnyk-yak-sluzhbova-chastyna-movy.html"}},
+        {icon: "С", status: "ready", title: "Сполучники сурядності та підрядності", href: "urok7-spoluchnyky-suryadnosti-ta-pidryadnosti.html",
+          test: {status: "soon", href: "spoluchnyky-suryadnosti-ta-pidryadnosti7.html"},
+          tasks: {status: "soon", href: "zavdannya7-spoluchnyky-suryadnosti-ta-pidryadnosti.html"}},
+        {icon: "Н", status: "ready", title: "Написання сполучників", href: "urok7-napysannya-spoluchnykiv.html",
+          test: {status: "soon", href: "napysannya-spoluchnykiv7.html"},
+          tasks: {status: "soon", href: "zavdannya7-napysannya-spoluchnykiv.html"}},
+        {icon: "Ч", status: "ready", title: "Частка як службова частина мови", href: "urok7-chastka-yak-sluzhbova-chastyna-movy.html",
+          test: {status: "soon", href: "chastka-yak-sluzhbova-chastyna-movy7.html"},
+          tasks: {status: "soon", href: "zavdannya7-chastka-yak-sluzhbova-chastyna-movy.html"}},
+        {icon: "Н", status: "ready", title: "Написання часток", href: "urok7-napysannya-chastok.html",
+          test: {status: "soon", href: "napysannya-chastok7.html"},
+          tasks: {status: "soon", href: "zavdannya7-napysannya-chastok.html"}},
+        {icon: "Н", status: "ready", title: "Написання не з різними частинами мови", href: "urok7-napysannya-ne-z-riznymy-chastynamy-movy.html",
+          test: {status: "soon", href: "napysannya-ne-z-riznymy-chastynamy-movy7.html"},
+          tasks: {status: "soon", href: "zavdannya7-napysannya-ne-z-riznymy-chastynamy-movy.html"}},
+        {icon: "В", status: "ready", title: "Вигук як особлива частина мови", href: "urok7-vyhuk-yak-osoblyva-chastyna-movy.html",
+          test: {status: "soon", href: "vyhuk-yak-osoblyva-chastyna-movy7.html"},
+          tasks: {status: "soon", href: "zavdannya7-vyhuk-yak-osoblyva-chastyna-movy.html"}},
+        {icon: "У", status: "ready", title: "Узагальнення вивченого з теми «Службові частини мови. Вигук»", href: "urok7-uzahalnennya-vyvchenoho-z-temy-sluzhbovi-chastyny-movy-vyhuk.html",
+          test: {status: "soon", href: "uzahalnennya-vyvchenoho-z-temy-sluzhbovi-chastyny-movy-vyhuk7.html"},
+          tasks: {status: "soon", href: "zavdannya7-uzahalnennya-vyvchenoho-z-temy-sluzhbovi-chastyny-movy-vyhuk.html"}}
+      ]},
+      { title: "УЗАГАЛЬНЕННЯ ТА СИСТЕМАТИЗАЦІЯ ВИВЧЕНОГО", items: [
+        {icon: "У", status: "ready", title: "Узагальнення та систематизація вивченого", href: "urok7-uzahalnennya-ta-systematyzatsiya-vyvchenoho.html",
+          test: {status: "soon", href: "uzahalnennya-ta-systematyzatsiya-vyvchenoho7.html"},
+          tasks: {status: "soon", href: "zavdannya7-uzahalnennya-ta-systematyzatsiya-vyvchenoho.html"}}
       ]}
     ]
   },
   {
-    name: "Лексикологія",
+    name: "8 клас",
     subgroups: [
-      { title: null, items: [
-        {icon: "Л", status: "ready", title: "Лексикологія", href: "urok-leksykologiya.html",
-          test: {status: "ready", href: "leksykologiya.html"}},
-        {icon: "Л", status: "ready", title: "Лексичні помилки", href: "urok-leksychni-pomylky.html",
-          test: {status: "ready", href: "leksychni-pomylky.html"}},
-        {icon: "Ф", status: "ready", title: "Фразеологія", href: "urok-frazeologiya.html",
-          test: {status: "ready", href: "frazeologiya.html"}}
+      { title: "Словосполучення і речення", items: [
+        {icon: "С", status: "ready", title: "Словосполучення", desc: "Типи зв'язку слів", href: "urok8-slovospoluchennya.html",
+          test: {status: "ready", href: "slovospoluchennya8.html"},
+          tasks: {status: "ready", href: "zavdannya8-slovospoluchennya.html"}},
+        {icon: "В", status: "ready", title: "Види речень", href: "urok8-rechennya.html",
+          test: {status: "ready", href: "rechennya8.html"},
+          tasks: {status: "ready", href: "zavdannya8-rechennya.html"}},
+        {icon: "Г", status: "ready", title: "Головні члени речення: підмет та присудок", href: "urok8-holovni-chleny-rechennya.html",
+          test: {status: "soon", href: "holovni-chleny-rechennya8.html"},
+          tasks: {status: "soon", href: "zavdannya8-holovni-chleny-rechennya.html"}},
+        {icon: "Т", status: "ready", title: "Тире між підметом і присудком", href: "urok8-tyre-mizh-pidmetom-prysudkom.html",
+          test: {status: "ready", href: "tyre-mizh-pidmetom-prysudkom8.html"},
+          tasks: {status: "ready", href: "zavdannya8-tyre-mizh-pidmetom-prysudkom.html"}},
+        {icon: "У", status: "ready", title: "Узагальнення: Словосполучення і речення", href: "urok8-uzahalnennya-slovospoluchennya-rechennya.html",
+          test: {status: "soon", href: "uzahalnennya-slovospoluchennya-rechennya8.html"},
+          tasks: {status: "soon", href: "zavdannya8-uzahalnennya-slovospoluchennya-rechennya.html"}}
+      ]},
+      { title: "Другорядні члени речення", items: [
+        {icon: "О", status: "ready", title: "Означення", href: "urok8-oznachennya.html",
+          test: {status: "ready", href: "oznachennya8.html"},
+          tasks: {status: "ready", href: "zavdannya8-oznachennya.html"}},
+        {icon: "П", status: "ready", title: "Прикладка і її написання", href: "urok8-prykladka-ta-yiyi-napysannya.html",
+          test: {status: "soon", href: "prykladka-ta-yiyi-napysannya8.html"},
+          tasks: {status: "soon", href: "zavdannya8-prykladka-ta-yiyi-napysannya.html"}},
+        {icon: "Д", status: "ready", title: "Додаток", href: "urok8-dodatok.html",
+          test: {status: "ready", href: "dodatok8.html"},
+          tasks: {status: "ready", href: "zavdannya8-dodatok.html"}},
+        {icon: "О", status: "ready", title: "Обставина", href: "urok8-obstavyna.html",
+          test: {status: "ready", href: "obstavyna8.html"},
+          tasks: {status: "ready", href: "zavdannya8-obstavyna.html"}},
+        {icon: "П", status: "ready", title: "Порівняльний зворот", href: "urok8-porivnyalnyy-zvorot.html",
+          test: {status: "ready", href: "porivnyalnyy-zvorot8.html"},
+          tasks: {status: "ready", href: "zavdannya8-porivnyalnyy-zvorot.html"}},
+        {icon: "У", status: "ready", title: "Узагальнення: Другорядні члени речення", href: "urok8-uzahalnennya-druhoryadni-chleny-rechennya.html",
+          test: {status: "ready", href: "uzahalnennya-druhoryadni-chleny-rechennya8.html"},
+          tasks: {status: "ready", href: "zavdannya8-uzahalnennya-druhoryadni-chleny-rechennya.html"}}
+      ]},
+      { title: "Односкладні речення. Повне і неповне речення", items: [
+        {icon: "О", status: "ready", title: "Односкладні речення", desc: "Означено-особові, узагальнено-особові, безособові, називні", href: "urok8-odnoskladni-rechennya.html",
+          test: {status: "ready", href: "odnoskladni-rechennya8.html"},
+          tasks: {status: "ready", href: "zavdannya8-odnoskladni-rechennya.html"}},
+        {icon: "П", status: "ready", title: "Повні і неповні речення", href: "urok8-povni-nepovni-rechennya.html",
+          test: {status: "ready", href: "povni-nepovni-rechennya8.html"},
+          tasks: {status: "ready", href: "zavdannya8-povni-nepovni-rechennya.html"}},
+        {icon: "У", status: "ready", title: "Узагальнення: Односкладні речення. Повне і неповне речення", href: "urok8-uzahalnennya-odnoskladni-rechennya-povne.html",
+          test: {status: "ready", href: "uzahalnennya-odnoskladni-rechennya-povne8.html"},
+          tasks: {status: "ready", href: "zavdannya8-uzahalnennya-odnoskladni-rechennya-povne.html"}}
+      ]},
+      { title: "Речення з однорідними членами", items: [
+        {icon: "О", status: "ready", title: "Однорідні члени речення. Кома між однорідними членами", href: "urok8-odnoridni-chleny-rechennya-koma.html",
+          test: {status: "soon", href: "odnoridni-chleny-rechennya-koma8.html"},
+          tasks: {status: "soon", href: "zavdannya8-odnoridni-chleny-rechennya-koma.html"}},
+        {icon: "У", status: "ready", title: "Узагальнювальні слова в реченнях з однорідними членами", href: "urok8-uzahalnyuvalni-slova-rechennyakh-odnoridnymy.html",
+          test: {status: "soon", href: "uzahalnyuvalni-slova-rechennyakh-odnoridnymy8.html"},
+          tasks: {status: "soon", href: "zavdannya8-uzahalnyuvalni-slova-rechennyakh-odnoridnymy.html"}},
+        {icon: "О", status: "ready", title: "Однорідні й неоднорідні означення", href: "urok8-odnoridni-neodnoridni-oznachennya.html",
+          test: {status: "ready", href: "odnoridni-neodnoridni-oznachennya8.html"},
+          tasks: {status: "soon", href: "zavdannya8-odnoridni-neodnoridni-oznachennya.html"}},
+        {icon: "У", status: "ready", title: "Узагальнення: Речення з однорідними членами", href: "urok8-uzahalnennya-odnoridni-chleny.html",
+          test: {status: "soon", href: "uzahalnennya-odnoridni-chleny8.html"}}
+      ]},
+      { title: "Речення зі звертаннями, вставними словами (сполученнями слів, реченнями)", items: [
+        {icon: "З", status: "ready", title: "Звертання", href: "urok8-zvertannya.html",
+          test: {status: "ready", href: "zvertannya8.html"},
+          tasks: {status: "ready", href: "zavdannya8-zvertannya.html"}},
+        {icon: "В", status: "ready", title: "Вставні слова (сполучення слів, речення)", href: "urok8-vstavni-slova-spoluchennya-sliv.html",
+          test: {status: "soon", href: "vstavni-slova-spoluchennya-sliv8.html"},
+          tasks: {status: "soon", href: "zavdannya8-vstavni-slova-spoluchennya-sliv.html"}},
+        {icon: "У", status: "ready", title: "Узагальнення: Речення з однорідними членами та Речення зі звертаннями, вставними словами (сполученнями слів, реченнями)", href: "urok8-uzahalnennya-rechennya-odnoridnymy-chlenamy.html",
+          test: {status: "soon", href: "uzahalnennya-rechennya-odnoridnymy-chlenamy8.html"},
+          tasks: {status: "soon", href: "zavdannya8-uzahalnennya-rechennya-odnoridnymy-chlenamy.html"}}
+      ]},
+      { title: "Речення з відокремленими членами", items: [
+        {icon: "В", status: "ready", title: "Відокремлені означення", href: "urok8-vidokremleni-oznachennya.html",
+          test: {status: "soon", href: "vidokremleni-oznachennya8.html"},
+          tasks: {status: "soon", href: "zavdannya8-vidokremleni-oznachennya.html"}},
+        {icon: "В", status: "ready", title: "Відокремлені прикладки", href: "urok8-vidokremleni-prykladky.html",
+          test: {status: "soon", href: "vidokremleni-prykladky8.html"},
+          tasks: {status: "soon", href: "zavdannya8-vidokremleni-prykladky.html"}},
+        {icon: "В", status: "ready", title: "Відокремлені обставини", href: "urok8-vidokremleni-obstavyny.html",
+          test: {status: "soon", href: "vidokremleni-obstavyny8.html"},
+          tasks: {status: "soon", href: "zavdannya8-vidokremleni-obstavyny.html"}},
+        {icon: "В", status: "ready", title: "Відокремлені додатки", href: "urok8-vidokremleni-dodatky.html",
+          test: {status: "soon", href: "vidokremleni-dodatky8.html"},
+          tasks: {status: "soon", href: "zavdannya8-vidokremleni-dodatky.html"}},
+        {icon: "В", status: "ready", title: "Відокремлені уточнювальні члени речення", href: "urok8-vidokremleni-utochnyuvalni-chleny-rechennya.html",
+          test: {status: "soon", href: "vidokremleni-utochnyuvalni-chleny-rechennya8.html"},
+          tasks: {status: "soon", href: "zavdannya8-vidokremleni-utochnyuvalni-chleny-rechennya.html"}},
+        {icon: "У", status: "ready", title: "Узагальнення: Речення з відокремленими членами", href: "urok8-uzahalnennya-rechennya-vidokremlenymy-chlenamy.html",
+          test: {status: "soon", href: "uzahalnennya-rechennya-vidokremlenymy-chlenamy8.html"},
+          tasks: {status: "soon", href: "zavdannya8-uzahalnennya-rechennya-vidokremlenymy-chlenamy.html"}}
+      ]},
+      { title: "Узагальнення та систематизація вивченого", items: [
+        {icon: "С", status: "ready", title: "Словосполучення і речення. Члени речення. Типи речень", href: "urok8-slovospoluchennya-rechennya-chleny-rechennya.html",
+          test: {status: "soon", href: "slovospoluchennya-rechennya-chleny-rechennya8.html"},
+          tasks: {status: "soon", href: "zavdannya8-slovospoluchennya-rechennya-chleny-rechennya.html"}},
+        {icon: "Р", status: "ready", title: "Розділові знаки в простому ускладненому реченні", href: "urok8-rozdilovi-znaky-prostomu-uskladnenomu.html",
+          test: {status: "soon", href: "rozdilovi-znaky-prostomu-uskladnenomu8.html"},
+          tasks: {status: "soon", href: "zavdannya8-rozdilovi-znaky-prostomu-uskladnenomu.html"}}
       ]}
     ]
   },
   {
-    name: "Морфологія",
-    generalTest: {status: "ready", href: "morfologiya-zagalnyi.html"},
-    matchTest: {status: "ready", href: "morfologiya-vidpovidnist.html"},
+    name: "9 клас",
+    generalTest: {status: "soon", href: "skladne-rechennya9-zagalnyi.html"},
     subgroups: [
-      { title: "Іменник", items: [
-        {icon: "І", status: "ready", title: "Рід",
-          href: "https://movoznavka.github.io/11class/urok-imennyk-rid.html",
-          test: {status: "ready", href: "https://movoznavka.github.io/11class/rid_imennyka_trainer.html"}},
-        {icon: "І", status: "ready", title: "Число",
-          href: "https://movoznavka.github.io/11class/urok-imennyk-chyslo.html",
-          test: {status: "ready", href: "imennyk-chyslo.html"}},
-        {icon: "І", status: "ready", title: "Групи", 
-         href: "https://movoznavka.github.io/11class/urok-imennyk-hrupy.html",
-          test: {status: "ready", href: "imennyk-hrupy.html"}},
-        {icon: "І", status: "ready", title: "Відміни", 
-         href: "https://movoznavka.github.io/11class/urok-imennyk-vidminy.html",
-          test: {status: "ready", href: "imennyk-vidminy.html"}},
-        {icon: "І", status: "ready", title: "Родовий відмінок", 
-         href: "https://movoznavka.github.io/11class/urok-imennyk-rodovyi.html",
-          test: {status: "ready", href: "imennyk-rodovyi.html"}},
-        {icon: "І", status: "ready", title: "Кличний відмінок", 
-         href: "https://movoznavka.github.io/11class/urok-klychnyj-vidminok.html",
-          test: {status: "ready", href: "https://movoznavka.github.io/11class/klychnyj-vidminok.html"}},
-        {icon: "І", status: "ready", title: "Імена по батькові", href: "urok-imennyk-po-batkovi.html",
-          test: {status: "ready", href: "https://movoznavka.github.io/11class/imennyk-po-batkovi.html"}}
+      { title: "Складносурядне речення", items: [
+        {icon: "О", status: "ready", title: "Особливості складного речення", href: "urok9-osoblyvosti-skladnoho-rechennya.html",
+          test: {status: "ready", href: "osoblyvosti-skladnoho-rechennya9.html"},
+          tasks: {status: "ready", href: "zavdannya9-osoblyvosti-skladnoho-rechennya.html"}},
+        {icon: "О", status: "ready", title: "Особливості складносурядного речення", href: "urok9-osoblyvosti-skladnosuryadnoho-rechennya.html",
+          test: {status: "ready", href: "osoblyvosti-skladnosuryadnoho-rechennya9.html"},
+          tasks: {status: "ready", href: "zavdannya9-osoblyvosti-skladnosuryadnoho-rechennya.html"}},
+        {icon: "К", status: "ready", title: "Кома, крапка з комою і тире між частинами складносурядного речення", href: "urok9-koma-krapka-komoyu-mizh.html",
+          test: {status: "ready", href: "koma-krapka-komoyu-mizh9.html"},
+          tasks: {status: "ready", href: "zavdannya9-koma-krapka-komoyu-mizh.html"}},
+        {icon: "У", status: "ready", title: "Узагальнення: Складносурядне речення", href: "urok9-uzahalnennya-skladnosuryadne-rechennya.html",
+          test: {status: "ready", href: "uzahalnennya-skladnosuryadne-rechennya9.html"},
+          tasks: {status: "ready", href: "zavdannya9-uzahalnennya-skladnosuryadne-rechennya.html"}}
       ]},
-      { title: "Прикметник", items: [
-        {icon: "П", status: "ready", title: "Ступені порівняння",
-          href: "https://movoznavka.github.io/11class/urok-prykmetnyk-stupeni.html",
-          test: {status: "ready", href: "https://movoznavka.github.io/11class/prykmetnyk-stupeni.html"}},
-        {icon: "П", status: "ready", title: "Правопис прикметникових суфіксів",
-          href: "https://movoznavka.github.io/11class/urok-prykmetnyk-sufiksy.html",
-          test: {status: "ready", href: "prykmetnyk-sufiksy.html"}}
+      { title: "Складнопідрядне речення", items: [
+        {icon: "О", status: "ready", title: "Особливості складнопідрядного речення. Види складнопідрядних речень", href: "urok9-osoblyvosti-skladnopidryadnoho-rechennya.html",
+          test: {status: "ready", href: "osoblyvosti-skladnopidryadnoho-rechennya9.html"},
+          tasks: {status: "ready", href: "zavdannya9-osoblyvosti-skladnopidryadnoho-rechennya.html"}},
+        {icon: "О", status: "ready", title: "Основні види підрядності", href: "urok9-osnovni-vydy-pidryadnosti.html",
+          test: {status: "ready", href: "osnovni-vydy-pidryadnosti9.html"},
+          tasks: {status: "ready", href: "zavdannya9-osnovni-vydy-pidryadnosti.html"}},
+        {icon: "С", status: "ready", title: "Сполучники й сполучні слова", href: "urok9-spoluchnyky-spoluchni-slova.html",
+          test: {status: "ready", href: "spoluchnyky-spoluchni-slova9.html"},
+          tasks: {status: "ready", href: "zavdannya9-spoluchnyky-spoluchni-slova.html"}},
+        {icon: "Р", status: "ready", title: "Розділові знаки в складнопідрядних реченнях", href: "urok9-rozdilovi-znaky-skladnopidryadnykh-rechennyakh.html",
+          test: {status: "ready", href: "rozdilovi-znaky-skladnopidryadnykh-rechennyakh9.html"},
+          tasks: {status: "ready", href: "zavdannya9-rozdilovi-znaky-skladnopidryadnykh-rechennyakh.html"}},
+        {icon: "У", status: "ready", title: "Узагальнення: Складнопідрядне речення", href: "urok9-uzahalnennya-skladnopidryadne-rechennya.html",
+          test: {status: "ready", href: "uzahalnennya-skladnopidryadne-rechennya9.html"},
+          tasks: {status: "ready", href: "zavdannya9-uzahalnennya-skladnopidryadne-rechennya.html"}}
       ]},
-      { title: "Числівник", items: [
-        {icon: "Ч", status: "ready", title: "Відмінювання числівників",
-          href: "https://movoznavka.github.io/11class/urok-chyslivnyk-vidminy.html",
-          test: {status: "ready", href: "https://movoznavka.github.io/11class/chyslivnyk-vidminy.html"}},
-        {icon: "Ч", status: "ready", title: "Узгодження числівника з іменником",
-          href: "https://movoznavka.github.io/11class/urok-chyslivnyk-uzgodzhennya.html",
-          test: {status: "ready", href: "https://movoznavka.github.io/11class/chyslivnyk-uzgodzhennya.html"}},
-        {icon: "Ч", status: "ready", title: "Позначення часу",
-          href: "https://movoznavka.github.io/11class/urok-chyslivnyk-chas.html",
-          test: {status: "ready", href: "chyslivnyk-chas.html"}}
+      { title: "Безсполучникове складне речення", items: [
+        {icon: "О", status: "ready", title: "Особливості складного безсполучникового речення", href: "urok9-osoblyvosti-skladnoho-bezspoluchnykovoho-rechennya.html",
+          test: {status: "soon", href: "osoblyvosti-skladnoho-bezspoluchnykovoho-rechennya9.html"},
+          tasks: {status: "soon", href: "zavdannya9-osoblyvosti-skladnoho-bezspoluchnykovoho-rechennya.html"}},
+        {icon: "Р", status: "ready", title: "Розділові знаки в безсполучниковому складному реченні", href: "urok9-koma-krapka-komoyu-mizh-2.html",
+          test: {status: "soon", href: "koma-krapka-komoyu-mizh-29.html"},
+          tasks: {status: "soon", href: "zavdannya9-koma-krapka-komoyu-mizh-2.html"}},
+        {icon: "У", status: "ready", title: "Узагальнення: Безсполучникове складне речення", href: "urok9-uzahalnennya-bezspoluchnykove-skladne-rechennya.html",
+          test: {status: "soon", href: "uzahalnennya-bezspoluchnykove-skladne-rechennya9.html"},
+          tasks: {status: "soon", href: "zavdannya9-uzahalnennya-bezspoluchnykove-skladne-rechennya.html"}}
       ]},
-      { title: "Займенник", items: [
-        {icon: "З", status: "ready", title: "Займенник",
-          href: "https://movoznavka.github.io/11class/urok-zaimennyk.html",
-          test: {status: "ready", href: "https://movoznavka.github.io/11class/zaimennyk.html"}}
+      { title: "Складне речення з різними видами зв'язку", items: [
+        {icon: "О", status: "ready", title: "Особливості складного речення з різними видами зв'язку", href: "urok9-skladne-rechennya-iz-suryadnym.html",
+          test: {status: "soon", href: "skladne-rechennya-iz-suryadnym9.html"},
+          tasks: {status: "soon", href: "zavdannya9-skladne-rechennya-iz-suryadnym.html"}},
+        {icon: "Р", status: "ready", title: "Розділові знаки в складному реченні з різними видами зв'язку", href: "urok9-rozdilovi-znaky-skladnomu-rechenni.html",
+          test: {status: "soon", href: "rozdilovi-znaky-skladnomu-rechenni9.html"},
+          tasks: {status: "soon", href: "zavdannya9-rozdilovi-znaky-skladnomu-rechenni.html"}},
+        {icon: "У", status: "ready", title: "Узагальнення: Складне речення з різними видами зв'язку", href: "urok9-uzahalnennya-skladne-rechennya-riznymy.html",
+          test: {status: "soon", href: "uzahalnennya-skladne-rechennya-riznymy9.html"},
+          tasks: {status: "soon", href: "zavdannya9-uzahalnennya-skladne-rechennya-riznymy.html"}}
       ]},
-      { title: "Дієслово", items: [
-        {icon: "Д", status: "ready", title: "Форми дієслова", 
-         href: "https://movoznavka.github.io/11class/urok-diyeslovo-formy.html",
-          test: {status: "ready", href: "diyeslovo-formy.html"}},
-        {icon: "Д", status: "ready", title: "Дієвідміни", 
-         href: "https://movoznavka.github.io/11class/urok-diyeslovo-diyevidminy.html",
-          test: {status: "ready", href: "diyeslovo-diyevidminy.html"}},
-        {icon: "Д", status: "ready", title: "Способи", 
-         href: "https://movoznavka.github.io/11class/urok-diyeslovo-sposoby.html",
-          test: {status: "ready", href: "diyeslovo-sposoby.html"}},
-        {icon: "Д", status: "ready", title: "Дієприкметник", 
-         href: "https://movoznavka.github.io/11class/urok-diyeprykmetnyk.html",
-          test: {status: "ready", href: "diyeprykmetnyk.html"}},
-        {icon: "Д", status: "ready", title: "Дієприслівник", 
-         href: "https://movoznavka.github.io/11class/urok-diyeprysliv.html",
-          test: {status: "ready", href: "diyeprysliv.html"}}
+      { title: "Узагальнення складного речення", items: [
+        {icon: "У", status: "ready", title: "Узагальнення: Складне речення", href: "urok9-uzahalnennya-skladne-rechennya.html",
+          test: {status: "soon", href: "uzahalnennya-skladne-rechennya9.html"},
+          tasks: {status: "soon", href: "zavdannya9-uzahalnennya-skladne-rechennya.html"}}
       ]},
-      { title: "Прислівник", items: [
-        {icon: "П", status: "ready", title: "Прислівник", href: "urok-prysliv.html",
-          test: {status: "ready", href: "prysliv.html"}}
+      { title: "Чуже мовлення. Діалог", items: [
+        {icon: "П", status: "ready", title: "Пряма мова", href: "urok9-pryama-mova.html",
+          test: {status: "soon", href: "pryama-mova9.html"},
+          tasks: {status: "soon", href: "zavdannya9-pryama-mova.html"}},
+        {icon: "Н", status: "ready", title: "Непряма мова. Заміна прямої мови непрямою", href: "urok9-nepryama-mova-zamina-pryamoyi.html",
+          test: {status: "soon", href: "nepryama-mova-zamina-pryamoyi9.html"},
+          tasks: {status: "soon", href: "zavdannya9-nepryama-mova-zamina-pryamoyi.html"}},
+        {icon: "Д", status: "ready", title: "Діалог", href: "urok9-dialoh.html",
+          test: {status: "soon", href: "dialoh9.html"},
+          tasks: {status: "soon", href: "zavdannya9-dialoh.html"}},
+        {icon: "Ц", status: "ready", title: "Цитата", href: "urok9-tsytata.html",
+          test: {status: "soon", href: "tsytata9.html"},
+          tasks: {status: "soon", href: "zavdannya9-tsytata.html"}},
+        {icon: "У", status: "ready", title: "Узагальнення: Чуже мовлення. Діалог", href: "urok9-uzahalnennya-chuzhe-movlennya-dialoh.html",
+          test: {status: "soon", href: "uzahalnennya-chuzhe-movlennya-dialoh9.html"},
+          tasks: {status: "soon", href: "zavdannya9-uzahalnennya-chuzhe-movlennya-dialoh.html"}}
       ]},
-      { title: "Службові частини мови", generalTest: {status: "ready", href: "sluzhbovi-zagalnyi.html"}, items: [
-        {icon: "П", status: "ready", title: "Прийменник", 
-         href: "https://movoznavka.github.io/11class/urok-pryimennyk.html",
-          test: {status: "ready", href: "pryimennyk.html"}},
-        {icon: "С", status: "ready", title: "Сполучник", 
-         href: "https://movoznavka.github.io/11class/urok-spoluchnyk.html",
-          test: {status: "ready", href: "spoluchnyk.html"}},
-        {icon: "Ч", status: "ready", title: "Частка", 
-         href: "https://movoznavka.github.io/11class/urok-chastka.html",
-          test: {status: "ready", href: "chastka.html"}}
-      ]},
-      { title: "Вигук", items: [
-        {icon: "В", status: "ready", title: "Вигук", href: "urok-vyhuk.html",
-          test: {status: "ready", href: "vyhuk.html"}}
-      ]}
-    ]
-  },
-  {
-    name: "Синтаксис і пунктуація",
-    generalTest: {status: "ready", href: "syntaksys-zagalnyi.html"},
-    subgroups: [
-      { title: null, items: [
-        {icon: "С", status: "ready", title: "Словосполучення", 
-         href: "https://movoznavka.github.io/11class/urok-slovospoluchennya.html",
-          test: {status: "ready", href: "slovospoluchennya.html"}},
-        {icon: "В", status: "ready", title: "Види речення", 
-         href: "https://movoznavka.github.io/11class/urok-vydy-rechennya.html",
-          test: {status: "ready", href: "vydy-rechennya.html"}}
-      ]},
-      { title: "Члени речення", generalTest: {status: "ready", href: "chleny-zagalnyi.html"}, items: [
-        {icon: "Ч", status: "ready", title: "Головні члени", 
-         href: "https://movoznavka.github.io/11class/urok-chleny-holovni.html",
-          test: {status: "ready", href: "chleny-holovni.html"}},
-        {icon: "Ч", status: "ready", title: "Другорядні члени", href: "urok-chleny-druhoryadni.html",
-          test: {status: "ready", href: "chleny-druhoryadni.html"}}
-      ]},
-      { title: null, items: [
-        {icon: "Т", status: "ready", title: "Тире між підметом і присудком", href: "urok-tyre-pidmet-prysudok.html",
-          test: {status: "ready", href: "tyre-pidmet-prysudok.html"}},
-        {icon: "Т", status: "ready", title: "Типи односкладних речень", href: "urok-odnoskladni.html",
-          test: {status: "ready", href: "odnoskladni.html"}}
-      ]},
-      { title: "Однорідні члени речення", items: [
-        {icon: "О", status: "ready", title: "Однорідні члени", href: "urok-odnoridni.html",
-          test: {status: "ready", href: "odnoridni.html"}},
-        {icon: "О", status: "ready", title: "Однорідні й неоднорідні означення", href: "urok-odnoridni-neodnoridni.html",
-          test: {status: "ready", href: "odnoridni-neodnoridni.html"}}
-      ]},
-      { title: null, items: [
-        {icon: "В", status: "ready", title: "Вставні слова, словосполучення та речення", href: "urok-vstavni.html",
-          test: {status: "ready", href: "vstavni.html"}},
-        {icon: "З", status: "ready", title: "Звертання", href: "urok-zvertannya.html",
-          test: {status: "ready", href: "zvertannya.html"}}
-      ]},
-      { title: "Відокремлені другорядні члени речення", generalTest: {status: "ready", href: "vidokremleni-zagalnyi.html"}, items: [
-        {icon: "В", status: "ready", title: "Означення", href: "urok-vidokremleni-oznachennya.html",
-          test: {status: "ready", href: "vidokremleni-oznachennya.html"}},
-        {icon: "В", status: "ready", title: "Прикладка", href: "urok-vidokremleni-prykladka.html",
-          test: {status: "ready", href: "vidokremleni-prykladka.html"}},
-        {icon: "В", status: "ready", title: "Обставина", href: "urok-vidokremleni-obstavyna.html",
-          test: {status: "ready", href: "vidokremleni-obstavyna.html"}},
-        {icon: "П", status: "ready", title: "Порівняльний зворот", href: "urok-vidokremleni-porivnyalnyi-zvorot.html",
-          test: {status: "ready", href: "vidokremleni-porivnyalnyi-zvorot.html"}},
-        {icon: "У", status: "ready", title: "Уточнювальні члени", href: "urok-vidokremleni-utochnennya.html",
-          test: {status: "ready", href: "vidokremleni-utochnennya.html"}},
-        {icon: "В", status: "ready", title: "Додаток", href: "urok-vidokremleni-dodatok.html",
-          test: {status: "ready", href: "vidokremleni-dodatok.html"}}
-      ]},
-      { title: "Складне речення", generalTest: {status: "ready", href: "skladne-zahalnyi.html"}, items: [
-        {icon: "С", status: "ready", title: "Сурядні", href: "urok-skladne-suryadni.html",
-          test: {status: "ready", href: "skladne-suryadni.html"}},
-        {icon: "С", status: "ready", title: "Підрядні", href: "urok-skladne-pidryadni.html",
-          test: {status: "ready", href: "skladne-pidryadni.html"}},
-        {icon: "П", status: "ready", title: "Прості & складні", href: "urok-synonimiya-prosti-skladni.html",
-          test: {status: "ready", href: "synonimiya-prosti-skladni.html"}},
-        {icon: "С", status: "ready", title: "Безсполучникові", href: "urok-skladne-bezspoluchnykovi.html",
-          test: {status: "ready", href: "skladne-bezspoluchnykovi.html"}},
-        {icon: "С", status: "ready", title: "З різними видами зв'язку", href: "urok-skladne-rizni-zvyazky.html",
-          test: {status: "ready", href: "skladne-rizni-zvyazky.html"}}
-      ]},
-      { title: null, items: [
-        {icon: "П", status: "ready", title: "Способи передачі чужого мовлення",
-          href: "https://movoznavka.github.io/11class/urok-pryama-mova.html",
-          test: {status: "ready", href: "https://movoznavka.github.io/11class/pryama-mova.html"}}
-      ]}
-    ]
-  },
-  {
-    name: "Тексти",
-    subgroups: [
-      { title: null, items: [
-        {icon: "Т", status: "ready", title: "Тексти", href: "teksty.html",
-          desc: "Тести до текстів у форматі НМТ"}
-      ]}
-    ]
-  },
-  {
-    name: "НМТ",
-    subgroups: [
-      { title: null, items: [
-        {icon: "Н", status: "ready", title: "Симулятор НМТ · Українська мова", href: "nmt-simulator.html",
-          desc: "Пробне тестування: 30 завдань, 1 година"}
+      { title: "Узагальнення та систематизація вивченого", items: [
+        {icon: "З", status: "ready", title: "Звук. Слово. Речення. Текст", href: "urok9-zvuk-slovo-rechennya-tekst.html",
+          test: {status: "soon", href: "zvuk-slovo-rechennya-tekst9.html"},
+          tasks: {status: "soon", href: "zavdannya9-zvuk-slovo-rechennya-tekst.html"}},
+        {icon: "Л", status: "ready", title: "Лексичні помилки", href: "urok9-leksychni-pomylky.html",
+          test: {status: "soon", href: "leksychni-pomylky9.html"},
+          tasks: {status: "soon", href: "zavdannya9-leksychni-pomylky.html"}},
+        {icon: "Г", status: "ready", title: "Граматичні помилки, пов'язані з порушенням морфологічних норм", href: "urok9-hramatychni-pomylky-povyazani-porushennyam.html",
+          test: {status: "soon", href: "hramatychni-pomylky-povyazani-porushennyam9.html"},
+          tasks: {status: "soon", href: "zavdannya9-hramatychni-pomylky-povyazani-porushennyam.html"}},
+        {icon: "Г", status: "ready", title: "Граматичні помилки, пов'язані з порушенням синтаксичних норм", href: "urok9-hramatychni-pomylky-povyazani-porushennyam-2.html",
+          test: {status: "soon", href: "hramatychni-pomylky-povyazani-porushennyam-29.html"},
+          tasks: {status: "soon", href: "zavdannya9-hramatychni-pomylky-povyazani-porushennyam-2.html"}},
+        {icon: "О", status: "ready", title: "Орфографія", href: "urok9-orfohrafiya.html",
+          test: {status: "soon", href: "orfohrafiya9.html"},
+          tasks: {status: "soon", href: "zavdannya9-orfohrafiya.html"}},
+        {icon: "П", status: "ready", title: "Пунктуація", href: "urok9-punktuatsiya.html",
+          test: {status: "soon", href: "punktuatsiya9.html"},
+          tasks: {status: "soon", href: "zavdannya9-punktuatsiya.html"}}
       ]}
     ]
   }
 ];
 
 const blocksEl = document.getElementById('blocks');
+
+/* Пам'ятаємо місце на сторінці: після оновлення чи повернення з уроку — там само, де були */
+(function(){
+  const KEY='pgScroll';
+  try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }catch(e){}
+  let t=null;
+  function save(){ try{ sessionStorage.setItem(KEY, String(Math.round(window.scrollY))); }catch(e){} }
+  window.addEventListener('scroll', function(){ clearTimeout(t); t=setTimeout(save,150); }, {passive:true});
+  window.addEventListener('pagehide', save);
+  document.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('a')) save(); }, true);
+  let y=0; try{ y=parseInt(sessionStorage.getItem(KEY)||'0',10)||0; }catch(e){}
+  window.addEventListener('pageshow', function(e){ if(e.persisted){ try{ const yy=parseInt(sessionStorage.getItem(KEY)||'0',10); if(yy) window.scrollTo(0,yy); }catch(_){} } });
+  if(!y) return;
+  // вміст підвантажується поступово — кілька разів доводимо до збереженого місця, поки користувач не почне гортати сам
+  let stop=false, tries=0;
+  ['wheel','touchstart','keydown','mousedown'].forEach(function(ev){ window.addEventListener(ev,function(){ stop=true; },{once:true,passive:true}); });
+  (function go(){
+    if(stop || tries++>40) return;
+    if(document.documentElement.scrollHeight >= y + window.innerHeight*0.5) window.scrollTo(0,y);
+    if(Math.abs(window.scrollY-y)>4 || tries<12) setTimeout(go,100);
+  })();
+})();
+
+function setupClassNav_(){
+  const nav = document.getElementById('classNav');
+  if(!nav) return;
+  const links = Array.from(nav.querySelectorAll('a'));
+
+  function showClass(id){
+    document.querySelectorAll('.block').forEach(function(b){
+      b.classList.toggle('active', b.id === id);
+    });
+    document.body.classList.toggle('cls56', id === 'klas-5' || id === 'klas-6');   // зимовий фон: 5–6 кл. і 7–9 кл.
+    links.forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+    });
+  }
+
+  const first=document.querySelector('.block');
+  let saved=null; try{ saved=sessionStorage.getItem('pgClass'); }catch(e){}
+  if(saved && document.getElementById(saved)) showClass(saved);
+  else if(first) showClass(first.id);
+  links.forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      const id=a.getAttribute('href').slice(1);
+      showClass(id);
+      try{ sessionStorage.setItem('pgClass', id); sessionStorage.removeItem('pgScroll'); }catch(e){}
+    });
+  });
+}
 
 function pillHtml(test){
   if(!test) return '';
@@ -1136,11 +1720,11 @@ function subgroupTestPillHtml(test){
   return `<a class="subgroup-test-pill ${test.status}" href="${clickable ? test.href : '#'}" data-testkey="${test.href}">${label}</a>`;
 }
 
-function subgroupMatchPillHtml(test){
-  if(!test) return '';
-  const clickable = test.status === 'ready';
-  const label = "🔗 Тест на відповідність";
-  return `<a class="subgroup-test-pill match ${test.status}" href="${clickable ? test.href : '#'}" data-testkey="${test.href}">${label}</a>`;
+function tasksPillHtml(tasks){
+  if(!tasks) return '';
+  const clickable = tasks.status === 'ready';
+  const label = "✏️ Завдання";
+  return `<a class="test-pill tasks ${tasks.status}" href="${clickable ? tasks.href : '#'}" data-testkey="${tasks.href}">${label}</a>`;
 }
 
 function matchTestPillHtml(test){
@@ -1150,20 +1734,24 @@ function matchTestPillHtml(test){
   return `<a class="block-test-pill match ${test.status}" href="${clickable ? test.href : '#'}" data-testkey="${test.href}">${label}</a>`;
 }
 
+function blockAnchorId_(name){
+  const m = name.match(/\d+/);
+  return m ? ('klas-' + m[0]) : '';
+}
+
 function renderBlocks_(){
-  const BLK_KEY = {"Наголоси":"nah","Фонетика":"phon","Орфографія":"orf","Лексикологія":"lex","Морфологія":"morf","Синтаксис і пунктуація":"syn","Тексти":"txt","НМТ":"nmt"};
   blocksEl.innerHTML = BLOCKS.map(block => `
-    <div class="block" data-blk="${BLK_KEY[block.name]||''}">
+    <div class="block" id="${blockAnchorId_(block.name)}">
       <div class="block-header">
         <h2 class="block-title">${block.name}</h2>
-        <span class="block-pills">${matchTestPillHtml(block.matchTest)}${generalTestPillHtml(block.generalTest)}</span>
+        ${generalTestPillHtml(block.generalTest)}
       </div>
       ${block.subgroups.map(sg => `
         <div class="subgroup">
-          ${(sg.title || sg.generalTest || sg.matchTest) ? `
+          ${(sg.title || sg.generalTest) ? `
             <div class="subgroup-header">
               ${sg.title ? `<div class="subgroup-title">${sg.title}</div>` : '<span></span>'}
-              <span class="sg-pills">${subgroupMatchPillHtml(sg.matchTest)}${subgroupTestPillHtml(sg.generalTest)}</span>
+              ${subgroupTestPillHtml(sg.generalTest)}
             </div>` : ''}
           <div class="grid">
             ${sg.items.map(it => `
@@ -1176,7 +1764,7 @@ function renderBlocks_(){
                   <p class="card-title">${it.title}</p>
                   ${it.desc?`<p class="card-sub">${it.desc}</p>`:''}
                 </a>
-                ${pillHtml(it.test)}
+                <div class="pills">${pillHtml(it.test)}${tasksPillHtml(it.tasks)}</div>
               </div>`).join('')}
           </div>
         </div>
@@ -1194,7 +1782,7 @@ renderBlocks_();
 // що призначено САМЕ ЦЬОМУ учню (за кодом ?u=...), і підсвічує пілюлі
 // тільки на його сторінці.
 // ============================================================
-const HOMEWORK_API_URL = "https://script.google.com/macros/s/AKfycbzDs5WkG3yAOIFbj4BEvTczkCynEAkhIja0ThB3LGtpXerg2pUdtcX1AzDTisH_v36k/exec";
+const HOMEWORK_API_URL = "https://script.google.com/macros/s/AKfycbxWkeJYw7gUdEjM9H2oeMVTMhBLEq1dDa2DcqNS5vSQjJb19aXyR7p7kDz_otyK3sTggw/exec";
 
 let _lastHomeworkMap = null;
 let _allowed = null;   // повний список відкритих учню уроків/тестів (ставиться при вході)
@@ -1246,16 +1834,12 @@ function loadRepeat(studentCode){
 // або задали по ньому ДЗ.
 // ------------------------------------------------------------
 const AUTO_REQUIRES = {};
-// Великі загальні тести розділів — відкриваються, щойно відкрито ХОЧА Б ОДНУ тему
-// розділу, а завдання в них беруться лише з відкритих тем.
-const ANY_OPEN_GENERALS = {"orfografiya-zagalnyi.html":1, "morfologiya-zagalnyi.html":1, "syntaksys-zagalnyi.html":1};
 BLOCKS.forEach(function(b){
   const all = [];
   b.subgroups.forEach(function(sg){
     const hs = sg.items.filter(function(i){ return i.status === 'ready'; }).map(function(i){ return i.href; });
     hs.forEach(function(h){ all.push(h); });
     if (sg.generalTest && sg.generalTest.href) AUTO_REQUIRES[sg.generalTest.href] = hs;
-    if (sg.matchTest && sg.matchTest.href) AUTO_REQUIRES[sg.matchTest.href] = hs;
   });
   if (b.generalTest && b.generalTest.href) AUTO_REQUIRES[b.generalTest.href] = all;
   if (b.matchTest && b.matchTest.href) AUTO_REQUIRES[b.matchTest.href] = all;
@@ -1266,9 +1850,6 @@ function testOpen_(key){
   if (_allowed.indexOf(key) !== -1) return true;                       // відкрито вручну
   if (_lastHomeworkMap && _lastHomeworkMap[key]) return true;          // задано ДЗ
   const req = AUTO_REQUIRES[key];
-  if (req && req.length && ANY_OPEN_GENERALS[key]){   // великі загальні тести: досить ОДНІЄЇ відкритої теми розділу
-    return req.some(function(h){ return _allowed.indexOf(h) !== -1; });
-  }
   return !!(req && req.length && req.every(function(h){ return _allowed.indexOf(h) !== -1; }));
 }
 
@@ -1300,74 +1881,13 @@ function refreshVisibility_(){
   if (hasAnyOpen_()){
     const m = document.getElementById('noTopicsMsg'); if (m) m.remove();
   }
-  try{ paintNotice_(); }catch(e){}
 }
-// ---- Сповіщення учню: ДЗ і нові теми одним списком, натиснув — і одразу на місці ----
-let _noticeWho = '';
-function noticeSeen_(){ try{ return JSON.parse(localStorage.getItem('nt_seen::'+_noticeWho)||'[]'); }catch(e){ return []; } }
-function noticeMark_(key){ try{ const a = noticeSeen_(); if (a.indexOf(key)<0){ a.push(key); localStorage.setItem('nt_seen::'+_noticeWho, JSON.stringify(a.slice(-300))); } }catch(e){} }
-function paintNotice_(){
-  if (document.body.classList.contains('teacher-mode') || !_allowed) return;
-  const old = document.getElementById('noticeBox'); if (old) old.remove();
-  if (window.__progWait) return;
-  const seen = noticeSeen_(), items = [];
-  document.querySelectorAll('[data-testkey].homework').forEach(function(el){
-    if (!isShown_(el) || el.getAttribute('href') === '#') return;
-    const hw = el.querySelector('.hw-badge');
-    const num = hw ? hw.textContent.replace(/^\s*·\s*ДЗ/,'') : '';
-    let name = '';
-    const wrap = el.closest('.card-wrap');
-    if (wrap) { const t = wrap.querySelector('.card-title'); name = t ? t.textContent : 'тест'; }
-    else {
-      // загальний тест / тест на відповідність розділу чи підгрупи
-      const lab = el.textContent.replace(hw ? hw.textContent : '', '').replace(/^[^А-Яа-яІіЇїЄє]+/, '').trim();
-      const sg = el.closest('.subgroup'), bl = el.closest('.block');
-      const st = sg && sg.querySelector('.subgroup-title'), bt = bl && bl.querySelector('.block-title');
-      const where = (st && st.textContent.trim()) || (bt && bt.textContent.trim()) || '';
-      name = lab + (where ? ' · ' + where : '');
-    }
-    items.push({ ico:'📝', text:'ДЗ' + num + ': ' + name, href: el.getAttribute('href'), key: null, hw: true });
-  });
-  // Наголоси: щодня світиться, поки сьогодні тест не пройдено; після тесту зникає до завтра
-  const nt = document.querySelector('.block[data-blk="nah"] .test-pill');
-  if (nt && !nt.classList.contains('nah-done')) {
-    items.push({ ico:'🔥', text:'Наголоси: тест на сьогодні', href: nt.getAttribute('href'), key: null, hw: true });
-  }
-  if (window.__accessResolved) {
-    // перший захід на цьому пристрої: усе, що вже відкрито, вважаємо баченим — «нове» лише те, що відкриють пізніше
-    let base = false; try{ base = !!localStorage.getItem('nt_base::'+_noticeWho); }catch(e){}
-    if (!base) {
-      document.querySelectorAll('.card-wrap .card').forEach(function(c){ if (c.getAttribute('data-key')) noticeMark_(c.getAttribute('data-key')); });
-      try{ localStorage.setItem('nt_base::'+_noticeWho, '1'); }catch(e){}
-    }
-    const seen2 = noticeSeen_();
-    document.querySelectorAll('.card-wrap').forEach(function(wrap){
-      const c = wrap.querySelector('.card'); if (!c) return;
-      const key = c.getAttribute('data-key');
-      if (ALWAYS_OPEN.indexOf(key) > -1 || seen2.indexOf(key) > -1 || c.getAttribute('href') === '#') return;
-      const t = wrap.querySelector('.card-title');
-      items.push({ ico:'🆕', text: t ? t.textContent : key, href: c.getAttribute('href'), key: key });
-    });
-  }
-  if (!items.length) return;
-  const box = document.createElement('div'); box.id = 'noticeBox'; box.className = 'notice';
-  const shown = items.slice(0, 6);
-  box.innerHTML = '<div class="notice-h">🔔 Для тебе</div>' +
-    shown.map(function(it, i){ return '<a class="notice-i' + (it.hw?' hw':'') + '" href="' + it.href + '" data-i="' + i + '"><span>' + it.ico + '</span><b>' + it.text.replace(/</g,'&lt;') + '</b><em>›</em></a>'; }).join('');
-  box.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ const it = shown[+a.dataset.i]; if (it.key) noticeMark_(it.key); }); });
-  document.querySelector('.wrap').insertBefore(box, document.getElementById('blocks'));
-}
-document.addEventListener('click', function(e){
-  const c = e.target.closest && e.target.closest('.card'); if (c && c.getAttribute('data-key') && !document.body.classList.contains('teacher-mode')) noticeMark_(c.getAttribute('data-key'));
-});
 function applyHomework(map){
   map = map || {};
   _lastHomeworkMap = map;
   document.querySelectorAll('[data-testkey]').forEach(function(el){
     const hw = map[el.getAttribute('data-testkey')];
     if(!hw) return;
-    if (hwSlugDone_(el.getAttribute('data-testkey'), el)) return;   // результат уже надіслано
-    if (window.__progWait) return;   // чекаємо результати, щоб не блимало
     el.classList.add('homework');
     if(!el.querySelector('.hw-badge')){
       const span = document.createElement('span');
@@ -1405,26 +1925,27 @@ function loadHomework(studentCode){
 // ВАЖЛИВО: якщо учня немає в цьому списку — посилання НЕ спрацює,
 // портал покаже "Це посилання недійсне".
 // ============================================================
+// Клас кожного учня (для вибору зимового фону). Як у боті: CLASSES.
+const STUDENT_CLASS_ = {};
+Object.entries({ 5: [], 6: ['Єва','Єгор','Ліда','Мілана'], 7: [], 8: ['Софія-Ніколь','Денис'], 9: ['Зоя','Діма','Оля','Кіра'] }).forEach(function(e){ e[1].forEach(function(n){ STUDENT_CLASS_[n.toLowerCase()] = +e[0]; }); });
 const STUDENT_ACCESS = {
-  "Ліза Настя":   [],
-  "Вікторія":   [],
-  "Марина Світлана": [],
-  "Яна":   [],
-  "Андрій": [],
-  "Аня": [],
-  "Марія": [],
-  "Максим": [],
-  "Анастасія": [],
-  "Ростислав": [],
-  "Вероніка": [],
-  "Саміра": [],
-  "Саша": [],
-  "Кирило": [],
-  "Кіра": [],
-  "Оля": [],
-  "Вчитель": [],
-  
   // "код-учня": ["href-теми-1", "href-теми-2"]
+  // Порожній масив = учень має дійсне посилання, теми відкриває бот (кнопка "🔓 Теми").
+  // 6 клас
+  "Єва": [],
+  "Єгор": [],
+  "Ліда": [],
+  "Мілана": [],
+  // 8 клас
+  "Софія-Ніколь": [],
+  "Денис": [],
+  // 9 клас
+  "Зоя": [],
+  "Діма": [],
+  "Оля": [],
+  "Кіра": [],
+  "Вчитель": []
+  // 5, 7 клас — додай своїх учнів сюди так само
 };
 
 // ============================================================
@@ -1435,8 +1956,7 @@ const STUDENT_ACCESS = {
 // Одиночних учнів сюди додавати не треба.
 // ============================================================
 const GROUP_MEMBERS = {
-  "ліза настя": ["Ліза", "Настя"],
-  "марина світлана": ["Марина", "Світлана"]
+  // "код групи в нижньому регістрі": ["Ім'я1", "Ім'я2"]
 };
 
 function normalizeCode(s){
@@ -1457,8 +1977,7 @@ Object.keys(STUDENT_ACCESS).forEach(function(code){
     if (b.matchTest) all.push(b.matchTest.href);
     b.subgroups.forEach(function(sg){
       if (sg.generalTest) all.push(sg.generalTest.href);
-      if (sg.matchTest) all.push(sg.matchTest.href);
-      sg.items.forEach(function(it){ all.push(it.href); if (it.test) all.push(it.test.href); });
+      sg.items.forEach(function(it){ all.push(it.href); if (it.test) all.push(it.test.href); if (it.tasks) all.push(it.tasks.href); });
     });
   });
   NORMALIZED_ACCESS[normalizeCode('Вчитель')] = all;
@@ -1474,29 +1993,8 @@ function appendStudentParam_(href, name){
   return href + sep + 'student=' + encodeURIComponent(name);
 }
 
-function paintNah_(name){
-  const wrap = document.querySelector('.block[data-blk="nah"] .card-wrap'); if(!wrap) return;
-  let n = 0; try{ const r = JSON.parse(localStorage.getItem('nh_state::'+(name||''))||'null'); if(r&&r.learned) n = Object.keys(r.learned).length; }catch(e){}
-  let days = []; try{ days = JSON.parse(localStorage.getItem('nh_days::'+(name||''))||'[]'); }catch(e){}
-  const f = function(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
-  const today = new Date(), doneToday = days.indexOf(f(today)) > -1;
-  let streak = 0, d = new Date(today); if(!doneToday) d.setDate(d.getDate()-1);
-  while(days.indexOf(f(d)) > -1){ streak++; d.setDate(d.getDate()-1); }
-  const card = wrap.querySelector('.card');
-  const st = card.querySelector('.status'); if(st){ st.textContent = '🔥 щодня'; }
-  const o2 = card.querySelector('.nah-prog'); if(o2) o2.remove();
-  const pr = document.createElement('div'); pr.className='nah-prog';
-  pr.innerHTML = 'Вивчено слів: '+n+' із 143<div class="bar"><i style="width:'+Math.round(n/143*100)+'%"></i></div>'
-    + (doneToday ? '<div class="nah-day done">✅ Сьогодні тест пройдено'+(streak>1?' · серія '+streak+' дн.':'')+'</div>' : '');
-  card.appendChild(pr);
-  const tp = wrap.querySelector('.test-pill');
-  if(tp){ tp.classList.toggle('nah-done', doneToday); }
-}
-const ALWAYS_OPEN = ["https://movoznavka.github.io/11class/naholosy-kartky.html","https://movoznavka.github.io/11class/naholosy-test.html"];
 function applyAccessAndRender_(studentCode, allowed, displayName){
-  // «!naholosy» у списку учня = вчителька закрила Наголоси кнопкою в боті
-  allowed = allowed || [];
-  if (allowed.indexOf('!naholosy') === -1) allowed = allowed.concat(ALWAYS_OPEN.filter(function(h){ return allowed.indexOf(h) === -1; }));
+  document.body.classList.add('student-view');   // учню під темами — лише ДЗ
   const desc = document.getElementById('subDesc');
   if (desc) desc.remove();
 
@@ -1507,27 +2005,21 @@ function applyAccessAndRender_(studentCode, allowed, displayName){
     if (card.getAttribute('href') !== '#') {
       card.setAttribute('href', appendStudentParam_(card.getAttribute('href'), displayName));
     }
-    const pill = wrap.querySelector('.test-pill');
-    if (pill && pill.getAttribute('href') !== '#') {
-      pill.setAttribute('href', appendStudentParam_(pill.getAttribute('href'), displayName));
-    }
+    wrap.querySelectorAll('.test-pill').forEach(function(pill){
+      if (pill.getAttribute('href') !== '#') pill.setAttribute('href', appendStudentParam_(pill.getAttribute('href'), displayName));
+    });
   });
 
   // Загальні тести / тест на відповідність: усім пілюлям даємо ?student=,
   // а показуємо лише ті, що відкриті (вручну, через ДЗ або автоматично
   // після всіх уроків своєї теми — див. AUTO_REQUIRES).
   _allowed = allowed;
-  // Для загальних тестів: запам'ятовуємо, які теми відкрито учню, щоб завдання
-  // генерувалися лише з відкритих тем (тести читають open_lessons з localStorage).
-  try{ localStorage.setItem('open_lessons', JSON.stringify({student: displayName || '', list: allowed, ts: Date.now()})); }catch(e){}
   document.querySelectorAll('.block-test-pill, .subgroup-test-pill').forEach(function(a){
     const h = a.getAttribute('href');
     if (h && h !== '#' && h.indexOf('student=') === -1) {
       a.setAttribute('href', appendStudentParam_(h, displayName));
     }
   });
-  _noticeWho = (displayName || studentCode || '').toString();
-  paintNah_(displayName);
   refreshVisibility_();
   markRepeat_();   // значки «Повторити» на картках, що лишились
 
@@ -1616,20 +2108,8 @@ const PROGRESS_ALIASES = {
  "морфологія: відповідність (частини мови)": "morfologiya-vidpovidnist",
  "службові частини мови · загальний тест": "sluzhbovi-zagalnyi",
  "члени речення · загальний тест": "chleny-zagalnyi",
- "відокремлені члени речення · загальний тест": "vidokremleni-zagalnyi",
- "складне речення · загальний тест": "skladne-zahalnyi"
+ "відокремлені члени речення · загальний тест": "vidokremleni-zagalnyi"
 };
-function hwSlugDone_(testkey, el){
-  const m = (testkey || '').match(/([^\/?#]+?)\.html/);
-  if (m && window.__doneKeys && window.__doneKeys[m[1].toLowerCase()]) return true;
-  // запасний варіант: назва тесту у результаті збігається з назвою теми
-  if (el && window.__results) {
-    const w = el.closest('.card-wrap'), t = w && w.querySelector('.card-title');
-    const nm = t ? normName_(t.textContent) : '';
-    if (nm) return window.__results.some(function(r){ const x = normName_(r.n); return x === nm || x.slice(-(nm.length+3)) === ' · ' + nm || x.slice(-(nm.length+1)) === ' ' + nm; });
-  }
-  return false;
-}
 function computeProgress_(){
   const res = window.__results, all = window.__allTopics;
   if (!res || !all || !all.length) return;
@@ -1639,15 +2119,6 @@ function computeProgress_(){
     if (f) doneKeys[f] = true;
     (r.l.match(/[^\/?#=]+?\.html/g) || []).forEach(function(x){ doneKeys[x.replace(/\.html$/,'')] = true; });
   });
-  window.__doneKeys = doneKeys;
-  // ДЗ, за яким уже є результат учня, більше не світиться
-  document.querySelectorAll('[data-testkey].homework').forEach(function(el){
-    if (hwSlugDone_(el.getAttribute('data-testkey'), el)) {
-      el.classList.remove('homework');
-      const b = el.querySelector('.hw-badge'); if (b) b.remove();
-    }
-  });
-  try{ paintNotice_(); }catch(e){}
   let done = 0;
   all.forEach(function(tp){ if (tp.k && doneKeys[tp.k]) done++; });
   window.__progressPct = Math.round(done * 100 / all.length);
@@ -1662,22 +2133,12 @@ function loadProgress_(studentCode, displayName){
     const m = tk.match(/([^\/?#]+?)\.html/);
     return { k: m ? m[1].toLowerCase() : '' };
   }).filter(function(x){ return x.k; });
-  // Поки не прийшли результати учня, не підсвічуємо ДЗ і не показуємо сповіщення —
-  // інакше вони спалахують, а потім зникають (коли ДЗ уже виконано)
-  window.__progWait = true;
-  const progDone_ = function(){
-    window.__progWait = false;
-    if (_lastHomeworkMap) applyHomework(_lastHomeworkMap);
-    try{ paintNotice_(); }catch(e){}
-  };
-  setTimeout(function(){ if (window.__progWait) progDone_(); }, 5000);
   window.applyProgress = function(list){
     window.__results = (list || []).map(function(x){
       if (typeof x === 'string') x = { t: x, l: '' };
       return { n: (x.t || '').toString().toLowerCase().replace(/\s+/g, ' ').trim(), l: (x.l || '').toString().toLowerCase() };
     });
     computeProgress_();
-    if (window.__progWait) progDone_();
   };
   const sep = HOMEWORK_API_URL.indexOf('?') > -1 ? '&' : '?';
   const sc = document.createElement('script');
@@ -1707,7 +2168,7 @@ function finishStudentView_(studentCode, allowedStatic, displayName){
     document.querySelector('.wrap').insertBefore(loadingEl, blocksEl);
   }
 
-  if (!stillWaiting) { window.__accessResolved = true; try{ paintNotice_(); }catch(e){} return; }
+  if (!stillWaiting) return;
 
   let resolved = false;
   window.applyAccess = function(dynamicList){
@@ -1724,7 +2185,6 @@ function finishStudentView_(studentCode, allowedStatic, displayName){
       markRepeat_();
     }
 
-    window.__accessResolved = true; try{ paintNotice_(); }catch(e){}
     const loader = document.getElementById('accessLoading');
     if (loader) loader.remove();
 
@@ -1810,6 +2270,7 @@ function showNamePicker_(studentCode, allowed, members){
     }
 
     renderOpenBadges_({});
+    setupClassNav_();
 
     // У режимі вчителя всі посилання ведуть у тести з ?vchytel=1
     // (відповідь одразу після кожного завдання, результат у Telegram не надсилається).
@@ -1829,6 +2290,11 @@ function showNamePicker_(studentCode, allowed, members){
   }
 
   if (studentCode && allowed) {
+    // клас учня → зимовий фон (5–6 кл. — один, 7–9 кл. — інший)
+    try { const sc_ = STUDENT_CLASS_[normalizeCode(studentCode)]; if (sc_ && sc_ <= 6) document.body.classList.add('cls56'); } catch(e){}
+    // Вибір класу потрібен лише тестовому учню «Вчитель» (у нього відкриті всі класи); у справжніх учнів його немає
+    if (studentCode === normalizeCode('Вчитель')) { document.body.classList.add('tabs-mode'); setupClassNav_(); }
+    else { const cn = document.getElementById('classNav'); if (cn) cn.remove(); }
     const tag = document.querySelector('.kicker.tag');
     if (tag) tag.remove();
 
@@ -1847,12 +2313,10 @@ function showNamePicker_(studentCode, allowed, members){
   } else {
     const desc = document.getElementById('subDesc');
     if (desc) desc.remove();
-    // «Наголоси» відкриті для всіх, у кого є посилання; решту ховаємо
-    document.querySelectorAll('.block').forEach(function(b){ if (b.getAttribute('data-blk') !== 'nah') b.remove(); });
-    try{ paintNah_(''); }catch(e){}
+    document.querySelectorAll('.block').forEach(function(b){ b.remove(); });
     const msg = document.createElement('p');
     msg.className = 'sub';
-    msg.textContent = 'Інші теми відкриває вчителька — для них потрібне персональне посилання.';
+    msg.textContent = 'Це посилання недійсне. Зверніться до вчительки за новим.';
     document.querySelector('.wrap').appendChild(msg);
   }
 })();
@@ -1876,22 +2340,15 @@ function showNamePicker_(studentCode, allowed, members){
     return 1+shift+14;
   }
   function pickTheme(now){
-    var y=now.getFullYear(), m=now.getMonth()+1, d=now.getDate(), md=m*100+d;
-    var today=new Date(y,m-1,d);
-    var diff=Math.round((today-orthodoxEaster(y))/86400000);
-    if (diff>=-7 && diff<=6) return 'easter';
+    // 5–9 класи: лише зима, зимові свята, весна, літо, осінь
+    var m=now.getMonth()+1, d=now.getDate(), md=m*100+d;
     if (md>=1205 || md<=102) return 'newyear';                 // 5.12 – 2.01
-    if (md>=213 && md<=214) return 'love';                     // 13.02 – 14.02
-    if (md>=307 && md<=308) return 'women';                    // 7.03 – 8.03
-    if (md>=820 && md<=824) return 'independence';             // 20.08 – 24.08 (замість літа)
-    if (md>=1028 && md<=1031) return 'halloween';              // 28.10 – 31.10
-    if (m===5 && d===thirdThursdayOfMay(y)) return 'vyshyvanka';
-    if ((md>=1201 && md<=1204) || (md>=103 && md<=212) || (md>=215 && md<=229)) return 'winter';   // 1–4.12, 3.01–12.02, 15.02–28(29).02
-    if (md>=301 && md<=531) return 'spring';                   // 1.03–6.03 та 9.03 – до Пасхи й далі до 31.05
-    if (md<=831) return 'summer';                              // 1.06 – 31.08
-    if (md<=907) return 'school';                              // 1.09 – 7.09 (один тиждень)
+    if (md>=1201 || md<=229) return 'winter';                  // 1–4.12 та 3.01 – 28(29).02
+    if (md<=531) return 'spring';
+    if (md<=831) return 'summer';
     return 'autumn';
   }
+
 
   // Кожна тема: фото (img, w, h, px — вирівнювання по горизонталі) і частинки.
   // sp — де вони з'являються (у координатах фото), to — до якої висоти падають/летять,
@@ -1992,9 +2449,9 @@ function showNamePicker_(studentCode, allowed, members){
     ]
    }
   ],
-  "img": "bg/winter.jpg",
-  "w": 1759,
-  "h": 894,
+  "img": "bg/winter-79.jpg",
+  "w": 1672,
+  "h": 941,
   "px": 1.0,
   "pxm": 0.85
  },
@@ -2984,6 +3441,7 @@ function showNamePicker_(studentCode, allowed, members){
     return c;
   }
 
+  var NY_PHOTO_FX = false;   // true — повернути вогонь/свічки/вогники для старого фото bg/newyear.jpg
   function startNewYear(){
     if (nyEng) return;
     var E={}; nyEng=E;
@@ -3039,6 +3497,8 @@ function showNamePicker_(studentCode, allowed, members){
     };
 
     var calm=reduce;                                          // «зменшений рух»: без снігу й іскор, спокійніше мерехтіння
+    // Нові фони (newyear-56 / newyear-79): вогонь і вогники, прив'язані до старого фото, не малюємо — лише гірлянди + сніг.
+    if (!NY_PHOTO_FX) return;
 
     // ---------- canvas: ялинка, камін, сніг у вікні ----------
     var fcv=document.createElement('canvas'); fcv.id='nyfire'; E.fcv=fcv; document.body.appendChild(fcv);
@@ -3229,7 +3689,7 @@ function showNamePicker_(studentCode, allowed, members){
     scene.id='scene';
     document.body.appendChild(scene);
 
-    if (t.engine==='newyear') { startNewYear(); return; }
+    if (t.engine==='newyear') { startNewYear(); /* фото кімнати — без снігу поверх */ return; }
     if (t.engine==='snow') { startSnow(); return; }
     if (reduce) return;
     if (t.engine==='leaves') { startLeaves(); return; }
