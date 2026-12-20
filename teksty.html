@@ -1144,7 +1144,7 @@ function renderQuiz(){
       </div>
     </div>
     ${reviewMode && isFlagged ? `<p class="sub" style="color:#B8860B;font-weight:700;margin:0 0 6px;">❓ Учень позначив це питання як незрозуміле</p>` : ''}
-    <div class="vpick"><button type="button" class="vcur g${q.txt}" id="vcurBtn"><span class="ve">${TEXTS[q.txt].emoji}</span><span class="vt">${TEXTS[q.txt].short}</span><span class="vc">${groupStats().filter(s=>s.g===q.txt).map(s=>s.d+'/'+s.n)[0]||''}</span><span class="vcaret">▾</span></button><div class="vchips vpanel" id="vpanel" hidden>${groupStats().map(s=>`<button type="button" class="vchip g${s.g}${q.txt===s.g?' on':''}${s.d===s.n?' full':''}" data-first="${s.first}"><span class="ve">${TEXTS[s.g].emoji}</span><span class="vt">${TEXTS[s.g].short}</span><span class="vc">${s.d===s.n?'✓ ':''}${s.d}/${s.n}</span></button>`).join('')}</div></div>
+    <div class="vpick"><button type="button" class="vcur g${q.txt}" id="vcurBtn"><span class="ve">${TEXTS[q.txt].emoji}</span><span class="vt">${TEXTS[q.txt].short}</span><span class="vc">${groupStats().filter(s=>s.g===q.txt).map(s=>s.c+'/'+s.n)[0]||''}</span><span class="vcaret">▾</span></button><div class="vchips vpanel" id="vpanel" hidden>${groupStats().map(s=>`<button type="button" class="vchip g${s.g}${q.txt===s.g?' on':''}${s.d===s.n?' full':''}" data-first="${s.first}"><span class="ve">${TEXTS[s.g].emoji}</span><span class="vt">${TEXTS[s.g].short}</span><span class="vc">${s.d===s.n?'✓ ':''}${s.c}/${s.n}</span></button>`).join('')}</div></div>
     <div class="segbar">${segs}</div>
     ${textBox(q.txt)}
     <p class="qtext">${X(q.q)}</p>
