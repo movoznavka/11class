@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Головні та другорядні члени речення · Урок</title>
+<title>Головні члени речення · Урок</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -93,10 +93,21 @@
   .tabbar.nested .tab.active .dot{background:var(--c1-b);color:#fff;}
 
   .card{
+    position:relative;
     background:var(--card);border-radius:28px;padding:28px 24px;
     box-shadow: 0 20px 44px -28px rgba(18,36,32,0.35);
   }
 
+  .qcorner{
+    position:absolute;top:-16px;right:-8px;max-width:46%;z-index:2;
+    background:linear-gradient(155deg,var(--c1-a),var(--c1-b));color:#fff;
+    border-radius:16px;padding:9px 16px 10px;box-shadow:0 12px 22px -10px var(--c1-sh);
+    font-size:11.5px;line-height:1.4;font-weight:600;
+  }
+  .card.hasq{padding-top:24px;}
+  .card.hasq .section-title{margin-right:50%;min-height:68px;}
+  @media(min-width:640px){.card.hasq .section-title{margin-right:0;min-height:0;margin-bottom:24px;} .card.hasq .section-intro{margin-right:42%;} .qcorner{max-width:48%;}}
+  .qcorner b{font-family:'Manrope',sans-serif;font-weight:800;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;display:block;margin-bottom:1px;}
   .section-title{font-family:'Manrope',sans-serif;font-weight:800;font-size:20px;letter-spacing:-0.005em;margin:0 0 8px;}
   .section-intro{color:var(--ink-soft);font-size:14.5px;line-height:1.6;margin:0 0 18px;}
   .section-intro b{color:var(--ink);}
@@ -107,6 +118,35 @@
   }
   .callout b{color:var(--c4-b);font-family:'Manrope',sans-serif;}
 
+  .rule-h{font-family:'Manrope',sans-serif;font-weight:800;font-size:19px;line-height:1.3;color:var(--ink);margin:2px 0 6px;padding:14px 18px 14px 32px;background:var(--bg-soft);border-radius:16px;position:relative;}
+  .rule-h::before{content:'';position:absolute;left:14px;top:12px;bottom:12px;width:4px;border-radius:2px;background:var(--c1-b);}
+  .slist.plain .ss{font-weight:500;}
+  .slist.plain .sline{background:none;border-radius:0;padding:7px 6px 7px 18px;}
+  .slist{display:flex;flex-direction:column;gap:10px;}
+  .sline{background:var(--bg-soft);border-radius:16px;padding:14px 18px;font-size:16px;line-height:1.45;}
+  .ss{font-family:'Manrope',sans-serif;font-weight:800;}
+  .arrdown{font-size:26px;line-height:1;color:var(--c1-b);font-weight:800;margin:-4px 0 12px 20px;}
+  .auxscheme{display:flex;align-items:flex-start;gap:10px;flex-wrap:nowrap;margin-bottom:0;width:100%;}
+  .auxscheme .auxcol:first-child{flex:1.35;}.auxscheme .auxcol:last-child{flex:1;}
+  .auxcol .auxchip{width:100%;box-sizing:border-box;text-align:center;}
+  .auxcol{display:flex;flex-direction:column;align-items:center;min-width:0;}
+  .auxchip{background:var(--bg-soft);border-left:5px solid var(--c1-b);border-radius:16px;padding:14px 16px;font-family:'Manrope',sans-serif;font-weight:800;font-size:16px;color:var(--ink);white-space:normal;}
+  .auxex{width:100%;box-sizing:border-box;margin-top:16px;padding:0 4px;font-size:16px;line-height:1.6;color:var(--ink);}
+  .auxex .pm{white-space:nowrap;}
+  .auxexl{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c1-b);margin-bottom:4px;}
+  .auxq{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);white-space:normal;margin-top:2px;line-height:1.3;}
+  .rtag{display:block;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;color:var(--c1-b);letter-spacing:.02em;margin-top:2px;}
+  .nz{position:relative;display:inline-block;margin:0 2px;}
+  .nz i{position:absolute;left:50%;top:-1.05em;transform:translateX(-50%);font-style:normal;font-size:.85em;font-weight:700;color:var(--c1-b);}
+  .auxexrow{margin-top:4px;}
+  .auxexrow .auxex{margin-top:20px;}
+  .auxplus{font-size:28px;font-weight:800;color:var(--c1-b);padding-top:8px;}
+  .auxwords{width:100%;box-sizing:border-box;font-size:15px;line-height:1.65;padding:14px 12px;color:var(--ink);background:var(--bg-soft);border-radius:16px;margin-top:2px;}
+  @media(min-width:640px){.auxchip{font-size:22px;padding:18px 26px;border-radius:20px;}.auxplus{font-size:36px;padding-top:12px;}.auxscheme{gap:18px;}.auxwords{font-size:18px;padding:20px 26px;}.auxex{font-size:20px;}.auxq{font-size:15px;}.auxcol .arrdown{font-size:34px;}}
+  .ss.reg{font-weight:500;}
+  .pm{background:rgba(74,140,120,.28);font-weight:500;border-radius:4px;padding:1px 4px;}
+  .sd{color:var(--ink-soft);}
+  .sqq{color:var(--c1-b);font-weight:600;}
   .mnemo{margin-top:16px;font-size:13px;line-height:1.55;color:var(--ink-soft);}
   .mnemo b{color:var(--ink);}
 
@@ -407,8 +447,8 @@
     <div class="kicker tag" id="totalTag"></div>
   </div>
 
-  <h1>Члени <span class="hl">речення</span></h1>
-  <p class="sub">Підмет, присудок та другорядні члени — означення, додаток, обставина.</p>
+  <h1>Головні члени <span class="hl">речення</span></h1>
+  <p class="sub">Підмет і присудок.</p>
 
   <div class="topictoggle" id="topictoggle"></div>
   <div class="tabbar" id="subtabbar"></div>
@@ -440,7 +480,7 @@ const TOPICS = {
     subs: [
       {
         id: "p-prosti", tab: "Простий підмет", dot: "1", type: "cards",
-        title: "Простий підмет (одне слово)",
+        title: "Простий підмет <span style=\"white-space:nowrap\">(одне слово)</span>",
         intro: "Простий підмет виражається одним словом — різними частинами мови.",
         cards: [
           {rule: "Іменником", desc: "", examples: [{word: "Сонце світить", ipa: ""}]},
@@ -454,15 +494,16 @@ const TOPICS = {
       },
       {
         id: "p-skladeni", tab: "Складений підмет", dot: "2", type: "cards",
-        title: "Складений підмет (кілька слів)",
+        title: "Складений підмет <span style=\"white-space:nowrap\">(кілька слів)</span>",
         intro: "Складений підмет виражається сполученням кількох слів, які разом виступають як єдиний член речення.",
         cards: [
           {rule: "Складні слова, географічні й астрономічні назви", desc: "", examples: [{word: "Кривий Ріг", ipa: ""}]},
           {rule: "Назви організацій, посад, установ", desc: "", examples: [{word: "Верховна Рада України", ipa: ""}]},
-          {rule: "Назви в лапках", desc: "", examples: [{word: "«Кобзар» вийшов друком", ipa: ""}]},
+          {rule: "Назви в лапках", desc: "", examples: [{word: "«Лісова пісня» вийшла друком", ipa: ""}]},
           {rule: "Числівник + іменник", desc: "", examples: [{word: "три тополі", ipa: ""}]},
           {rule: "Іменник-сукупність + іменник у Р. в.", desc: "гурт, стадо, отара, команда…", examples: [{word: "Зграя журавлів прилетіла в місто", ipa: ""}]},
           {rule: "Іменник у Н. в. + іменник в О. в. + прийменник з", desc: "", examples: [{word: "Брат з сестрою співали", ipa: ""}]},
+          {rule: "Слово в Н. в. + із + слово в Р. в.", desc: "", examples: [{word: "Кожен із нас може перемогти", ipa: ""}]},
           {rule: "Підмет + займенник весь, сам", desc: "", examples: [{word: "Сам Петро зайшов", ipa: ""}, {word: "Уся сім'я зібралася", ipa: ""}]}
         ]
       }
@@ -472,141 +513,73 @@ const TOPICS = {
     label: "Присудок",
     subs: [
       {
-        id: "pr-intro", tab: "Що таке присудок", dot: "1", type: "cards",
+        id: "pr-intro", tab: "Що таке присудок", dot: "1", type: "list",
         title: "Присудок",
-        intro: "Присудок відповідає на питання: що робить підмет? що відбувається? який він є? хто або що це таке?",
-        cards: [
-          {rule: "Дія", desc: "що робить підмет? що відбувається?", examples: [{word: "Вікторія пішла", ipa: ""}, {word: "Холодно", ipa: ""}]},
-          {rule: "Ознака чи стан", desc: "який він є? хто або що це таке?", examples: [{word: "Олена щаслива", ipa: ""}, {word: "Кожна людина в душі поет", ipa: ""}]}
+        intro: "",
+        items: [
+          {s: "Холодно", q: "що відбувається?"},
+          {s: "Олена щаслива", q: "який підмет є?"},
+          {s: "Кожна людина в душі поет", q: "хто такий підмет?"},
+          {s: "Настя здається щасливою", q: "який підмет є?"},
+          {s: "Вікторія пішла", q: "що робить підмет?"}
         ],
-        mnemo: "<b>Те саме дієслово — різне значення:</b> «Я була в школі» (бути = перебувати, простий присудок) і «Я була щаслива» (бути = зв'язка, складений присудок). Так само «стала біля хати» (зупинитися) і «стала розумна» (зв'язка)."
       },
       {
-        id: "pr-prostyi", tab: "Простий дієслівний", dot: "2", type: "cards",
+        id: "pr-prostyi", tab: "Простий дієслівний", dot: "2", type: "groups",
         title: "Простий дієслівний присудок",
-        intro: "Виражається одним дієсловом у будь-якій формі — зокрема й складеною (аналітичною) формою часу, яка граматично лишається одним словом.",
-        cards: [
-          {rule: "Дієслово в будь-якій формі", desc: "зокрема й аналітична форма майбутнього часу", examples: [{word: "Я буду читати", ipa: ""}]},
-          {rule: "Фразеологізм", desc: "стійкий зворот у ролі присудка", examples: [{word: "Я печу раків біля дошки", ipa: ""}]},
-          {rule: "Вигуково-дієслівні форми", desc: "", examples: [{word: "Хап, бах, стук…", ipa: ""}]}
+        intro: "",
+        groups: [
+          {rule: "Дієслово в будь-якій формі часу", items: [
+            {lab: "Минулий час", s: "Я <span class=\"pm\">малювала</span> картину"},
+            {lab: "Теперішній час", s: "Я <span class=\"pm\">малюю</span> картину"},
+            {lab: "Майбутній час", s: "Я <span class=\"pm\">малюватиму</span> картину"},
+            {lab: "Майбутній час", s: "Я <span class=\"pm\">буду малювати</span> картину"}
+          ]},
+          {rule: "Фразеологізм — стійкий зворот у ролі присудка", items: [
+            {s: "Я <span class=\"pm\">печу</span> раків біля дошки", reg: true}
+          ]},
+          {rule: "Вигуково-дієслівні форми", items: [
+            {s: "<span class=\"pm\">Хап, бах, стук…</span>"}
+          ]}
         ]
       },
       {
-        id: "pr-skladen-diesl", tab: "Складений дієслівний", dot: "3", type: "cards",
+        id: "pr-skladen-diesl", tab: "Складений дієслівний", dot: "3", type: "aux",
         title: "Складений дієслівний присудок",
-        intro: "Складається з допоміжного слова (виражає початок, кінець, тривалість дії, можливість, бажаність тощо) та інфінітива, який називає основну дію.",
-        cards: [
-          {rule: "Допоміжні дієслова", desc: "", examples: [{word: "могти, хотіти, мусити, пробувати, стати, мати, намагатися, почати, продовжувати, перестати, закінчити", ipa: ""}]},
-          {rule: "Допоміжні прикметники", desc: "короткі (предикативні) форми", examples: [{word: "певен, ладен, згоден, рад, готов, повинен, схильний, змушений, зобов'язаний", ipa: ""}]},
-          {rule: "Допоміжні прислівники", desc: "безособові предикативні слова", examples: [{word: "треба, можна, доцільно, необхідно, мати намір, мати змогу, не в силі", ipa: ""}]}
-        ],
-        mnemo: "<b>Формула:</b> допоміжне слово (додаткова дія чи оцінка) + інфінітив (основна дія)."
+        intro: "",
+        rightChip: "інфінітив", rightQ: "(що робити? що зробити?)",
+        examples: [{s: "Оленка <span class=\"pm\">може написати</span> листа"}],
+        words: "могти, хотіти, мусити, пробувати, стати, мати, намагатися, почати, продовжувати, перестати, закінчити, певен, ладен, згоден, рад, готов, повинен, схильний, змушений, зобов'язаний, треба, можна, доцільно, необхідно, мати намір, мати змогу, не в силі"
       },
       {
-        id: "pr-skladen-imen", tab: "Складений іменний", dot: "4", type: "cards",
+        id: "pr-skladen-imen", tab: "Складений іменний", dot: "4", type: "aux",
         title: "Складений іменний присудок",
-        intro: "Складається з дієслова-зв'язки та іменної частини (іменник, прикметник, займенник, числівник).",
-        cards: [
-          {rule: "Дієслова-зв'язки", desc: "", examples: [{word: "бути, становити, здаватися, називатися, вважатися, залишатися", ipa: ""}]},
-          {rule: "Нульова зв'язка", desc: "дієслово бути (є) в теперішньому часі найчастіше пропускається", examples: [{word: "Людина — велетень духу", ipa: ""}]},
-          {rule: "Приклад із повною зв'язкою", desc: "", examples: [{word: "Він вважається хитрим", ipa: ""}]}
-        ]
-      }
-    ]
-  },
-  dodatkovi: {
-    label: "Другорядні члени",
-    subs: [
-      {
-        id: "d-oznachennia", tab: "Означення", dot: "1", type: "nested",
-        subsubs: [
-          {
-            id: "o-uzghodzeni", tab: "Узгоджені", dot: "1", type: "cards",
-            title: "Узгоджені означення",
-            intro: "Узгоджуються з означуваним словом у роді, числі й відмінку.",
-            cards: [
-              {rule: "Виражаються", desc: "прикметником, дієприкметником, більшістю займенників, порядковим числівником, дієприкметниковим зворотом", examples: [{word: "веселий хлопчик", ipa: ""}]}
-            ],
-            mnemo: "<b>Розрізняй за питанням:</b> «веселий хлопчик» — означення (який?), а «хлопчик веселий» — це вже присудок (яким він є?)."
-          },
-          {
-            id: "o-neuzghodzeni", tab: "Неузгоджені", dot: "2", type: "cards",
-            title: "Неузгоджені означення",
-            intro: "Не узгоджуються з означуваним словом і не змінюються разом із ним.",
-            cards: [
-              {rule: "Іменником", desc: "часто можна замінити прикметником", examples: [{word: "порада батька (= батьківська)", ipa: ""}, {word: "словник синонімів (= синонімічний)", ipa: ""}, {word: "компот з яблук (= яблучний)", ipa: ""}]},
-              {rule: "Інфінітивом", desc: "питання від іменника: який?", examples: [{word: "виникла думка працювати", ipa: ""}, {word: "бажання творити добрі діла", ipa: ""}]},
-              {rule: "Прислівником", desc: "", examples: [{word: "читання вголос", ipa: ""}, {word: "квартира ліворуч", ipa: ""}]},
-              {rule: "Незмінюваними займенниками", desc: "", examples: [{word: "його, її, їх", ipa: ""}]},
-              {rule: "Словосполученням", desc: "", examples: [{word: "дівчина з довгою косою", ipa: ""}]}
-            ]
-          }
+        intro: "",
+        rightChip: "все, крім дієслова",
+        words: "бути, становити, здаватися, називатися, вважатися, залишатися і т. д.",
+        rightWords: "іменники<br>прикметники<br>числівники<br>дієприкметники<br>займенники",
+        examples: [
+          {s: "Він <span class=\"pm\">вважається хитрим</span>"},
+          {label: "", s: "Людина <span class=\"nz\"><i>є</i>—</span> <span class=\"pm\">велетень</span> духу"}
         ]
       },
       {
-        id: "d-dodatok", tab: "Додаток", dot: "2", type: "cards",
-        title: "Додаток",
-        intro: "Додаток означає предмет, на який спрямована дія, і відповідає на питання непрямих відмінків.",
-        cards: [
-          {rule: "Називний в. — хто? що?", desc: "це підмет, а не додаток", examples: [{word: "Пахнуть квіти (квіти — підмет)", ipa: ""}]},
-          {rule: "Знахідний в. — кого? що?", desc: "це додаток", examples: [{word: "Дарують квіти (квіти — додаток)", ipa: ""}]},
-          {rule: "Ще приклади додатка", desc: "", examples: [{word: "Далеко чути звуки", ipa: ""}, {word: "Гучно линуть голоси", ipa: ""}, {word: "Параграф прочитано", ipa: ""}]}
-        ],
-        mnemo: "<b>Той самий іменник</b> «квіти» у називному відмінку — підмет («пахнуть квіти»), а в знахідному — додаток («дарують квіти»)."
-      },
-      {
-        id: "d-obstavyna", tab: "Обставина", dot: "3", type: "cards",
-        title: "Обставина",
-        intro: "Обставини відповідають на «поліцейські питання» — де, коли, як, чому тощо.",
-        cards: [
-          {rule: "Місця", desc: "де? куди? звідки?", examples: [{word: "Ми йшли лісом", ipa: ""}]},
-          {rule: "Часу", desc: "коли? відколи? доки?", examples: [{word: "Ми прийшли вчора", ipa: ""}]},
-          {rule: "Способу дії", desc: "як? яким способом?", examples: [{word: "Він працював старанно", ipa: ""}]},
-          {rule: "Причини", desc: "чому? через що?", examples: [{word: "Прокинувся від крику", ipa: ""}, {word: "Скрикнув від страху", ipa: ""}]},
-          {rule: "Мети", desc: "для чого? з якою метою?", examples: [{word: "Ми зібралися поспівати", ipa: ""}]},
-          {rule: "Умови", desc: "за якої умови?", examples: [{word: "За гарної погоди підемо в похід", ipa: ""}]},
-          {rule: "Допустова", desc: "незважаючи на що?", examples: [{word: "Незважаючи на дощ, ми пішли", ipa: ""}]},
-          {rule: "Міри і ступеня", desc: "якою мірою? як багато?", examples: [{word: "Він дуже втомився", ipa: ""}]}
-        ],
-        mnemo: "<b>Ознака дієприслівника:</b> суфікси -учи, -ючи, -ачи, -ячи, -ши, -вши завжди вказують на обставину."
-      },
-      {
-        id: "d-vidminky", tab: "Відмінки (довідка)", dot: "4", type: "table",
-        title: "Відмінки — швидка довідка",
-        intro: "Мнемонічне слово «сироп» допомагає швидко пригадати питання кожного відмінка.",
-        rows: [
-          {write: "Називний", say: "є", example: "хто? що?", ipa: "сироп"},
-          {write: "Родовий", say: "немає", example: "кого? чого?", ipa: "сиропу"},
-          {write: "Давальний", say: "даю", example: "кому? чому?", ipa: "сиропу"},
-          {write: "Знахідний", say: "знаходжу", example: "кого? що?", ipa: "сироп"},
-          {write: "Орудний", say: "орудую", example: "ким? чим?", ipa: "сиропом"},
-          {write: "Місцевий", say: "(на) кому?", example: "на кому? на чому?", ipa: "на сиропі"}
+        id: "pr-buty-staty", tab: "Бути / стати", dot: "5", type: "groups",
+        title: "Бути / стати",
+        intro: "",
+        groups: [
+          {rule: "Бути = перебувати<span class=\"rtag\">простий дієслівний присудок</span>", items: [{s: "Я <span class=\"pm\">була</span> в школі", reg: true}]},
+          {rule: "Бути ≠ перебувати<span class=\"rtag\">складений іменний присудок</span>", items: [{s: "Я <span class=\"pm\">була щаслива</span>", reg: true}]},
+          {rule: "Стати = зупинитися<span class=\"rtag\">простий дієслівний присудок</span>", items: [{s: "Я <span class=\"pm\">стала</span> біля хати", reg: true}]},
+          {rule: "Стати ≠ зупинитися<span class=\"rtag\">складений іменний присудок</span>", items: [{s: "Я <span class=\"pm\">стала розумна</span>", reg: true}]}
         ]
-      }
-    ]
-  },
-  infinityv: {
-    label: "Інфінітив",
-    subs: [
-      {
-        id: "i-roly", tab: "Різні ролі інфінітива", dot: "1", type: "cards",
-        title: "Синтаксичні ролі інфінітива",
-        intro: "Той самий інфінітив (що робити?) може виконувати в реченні різні синтаксичні ролі.",
-        cards: [
-          {rule: "Підмет", desc: "", examples: [{word: "Співати — це прекрасно", ipa: ""}]},
-          {rule: "Частина складеного дієслівного присудка", desc: "основна дія при допоміжному", examples: [{word: "Я хочу співати", ipa: ""}]},
-          {rule: "Обставина мети", desc: "основне дієслово + щоб + інфінітив", examples: [{word: "Ми зібралися поспівати", ipa: ""}]},
-          {rule: "Додаток", desc: "дію виконує не підмет", examples: [{word: "Учителька попросила поспівати", ipa: ""}]},
-          {rule: "Означення", desc: "від іменника: який?", examples: [{word: "Виникла думка поспівати", ipa: ""}]}
-        ],
-        mnemo: "<b>Правило:</b> від іменника інфінітив завжди означення (який?). Від дієслова — або частина складеного присудка (1-е слово допоміжне), або обставина мети (1-е слово основне + щоб), або додаток (якщо дію виконує не підмет)."
       }
     ]
   }
 };
 
 const LETTERS = ["А","Б","В","Г"];
-const TOPIC_ORDER = ["pidmet","prysudok","dodatkovi","infinityv"];
+const TOPIC_ORDER = ["pidmet","prysudok"];
 
 let activeTopic = "pidmet";
 let activeSub = 0;
@@ -704,8 +677,17 @@ function renderSubSubs(){
 function renderContent(){
   const s = currentSection();
   const secKey = sectionKey();
-  let html = `<p class="section-title">${s.title}</p><p class="section-intro">${s.intro}</p>`;
+  let html = (activeTopic==='pidmet' ? `<div class="qcorner"><b>Питання підмета</b>хто / що виконує дію?<br>про кого / що розповідається у реченні?</div>` : activeTopic==='prysudok' ? `<div class="qcorner"><b>Питання присудка</b>що робить підмет? що відбувається?<br>який підмет є?<br>хто такий підмет? що таке підмет?</div>` : '') + `<p class="section-title">${s.title}</p><p class="section-intro">${s.intro}</p>`;
   if(s.callout) html += `<div class="callout">${s.callout}</div>`;
+  if(s.list){
+    if(s.listRule) html += `<div class="rule-h">${s.listRule}</div>`;
+    html += `<div class="slist" style="margin-bottom:18px">${s.list.map(it=>`<div class="sline"><span class="sqq">${it.lab}</span><span class="sd"> — </span><span class="ss${it.reg?' reg':''}">${it.s}</span></div>`).join('')}</div>`;
+  }
+  if(s.type === "aux"){
+    const exs = (s.examples||[]).map(e=>`<div class="auxex">${e.label===""?'':`<span class="auxexl">${e.label||'Приклад'}</span>`}${e.s}</div>`).join('');
+    const two = !!s.rightWords;
+    html += `<div class="auxscheme"><div class="auxcol"><span class="auxchip">допоміжне слово</span><div class="arrdown" style="margin:4px 0 4px">↓</div><div class="auxwords">${s.words}</div>${two?'':exs}</div><span class="auxplus">+</span><div class="auxcol"><span class="auxchip">${s.rightChip}${s.rightQ?`<span class="auxq">${s.rightQ}</span>`:''}</span>${two?`<div class="arrdown" style="margin:4px 0 4px">↓</div><div class="auxwords">${s.rightWords}</div>`:''}</div></div>${two?`<div class="auxexrow">${exs}</div>`:''}`;
+  }
   if(s.type === "cards"){
     html += `<div class="cardgrid">${s.cards.map((c,idx)=>`
       <div class="flip" data-kind="card" data-card-key="${secKey}__card${idx}">        <div class="flip-inner">
@@ -720,6 +702,15 @@ function renderContent(){
         </div>
       </div>`).join('')}</div>`;
     if(s.mnemo) html += `<div class="mnemo">${s.mnemo}</div>`;
+  }
+
+  if(s.type === "list"){
+    html += `<div class="slist">${s.items.map(it=>`<div class="sline"><span class="ss">${it.s}</span><span class="sd"> — </span><span class="sqq">${it.q}</span></div>`).join('')}</div>`;
+    if(s.mnemo) html += `<div class="mnemo">${s.mnemo}</div>`;
+  }
+
+  if(s.type === "groups"){
+    html += s.groups.map(g=>`${g.rule?`<div class="rule-h">${g.rule}</div>`:''}<div class="slist plain" style="margin-bottom:14px">${g.items.map(it=>`<div class="sline">${it.lab?`<span class="sqq">${it.lab}</span><span class="sd"> — </span>`:''}<span class="ss${it.reg?' reg':''}">${it.s}</span></div>`).join('')}</div>`).join('');
   }
 
   if(s.type === "exceptions"){
@@ -741,12 +732,14 @@ function renderContent(){
   }
 
   if(s.type === "quiz"){
+    lessonArea.classList.toggle('hasq', activeTopic==='pidmet' || activeTopic==='prysudok');
     lessonArea.innerHTML = html;
     renderQuiz(s);
     syncCanvasAfterRender();
     return;
   }
 
+  lessonArea.classList.toggle('hasq', activeTopic==='pidmet' || activeTopic==='prysudok');
   lessonArea.innerHTML = html;
   lessonArea.querySelectorAll('[data-kind="card"], [data-kind="chip"], [data-kind="row"]').forEach(el=>{
     const toggle = ()=>{ el.classList.toggle('open'); };
