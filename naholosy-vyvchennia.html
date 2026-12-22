@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Наголоси · Вивчення</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#D0E9FC;--bg-soft:#E4F2FC;--card:#FFFFFF;--ink:#13213B;--ink-soft:#6478A0;--line:rgba(19,33,59,0.08);
+--c1-a:#93C5FD;--c1-b:#1D4ED8;--c1-sh:rgba(29,78,216,0.45);--c3-a:#5FE0A8;--c3-b:#17A863;--c2-b:#E5484D;--c4-a:#FFB86C;--c4-b:#F5820D;
+--correct-bg:#E6F8EE;--correct-ink:#128A54;--wrong-bg:#FDECEC;--wrong-ink:#D8393E}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;min-height:100vh;padding:28px 16px 90px}
+.wrap{max-width:760px;margin:0 auto}
+.topbar{padding-bottom:16px;margin-bottom:22px;border-bottom:1.5px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.kicker{font-family:'Manrope',sans-serif;font-weight:800;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);opacity:.55}
+.kicker.tag{opacity:.4}
+h1{font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(24px,5.6vw,36px);line-height:1.08;margin:0 0 18px;text-transform:uppercase}
+h1 .hl{color:var(--c1-b)}
+.card{background:var(--card);border-radius:28px;padding:24px 22px;box-shadow:0 20px 44px -28px rgba(19,33,59,.35);margin-bottom:16px}
+.tabs{display:flex;gap:10px;margin-bottom:14px}
+.tabs button{flex:1;padding:14px;border-radius:20px;border:none;background:var(--card);font-family:'Manrope',sans-serif;font-weight:800;font-size:14.5px;color:var(--ink-soft);cursor:pointer;box-shadow:0 8px 18px -14px rgba(19,33,59,.3)}
+.tabs button.on{background:linear-gradient(155deg,var(--c1-a),var(--c1-b));color:#fff;box-shadow:0 10px 20px -10px var(--c1-sh)}
+.stat{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.stat b{font-family:'Manrope',sans-serif;font-weight:800;font-size:22px}
+.stat span{color:var(--ink-soft);font-size:13.5px}
+.bar{height:10px;border-radius:99px;background:var(--bg-soft);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c3-a),var(--c3-b));border-radius:99px;transition:width .3s}
+.hint{color:var(--ink-soft);font-size:14px;line-height:1.55;margin:0 0 14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.filters button{padding:8px 14px;border-radius:999px;border:none;background:var(--bg-soft);color:var(--ink-soft);font-weight:700;font-size:13px;cursor:pointer;font-family:'Manrope',sans-serif}
+.filters button.on{background:var(--c1-b);color:#fff}
+.letter{font-family:'Manrope',sans-serif;font-weight:800;font-size:15px;color:var(--c1-b);margin:18px 0 8px}
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.w{border:2px solid transparent;background:var(--bg-soft);border-radius:14px;padding:8px 13px;font-size:16px;font-weight:600;cursor:pointer;color:var(--ink);font-family:'Inter',sans-serif;transition:transform .1s;line-height:1.2}
+.w:active{transform:scale(.96)}
+.w .s{color:var(--c2-b);font-weight:800}
+.w small{display:block;font-size:11px;color:var(--ink-soft);font-weight:600;margin-top:2px}
+.w.ok{background:var(--correct-bg);border-color:var(--c3-b);color:var(--correct-ink)}
+.w.ok .s{color:var(--correct-ink)}
+.w.ok::after{content:" ✓";font-weight:800}
+.w.back{border-color:var(--c4-b);background:#FFF1E0}
+.w.back::before{content:"↩ ";color:var(--c4-b);font-weight:800}
+.empty{color:var(--ink-soft);font-size:14px;padding:10px 2px}
+.btn{display:inline-block;padding:15px 22px;border:none;border-radius:20px;background:linear-gradient(155deg,var(--c1-a),var(--c1-b));color:#fff;font-family:'Manrope',sans-serif;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 12px 22px -12px var(--c1-sh)}
+.btn[disabled]{opacity:.45;cursor:default;box-shadow:none}
+.btn.ghost{background:var(--bg-soft);color:var(--c1-b);box-shadow:none}
+.bottombar{position:sticky;bottom:12px;display:flex;justify-content:center;margin-top:18px}
+.q-count{font-family:'Manrope',sans-serif;font-weight:800;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px}
+.q-word{font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(28px,8vw,42px);margin:6px 0 4px}
+.q-note{color:var(--ink-soft);font-size:14px;margin-bottom:14px;min-height:1px}
+.q-ask{color:var(--ink-soft);font-size:14px;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{border:2px solid transparent;background:var(--bg-soft);border-radius:18px;padding:15px 18px;font-size:19px;font-weight:600;text-align:left;cursor:pointer;font-family:'Inter',sans-serif;color:var(--ink)}
+.opt .s{color:var(--c1-b);font-weight:800}
+.opt.right{background:var(--correct-bg);border-color:var(--c3-b);color:var(--correct-ink)}
+.opt.right .s{color:var(--correct-ink)}
+.opt.wrong{background:var(--wrong-bg);border-color:var(--c2-b);color:var(--wrong-ink)}
+.opt.wrong .s{color:var(--wrong-ink)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:14px;font-weight:700;min-height:22px}
+.fb.ok{color:var(--correct-ink)}.fb.bad{color:var(--wrong-ink)}
+.score{font-family:'Manrope',sans-serif;font-weight:800;font-size:34px;margin:4px 0 6px}
+.res-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.res-list .w{cursor:default}
+.send{font-size:13.5px;margin-top:12px;color:var(--ink-soft)}
+.send.ok{color:var(--correct-ink)}.send.bad{color:var(--wrong-ink)}
+.name-row{display:flex;gap:10px;flex-wrap:wrap}
+.name-row input{flex:1;min-width:180px;padding:14px 16px;border-radius:16px;border:2px solid var(--line);font-size:16px;font-family:inherit}
+.card .bottombar{position:static;margin-top:16px}
+.fx-q{font-size:16.5px;line-height:1.7;margin:2px 0 16px;font-weight:500}.fx-q u{text-decoration-thickness:2px;text-underline-offset:3px;font-weight:700}.opt.fx{font-size:17px}
+.link{display:block;margin:14px auto 0;padding:11px 20px;border-radius:999px;border:none;background:var(--bg-soft);color:var(--c1-b);font-weight:800;font-size:14px;font-family:'Manrope',sans-serif;cursor:pointer}
+footer{text-align:center;margin-top:22px;font-size:12.5px;color:var(--ink-soft);font-weight:500}
+.navrow{display:flex;gap:10px;margin-top:16px}.navrow .btn{flex:1}.navrow .btn:disabled{opacity:.4;cursor:default}
+
+.q-word .note{display:block;font-size:14px;font-weight:500;color:var(--ink-soft);margin-top:4px}
+.tapw{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}
+.tl{min-width:44px;height:56px;padding:0 8px;border-radius:14px;border:2px solid transparent;background:var(--bg-soft);font-family:'Manrope',sans-serif;font-weight:800;font-size:26px;color:var(--ink);display:flex;align-items:center;justify-content:center}
+.tl.v{cursor:pointer;border-color:rgba(29,78,216,.25);background:#fff}
+.tl.v:active{transform:scale(.95)}
+.tl.right{background:var(--correct-bg);border-color:var(--c3-b);color:var(--correct-ink)}
+.tl.wrong{background:var(--wrong-bg);border-color:var(--c2-b);color:var(--wrong-ink)}
+.tl.dim{opacity:.55}
+.kind{display:inline-block;font-family:'Manrope',sans-serif;font-weight:800;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--bg-soft);color:var(--c1-b);margin-bottom:10px}
+.cnts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.cnts div{background:var(--bg-soft);border-radius:16px;padding:10px 8px;text-align:center}
+.cnts b{display:block;font-family:'Manrope',sans-serif;font-weight:800;font-size:22px}
+.cnts span{font-size:12px;color:var(--ink-soft);font-weight:600}
+.cnts .m b{color:var(--correct-ink)}.cnts .l b{color:var(--c4-b)}
+.seg{display:flex;gap:5px;margin:0 0 12px}.seg i{flex:1;height:8px;border-radius:99px;background:var(--bg-soft)}.seg i.d{background:linear-gradient(90deg,var(--c3-a),var(--c3-b))}.seg i.h{background:var(--c4-a)}
+.flip{perspective:1100px;margin:6px 0 14px}
+.flip-in{position:relative;min-height:240px;transition:transform .55s ease;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;background:var(--bg-soft);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.face.back{transform:rotateY(180deg)}
+.face.back.ok{background:var(--correct-bg)}.face.back.bad{background:var(--wrong-bg)}
+.face .tapw{justify-content:center}
+.bk-badge{font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.face.back.ok .bk-badge{color:var(--correct-ink)}.face.back.bad .bk-badge{color:var(--wrong-ink)}
+.bk-word{font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(32px,9vw,48px);line-height:1.1}
+.bk-word .s{color:var(--c2-b)}
+.bk-note{margin-top:8px;font-size:14px;color:var(--ink-soft)}
+</style>
+<script src="page-theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><div class="kicker">Фонетика · Наголоси</div><div class="kicker tag" id="whoTag"></div></div>
+  <h1>Наголоси: <span class="hl">вивчення</span></h1>
+  <div class="tabs"><button class="on" onclick="goto('naholosy-vyvchennia.html')">🎯 Вивчення</button><button onclick="goto('naholosy-kartky.html')">📖 Картки</button></div>
+  <div id="app"></div>
+  <footer>@movoznavka</footer>
+</div>
+<script>
+const RAW = [["А", ["алфАвІт"]], ["Б", ["бЕшкет", "близькИй", "болотИстий", "борОдавка", "босОніж", "боЯзнь", "бурштинОвий"]], ["В", ["вАги", "вантажІвка", "видАння", "визвОльний", "вИпадок", "вирАзний", "вИсіти", "відвезтИ", "віднестИ", "вІрші", "вітчИм"]], ["Г", ["глядАч", "горошИна", "граблІ", "гуртОжиток"]], ["Д", ["данИна", "дАно", "децимЕтр", "джерелО", "діалОг", "добовИй", "добУток", "довезтИ", "довІдник", "дОнька", "дочкА", "дрОва"]], ["Е", ["експЕрт"]], ["Ж", ["жалюзІ"]], ["З", ["завдАння", "завезтИ", "зАгадка", "закінчИти", "залишИти", "занестИ", "заробІток", "зрУчний", "зубОжіння"]], ["І", ["індУстрія"]], ["К", ["кАмбала", "каталОг", "квартАл", "кИшка", "кіломЕтр", "кінчИти", "кОлія", "корИсний", "котрИй", "кропивА", "кулінАрія", "кУрятина"]], ["Л", ["лАте", "листопАд", "літОпис", "лЮстро"]], ["М", ["мАбУть", "мерЕжа", "металУргія", "мілімЕтр"]], ["Н", ["навчАння", "нанестИ", "напІй", "нАскрізний", "нАчинка", "ненАвидіти", "ненАвисть", "нестИ", "новИй"]], ["О", ["обіцЯнка", "обрУч", "одинАдцять", "одноразОвий", "ознАка", "Олень", "отАман", "Оцет"]], ["П", ["партЕр", "перевезтИ", "перевестИ", "перелЯк", "піалА", "пІдлітковий", "пізнАння", "пітнИй", "піцЕрія", "пОдруга", "пОмИлка", "понЯття", "порядкОвий", "посерЕдині", "промІжок", "псевдонІм"]], ["Р", ["рАзом", "рЕмінь", "рЕшето", "рИнковий", "рівнИна", "рукОпис", "руслО"]], ["С", ["сантимЕтр", "серЕдина", "симетрІя", "сільськогосподАрський", "сімдесЯт", "слИна", "соломИнка", "стовідсОтковий", "стрибАти"]], ["Т", ["текстовИй", "течіЯ", "тУлуб"]], ["У", ["украЇнський", "уподОбання", "урочИстий", "усерЕдині"]], ["Ф", ["фартУх", "фаховИй", "фенОмен", "фОльга", "фОрзац"]], ["Х", ["хАос(у_міфології:_стихія)", "хаОс(безлад)"]], ["Ц", ["цАрина", "цЕнтнер", "ціннИк"]], ["Ч", ["чарівнИй", "черговИй", "читАння", "чорнОзем", "чорнОслив", "чотирнАдцять"]], ["Ш", ["шовкОвий"]], ["Щ", ["щЕлепа", "щИпці"]], ["Я", ["ярмаркОвий"]]];
+
+const VOW = "аеєиіїоуюя", VOWU = "АЕЄИІЇОУЮЯ";
+const P = new URLSearchParams(location.search);
+const TEACHER = P.get('vchytel') === '1';
+let student = (P.get('student') || '').trim();
+if(!student && !TEACHER){ try{ student = localStorage.getItem('nh_student') || ''; }catch(e){} }
+const PAGE_CARDS = 'naholosy-kartky.html', PAGE_TEST = 'naholosy-test.html';
+const goto = (page)=>{ location.href = page + location.search; };
+
+const GROUPS = RAW.map(g=>({letter:g[0], words:g[1].map(t=>{
+  const m = t.match(/^([^(]+)(?:\((.*)\))?$/); const raw = m[1], note = m[2] ? m[2].replace(/_/g,' ') : '';
+  const acc = []; for(let i=0;i<raw.length;i++) if(VOWU.indexOf(raw[i])>-1) acc.push(i);
+  const vow = []; for(let i=0;i<raw.length;i++) if(VOW.indexOf(raw[i].toLowerCase())>-1) vow.push(i);
+  return {id: raw.toLowerCase() + (note?'|'+note:''), base: raw.toLowerCase(), acc, vow, note};
+})}));
+const ALL = [].concat(...GROUPS.map(g=>g.words));
+const BYID = {}; ALL.forEach(w=>BYID[w.id]=w);
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const variant = (w, pos) => w.base.split('').map((c,i)=> i===pos ? `<span class="s">${c.toUpperCase()}</span>` : c).join('');
+const withStress = w => w.base.split('').map((c,i)=> w.acc.indexOf(i)>-1 ? `<span class="s">${c.toUpperCase()}</span>` : c).join('');
+
+// --- стан ---
+// картки: nh_state::<учень> (learned); цей режим: nh_learn::<учень> {m:{id:{s:0|1|2, x:помилки}}}
+const KEYC = () => 'nh_state::' + (student||'-');
+const KEYL = () => 'nh_learn::' + (student||'-');
+let CL = {learned:{}}, L = {m:{}};
+function load(){
+  try{ const r = JSON.parse(localStorage.getItem(KEYC())||'null'); if(r) CL.learned = r.learned||{}; }catch(e){}
+  try{ const r = JSON.parse(localStorage.getItem(KEYL())||'null'); if(r && r.m) L.m = r.m; }catch(e){}
+}
+function save(){ try{ localStorage.setItem(KEYL(), JSON.stringify(L)); }catch(e){} }
+const st = id => (L.m[id] || (L.m[id] = {s:0, x:0}));
+function pool(){ const p = ALL.filter(w=>!CL.learned[w.id]); return p.length ? p : ALL; }
+function counts(){ const p = pool(); let m=0, l=0; p.forEach(w=>{ const s=(L.m[w.id]||{}).s||0; if(s>=2) m++; else if(s===1 || ((L.m[w.id]||{}).x>0)) l++; }); return {tot:p.length, m, l, n:p.length-m-l}; }
+
+const $app = document.getElementById('app');
+let view = 'start', round = null, cur = null, roundNo = 0;
+
+function statBar(){
+  const c = counts();
+  return `<div class="card"><div class="stat"><b>Засвоєно ${c.m} із ${c.tot}</b><span>${c.tot-c.m} ще вчити</span></div><div class="bar"><i style="width:${Math.round(c.m/c.tot*100)}%"></i></div>
+  <div class="cnts"><div><b>${c.n}</b><span>Нові</span></div><div class="l"><b>${c.l}</b><span>Вивчаю</span></div><div class="m"><b>${c.m}</b><span>Засвоєно</span></div></div></div>`;
+}
+
+function renderStart(){
+  const c = counts();
+  const body = `<div class="card"><div class="q-count">Режим «Вивчення»</div>
+        <p class="hint">Усі слова йдуть підряд, щоразу в новому порядку. Торкаєшся наголошеної літери — картка перевертається й показує правильну відповідь. Кожне слово треба вгадати двічі; помилився — слово повернеться знову в кінець черги.</p>
+        <button class="btn" id="go" style="width:100%">${c.m||c.l?'Пройти знову':'Почати'}</button></div>`;
+  $app.innerHTML = statBar() + body + `<button class="link" id="toCards">📖 До карток зі словами</button>` + `<button class="link" id="toTest2">📝 До тесту</button>`;
+  const on=(id,fn)=>{ const e=document.getElementById(id); if(e) e.onclick=fn; };
+  on('go',startRound); on('toTest2',()=>goto(PAGE_TEST)); on('toCards',()=>goto(PAGE_CARDS));
+}
+
+function startRound(){
+  pool().forEach(w=>{ delete L.m[w.id]; }); save();
+  const p = pool().filter(w=>st(w.id).s<2);
+  const prog = shuffle(p.filter(w=>st(w.id).s===1));
+  const rest = shuffle(p.filter(w=>st(w.id).s===0));
+  rest.sort((a,b)=>(st(b.id).x>0)-(st(a.id).x>0));
+  const ws = prog.concat(rest);
+  roundNo++;
+  round = {ids: ws.map(w=>w.id), queue: shuffle(ws.map(w=>w.id)), missed:{}, total: ws.length, done:0};
+  nextQ();
+}
+
+function nextQ(){
+  if(!round.queue.length){ return renderSummary(); }
+  const id = round.queue.shift(), w = BYID[id];
+  cur = {id, w, answered:false};
+  render();
+}
+
+function head(){
+  const pc = Math.round(round.done/round.total*100);
+  return `<div class="bar" style="margin:0 0 12px"><i style="width:${pc}%"></i></div><div class="q-count">Засвоєно ${round.done} із ${round.total}</div>`;
+}
+
+function render(){
+  const w = cur.w;
+  $app.innerHTML = `<div class="card">${head()}<div class="flip" id="flip"><div class="flip-in">
+      <div class="face front"><div class="tapw">${w.base.split('').map((c,i)=> w.vow.indexOf(i)>-1 ? `<button class="tl v" data-p="${i}">${c}</button>` : `<span class="tl">${c}</span>`).join('')}</div>${w.note?`<div class="bk-note">${w.note}</div>`:''}<div class="bk-note" style="margin-top:14px">Торкнись наголошеної літери</div></div>
+      <div class="face back" id="back"></div></div></div>
+    <div id="nx"></div></div>`;
+  document.querySelectorAll('.tl.v').forEach(b=>b.onclick=()=>answerTap(+b.getAttribute('data-p')));
+}
+
+function answerTap(p){
+  if(cur.answered) return; cur.answered = true;
+  const w = cur.w, ok = w.acc.indexOf(p) > -1, s = st(cur.id);
+  document.querySelectorAll('.tl.v').forEach(b=>{ const q=+b.getAttribute('data-p'); if(w.acc.indexOf(q)>-1) b.classList.add('right'); else if(q===p) b.classList.add('wrong'); });
+  if(ok){ if(s.s===0){ s.s=1; round.queue.push(cur.id); } else { s.s=2; round.done++; } }
+  else { s.s=0; s.x++; round.missed[cur.id]=1; round.queue.push(cur.id); }
+  save();
+  const back = document.getElementById('back');
+  back.className = 'face back ' + (ok?'ok':'bad');
+  back.innerHTML = `<div class="bk-badge">${ok?'✓ Правильно':'✗ Неправильно'}</div><div class="bk-word">${withStress(w)}</div>${w.note?`<div class="bk-note">${w.note}</div>`:''}`;
+  setTimeout(()=>document.getElementById('flip').classList.add('on'), 250);
+  setTimeout(()=>{ const nx=document.getElementById('nx'); if(nx){ nx.innerHTML='<div class="bottombar"><button class="btn" id="nb" style="width:100%">Далі →</button></div>'; document.getElementById('nb').onclick=nextQ; } }, 700);
+}
+
+function renderSummary(){
+  const c = counts();
+  const miss = round.ids.filter(id=>round.missed[id]);
+  const good = round.ids.length - miss.length;
+  $app.innerHTML = statBar() + `<div class="card" style="text-align:center"><div class="q-count">Готово</div>
+    <div class="score">${good} із ${round.total} без помилок</div>
+    <div class="res-list" style="justify-content:center">${round.ids.map(id=>`<span class="w ${round.missed[id]?'back':'ok'}">${withStress(BYID[id])}</span>`).join('')}</div>
+    ${miss.length?'<p class="hint" style="margin-top:12px">↩ — слова, у яких були помилки.</p>':''}
+    <button class="btn" id="again" style="width:100%;margin-top:14px">До початку</button></div>`;
+  document.getElementById('again').onclick = ()=>renderStart();
+}
+
+function renderName(){
+  $app.innerHTML = `<div class="card"><p class="hint" style="font-size:16px;color:var(--ink)">Введи своє прізвище та ім’я — щоб зберігався твій прогрес.</p>
+  <div class="name-row"><input id="nm" placeholder="Прізвище Ім’я" autocomplete="name"><button class="btn" id="go">Почати</button></div></div>`;
+  const go=()=>{ const v=document.getElementById('nm').value.trim(); if(!v) return; student=v; try{localStorage.setItem('nh_student',v);}catch(e){} init(); };
+  document.getElementById('go').onclick=go; document.getElementById('nm').addEventListener('keydown',e=>{ if(e.key==='Enter') go(); });
+}
+function init(){ load(); document.getElementById('whoTag').textContent = TEACHER ? 'Вчитель' : student; renderStart(); }
+if(!student && !TEACHER) renderName(); else init();
+
+</script>
+</body>
+</html>
